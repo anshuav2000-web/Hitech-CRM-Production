@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import base64
 import datetime as _dt
+from decimal import Decimal
 import json
 import logging
 import re
@@ -119,6 +120,32 @@ def _bind(value: Any) -> Any:
     if isinstance(value, dict):
         return json.dumps(value, default=_default)
     return _scalar(value)
+
+
+def _partial_where(expr):
+    if not expr:
+        return ""
+    return ""
+
+
+def _index_fields(keys):
+    if isinstance(keys, str):
+        return [keys]
+    if isinstance(keys, (list, tuple)):
+        result = []
+        for k in keys:
+            if isinstance(k, str):
+                result.append(k)
+            elif isinstance(k, (list, tuple)) and len(k) >= 1:
+                result.append(str(k[0]))
+            elif isinstance(k, dict):
+                result.extend(k.keys())
+            else:
+                result.append(str(k))
+        return result
+    if isinstance(keys, dict):
+        return list(keys.keys())
+    return [str(keys)]
 
 
 def _revive(obj: Any) -> Any:
@@ -247,8 +274,23 @@ def _cmp_num(jpath: str, sql_text: str, sql_json: str, params: _Params, op: str,
     resolve the placeholder to ``numeric`` from the first branch and then fail to
     parse ``text <= $1`` in the second.
     """
-    p_num = params.add(_scalar(value))
-    p_txt = params.add(_scalar(value))
+    val_scalar = _scalar(value)
+    is_num = False
+    if isinstance(value, (int, float)):
+        is_num = True
+    elif isinstance(value, str):
+        try:
+            float(value)
+            is_num = True
+        except ValueError:
+            is_num = False
+
+    if not is_num:
+        p_txt = params.add(val_scalar)
+        return f"({sql_json} IS NOT NULL AND jsonb_typeof({sql_json}) = 'string' AND {sql_text} {op} {p_txt})"
+
+    p_num = params.add(val_scalar)
+    p_txt = params.add(val_scalar)
     numeric = (
         f"({sql_json} IS NOT NULL AND jsonb_typeof({sql_json}) = 'number' "
         f"AND ({sql_text})::numeric {op} {p_num})"
@@ -286,9 +328,10 @@ class _Translator:
         return " AND ".join(p for p in parts if p) or "true"
 
     def _field(self, field: str, spec: Any) -> str:
-        path = _path(field)
-        jpath = f"{self.col} #> '{path}'"
-        tpath = f"{self.col} #>> '{path}'"
+        parts = [p for p in str(field).split(".") if p != ""]
+        path_lit = "{" + ",".join(parts) + "}"
+        jpath = f"{self.col} #> '{path_lit}'"
+        tpath = f"{self.col} #>> '{path_lit}'"
         simple = "." not in field
 
         if not _is_operator_dict(spec):
@@ -332,6 +375,9 @@ class _Translator:
                 # Array-aware: see _regex below.
                 clause.append(self._regex(field, arg, spec.get("$options", "")))
                 continue
+            elif op == "$options":
+                continue
+                continue
             elif op == "$type":
                 want = arg if isinstance(arg, str) else arg
                 mapping = {
@@ -368,14 +414,15 @@ class _Translator:
         pat = arg if isinstance(arg, str) else str(arg)
         p = self.params.add(pat)
         op_sql = "~*" if "i" in opts else "~"
-        path = _path(field)
+        parts = [p for p in str(field).split(".") if p != ""]
+        path_lit = "{" + ",".join(parts) + "}"
         col = self.col
-        text = f"coalesce({col} #>> '{path}', '') {op_sql} {p}"
-        element = f"coalesce(e #>> '{{}}', '') {op_sql} {p}"
+        text = f"coalesce({col} #>> '{path_lit}', '') {op_sql} {p}"
+        element = f"coalesce(btrim(val::text, '\"'), '') {op_sql} {p}"
         return (
             f"({text} OR EXISTS (SELECT 1 FROM jsonb_array_elements("
-            f"CASE WHEN jsonb_typeof({col} #> '{path}') = 'array' "
-            f"THEN {col} #> '{path}' ELSE '[]'::jsonb) e WHERE {element}))"
+            f"CASE WHEN jsonb_typeof({col} #> '{path_lit}') = 'array' "
+            f"THEN {col} #> '{path_lit}' ELSE '[]'::jsonb END) AS e(val) WHERE {element}))"
         )
 
 
@@ -649,11 +696,12 @@ class Collection:
     async def distinct(self, field: str, spec: Optional[Dict] = None) -> List[Any]:
         params = _Params()
         where = _Translator(params).compile(spec or {})
-        p = params.add(_path(field))
+        parts = [p for p in str(field).split(".") if p != ""]
+        path_lit = "{" + ",".join(parts) + "}"
         sql = (
-            f"SELECT DISTINCT jsonb_array_elements(CASE WHEN jsonb_typeof(body #> {p}) = 'array' "
-            f"THEN body #> {p} ELSE jsonb_build_array(body #> {p}) END) FROM {self._table} "
-            f"WHERE {where} AND body #> {p} IS NOT NULL"
+            f"SELECT DISTINCT jsonb_array_elements(CASE WHEN jsonb_typeof(body #> '{path_lit}') = 'array' "
+            f"THEN body #> '{path_lit}' ELSE jsonb_build_array(body #> '{path_lit}') END) FROM {self._table} "
+            f"WHERE {where} AND body #> '{path_lit}' IS NOT NULL"
         )
         rows = await self._db.fetch(sql, *params.values)
         return [_loads(r[0]) for r in rows]
@@ -913,9 +961,10 @@ class Collection:
         if sort and sort[0]:
             order = []
             for field, direction in sort[0]:
-                p = params.add(_path(field))
-                jt = f"jsonb_typeof(body #> '{p}')"
-                txt = f"body #>> '{p}'"
+                parts = [p for p in str(field).split(".") if p != ""]
+                path_lit = "{" + ",".join(parts) + "}"
+                jt = f"jsonb_typeof(body #> '{path_lit}')"
+                txt = f"body #>> '{path_lit}'"
                 order.append(
                     f"(CASE WHEN {jt} = 'number' THEN ({txt})::numeric END) "
                     f"{'DESC' if direction < 0 else 'ASC'} NULLS LAST, {txt} "

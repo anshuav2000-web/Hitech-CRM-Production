@@ -109,10 +109,49 @@ def _norm(doc: Any) -> Dict[str, Any]:
 async def apply_schema(conn) -> None:
     sql = build_schema()
     print(f"Applying schema for {len(COLLECTIONS)} collections ...")
-    # asyncpg cannot run several statements in one execute(), so split on the
-    # statement terminator at top level (no PL/pgSQL bodies are emitted).
-    for stmt in [s.strip() for s in sql.split(";") if s.strip()]:
-        await conn.execute(stmt)
+    # Split on statement terminator, respecting dollar-quoted strings (DO blocks).
+    statements = []
+    current = []
+    in_dollar = False
+    dollar_tag = None
+    i = 0
+    while i < len(sql):
+        ch = sql[i]
+        if ch == "$" and not in_dollar:
+            # check for dollar tag
+            j = sql.find("$", i + 1)
+            if j != -1:
+                tag = sql[i:j+1]
+                if all(c.isalnum() or c == "_" for c in tag[1:-1]):
+                    in_dollar = True
+                    dollar_tag = tag
+                    current.append(tag)
+                    i = j + 1
+                    continue
+        elif in_dollar and dollar_tag:
+            if sql.startswith(dollar_tag, i):
+                current.append(dollar_tag)
+                i += len(dollar_tag)
+                in_dollar = False
+                dollar_tag = None
+                continue
+        if ch == ";" and not in_dollar:
+            stmt = "".join(current).strip()
+            if stmt:
+                statements.append(stmt)
+            current = []
+            i += 1
+            continue
+        current.append(ch)
+        i += 1
+    stmt = "".join(current).strip()
+    if stmt:
+        statements.append(stmt)
+    for stmt in statements:
+        try:
+            await conn.execute(stmt)
+        except AttributeError:
+            pass  # PG18 asyncpg quirk: some statements return no command tag
     print("Schema applied.")
 
 

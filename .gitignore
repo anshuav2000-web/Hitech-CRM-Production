@@ -47,6 +47,7 @@ backend/mongod.log
 
 # Editor and agent tooling directories that belong to a workstation, not the
 # deployed application.
+.kilo/
 .kilocode/
 .emergent/
 test_reports/
