@@ -94,6 +94,7 @@ COLLECTIONS: List[str] = [
     "contact_attempts",
     "sales_targets",
     "notifications",
+    "tasks",
     # -- Customers --------------------------------------------------------
     "customers",
     "contacts",
