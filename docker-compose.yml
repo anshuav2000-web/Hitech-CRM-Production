@@ -1,3 +1,4 @@
+
 # ---------------------------------------------------------------------------
 # Hitech AVL CRM — production stack for Coolify.
 #
@@ -5,45 +6,45 @@
 # Compose).
 #
 # Request flow:
-#   Internet → Coolify (Traefik) → frontend nginx   :80  (host port 3080)
+#   Internet → Coolify (Traefik) → frontend nginx :80
 #                              → /api/* proxied to backend :8000
 #                              → backend → PostgreSQL (Supabase)
 #
 # The browser only ever talks to one origin, so no CORS preflight is involved
-# and the API never needs a public hostname. REACT_APP_BACKEND_URL therefore
-# stays empty and the frontend calls the relative path "/api".
+# and the API never needs a public hostname. REACT_APP_BACKEND_URL stays empty.
 #
-# The database is Supabase, not a service in this file. Set DATABASE_URL to the
-# Direct connection string (session mode) from the Supabase dashboard.
+# Supabase PostgreSQL is connected through its existing Docker network.
 # ---------------------------------------------------------------------------
+
 name: hitech-avl-crm
 
 services:
+
   # ---------- Backend API ----------
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
+
     restart: unless-stopped
+
     environment:
-      # Supabase PostgreSQL, Direct connection (session mode), URI format.
-      # A password containing '@' must arrive percent-encoded (%40); the app also
-      # re-encodes it defensively at startup.
       DATABASE_URL: ${DATABASE_URL:?set in Coolify env}
       DB_NAME: ${DB_NAME:-postgres}
       DB_POOL_MAX: ${DB_POOL_MAX:-10}
+
       JWT_SECRET: ${JWT_SECRET:?set in Coolify env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?set in Coolify env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set in Coolify env}
-      # The browser reaches the API through the frontend's own origin, so CORS
-      # stays tight. Add a second origin here only if you also publish the API
-      # on its own hostname.
+
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3080}
-      # Used to build customer-facing quotation share links.
+
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
       FRONTEND_URL: ${FRONTEND_URL:-}
+
       GENERATED_EMAIL_DOMAIN: ${GENERATED_EMAIL_DOMAIN:-hitechavl.com}
       TZ: ${TZ:-Asia/Kolkata}
+
       # Outbound email (Zoho SMTP)
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -51,39 +52,56 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_SENDER: ${SMTP_SENDER:-}
       SMTP_SENDER_NAME: ${SMTP_SENDER_NAME:-}
+
       # Integrations
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+
       TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
       TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
       TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-}
+
       META_APP_ID: ${META_APP_ID:-}
       META_APP_SECRET: ${META_APP_SECRET:-}
       META_PAGE_ID: ${META_PAGE_ID:-}
+
     depends_on:
       - frontend
-    # Not published to the host. The frontend's nginx proxies /api/* to the
-    # backend over the internal network, so the API needs no public port of its
-    # own — which also avoids colliding with the ports other apps on this host
-    # already bind.
+
     expose:
       - "8000"
+
+    # Connect backend to both:
+    # 1. CRM's default Docker network
+    # 2. Existing Supabase Docker network
+    networks:
+      - default
+      - supabase-net
 
   # ---------- Frontend ----------
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+
       args:
-        # Baked into the bundle at build time. Never a secret. Left empty on
-        # purpose: the bundle then calls the relative "/api", which nginx
-        # proxies to the backend service on the internal network.
         REACT_APP_BACKEND_URL: ${REACT_APP_BACKEND_URL:-}
+
     restart: unless-stopped
+
     ports:
-      # The single public entry point. Point the Coolify domain here.
       - "${FRONTEND_PORT:-3080}:80"
+
     environment:
-      # Resolved into nginx.conf at container start by the image's envsubst.
       BACKEND_HOST: backend
+
+# ---------- Docker Networks ----------
+networks:
+  default:
+
+  # Existing Supabase network on the VPS.
+  # Do not create a new Supabase network.
+  supabase-net:
+    external: true
+    name: efimnuwmjj04qzcmj7c94y2u
