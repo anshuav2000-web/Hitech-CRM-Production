@@ -15,7 +15,9 @@ export function TopRepsWidget({ stats }) {
   return (
     <div data-testid="top-reps">
       <div className="flex items-center gap-2.5 mb-4">
-        <Crown className="w-4 h-4 text-amber-500" />
+        <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+          <Crown className="w-4 h-4" />
+        </div>
         <div>
           <div className="label-eyebrow">Performance</div>
           <div className="font-display text-lg font-bold text-slate-900">Top Sales Reps</div>
@@ -56,7 +58,9 @@ export function BrandInterestWidget({ stats }) {
   return (
     <div data-testid="brand-interest">
       <div className="flex items-center gap-2.5 mb-4">
-        <Tag className="w-4 h-4 text-sky-600" />
+        <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+          <Tag className="w-4 h-4" />
+        </div>
         <div>
           <div className="label-eyebrow">Brand Demand</div>
           <div className="font-display text-lg font-bold text-slate-900">Manufacturer Mentions</div>
@@ -90,7 +94,9 @@ export function FollowUpsWidget({ stats }) {
   return (
     <div data-testid="upcoming-follow-ups">
       <div className="flex items-center gap-2.5 mb-4">
-        <Calendar className="w-4 h-4 text-sky-600" />
+        <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+          <Calendar className="w-4 h-4" />
+        </div>
         <div>
           <div className="label-eyebrow">Next 7 Days</div>
           <div className="font-display text-lg font-bold text-slate-900">Follow-up Schedule</div>

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FolderKanban, CheckSquare, ShoppingCart, Bell, ArrowUpRight, FileText } from "lucide-react";
 
-const card = "bg-white border border-slate-200 rounded-xl p-5 shadow-xs";
+const card = "bg-white border border-slate-200 rounded-xl p-5 shadow-xs card-hover";
 const empty = "text-sm text-slate-500 py-8 text-center";
 
 function Row({ primary, secondary, to }) {

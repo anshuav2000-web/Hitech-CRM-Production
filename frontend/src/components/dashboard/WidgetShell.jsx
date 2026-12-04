@@ -22,7 +22,7 @@ export default function WidgetShell({
 }) {
   return (
     <section
-      className="bg-white border border-slate-200 rounded-xl shadow-xs flex flex-col h-full overflow-hidden"
+      className="bg-white border border-slate-200 rounded-xl shadow-xs flex flex-col h-full overflow-hidden card-hover"
       aria-label={title}
     >
       <header className="flex items-center gap-2 px-5 py-3 border-b border-slate-100">
@@ -44,7 +44,7 @@ export default function WidgetShell({
               onClick={() => onResize(!large)}
               title={large ? "Collapse height" : "Expand height"}
               aria-label={large ? `Collapse ${title}` : `Expand ${title}`}
-              className="w-6 h-6 rounded-md text-slate-400 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition-colors"
+              className="w-6 h-6 rounded-md text-slate-400 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition-colors focus-ring"
             >
               {large ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             </button>
@@ -55,7 +55,7 @@ export default function WidgetShell({
               onClick={onHide}
               title="Hide widget"
               aria-label={`Hide ${title}`}
-              className="w-6 h-6 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors"
+              className="w-6 h-6 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors focus-ring"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -77,7 +77,7 @@ export function ReorderButtons({ onMoveUp, onMoveDown, label }) {
         type="button"
         onClick={onMoveUp}
         aria-label={`Move ${label} up`}
-        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30"
+        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30 focus-ring"
         disabled={!onMoveUp}
       >
         ▲
@@ -86,7 +86,7 @@ export function ReorderButtons({ onMoveUp, onMoveDown, label }) {
         type="button"
         onClick={onMoveDown}
         aria-label={`Move ${label} down`}
-        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30"
+        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30 focus-ring"
         disabled={!onMoveDown}
       >
         ▼
@@ -100,7 +100,7 @@ export function ResetButton({ onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all"
+      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all focus-ring"
     >
       <RotateCcw className="w-3 h-3" /> Reset layout
     </button>

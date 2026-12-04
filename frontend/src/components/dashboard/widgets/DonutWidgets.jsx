@@ -20,7 +20,7 @@ function Donut({ rows, colors, emptyText, testid }) {
         <PieChart>
           <Pie data={rows} dataKey="value" innerRadius={48} outerRadius={76} paddingAngle={3}>
             {rows.map((d, i) => (
-              <Cell key={i} fill={colors[d.name] || "#0284c7"} stroke="#ffffff" strokeWidth={2} />
+              <Cell key={i} fill={colors[d.name] || "#0789C5"} stroke="#ffffff" strokeWidth={2} />
             ))}
           </Pie>
           <Tooltip contentStyle={tooltipStyle} />
@@ -30,7 +30,7 @@ function Donut({ rows, colors, emptyText, testid }) {
         {rows.map((s) => (
           <div key={s.name} className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full" style={{ background: colors[s.name] || "#0284c7" }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ background: colors[s.name] || "#0789C5" }} />
               <span className="capitalize text-slate-700 font-semibold">{s.name}</span>
             </div>
             <span className="font-bold text-slate-900">{s.value}</span>

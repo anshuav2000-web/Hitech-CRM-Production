@@ -39,7 +39,7 @@ export default function PipelineByStageWidget({ stats }) {
           <XAxis dataKey="stage" tick={{ fontSize: 12, fill: "#64748b" }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 12, fill: "#64748b" }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip contentStyle={tooltipStyle} />
-          <Bar dataKey="count" fill="#0284c7" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="count" fill="#0789C5" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

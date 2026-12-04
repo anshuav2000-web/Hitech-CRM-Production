@@ -49,7 +49,6 @@ const FAVORITES_KEY = "hai_favorites_v2";
 const EXPANDED_KEY = "hai_expanded_sections_v2";
 const SIDEBAR_MODE_KEY = "hai_sidebar_mode_v2";
 
-// Kept in sync with server.py ADMIN_ROLE_NAMES and the App.js route guard.
 const ADMIN_ROLES = ["admin", "superadmin", "management"];
 
 function getRecent() {
@@ -86,6 +85,20 @@ function getInitialMode() {
   try { return localStorage.getItem(SIDEBAR_MODE_KEY) || "full"; } catch { return "full"; }
 }
 
+function getInitialExpanded() {
+  const saved = getExpanded();
+  const defaults = {
+    main: true,
+    "sales-crm": true,
+    "business-operations": true,
+    "products-inventory": true,
+    finance: true,
+    management: true,
+    others: false,
+  };
+  return { ...defaults, ...saved };
+}
+
 function LucideIcon({ name, className }) {
   const Icon = ICON_MAP[name] || ICON_MAP["LayoutDashboard"];
   return <Icon className={className || "w-4 h-4"} />;
@@ -99,14 +112,12 @@ export default function AppSidebar({ onMobileClose }) {
   const [search, setSearch] = useState("");
   const [recent, setRecent] = useState(getRecent());
   const [favorites, setFavorites] = useState(getFavorites());
-  const [expandedSections, setExpandedSections] = useState(() => {
-    const saved = getExpanded();
-    return saved;
-  });
+  const [expandedSections, setExpandedSections] = useState(getInitialExpanded);
   const searchInputRef = useRef(null);
 
   const isMini = mode === "mini";
   const isFull = mode === "full";
+  const isCollapsed = mode === "collapsed";
 
   useEffect(() => {
     const handler = () => {
@@ -120,6 +131,10 @@ export default function AppSidebar({ onMobileClose }) {
   useEffect(() => {
     localStorage.setItem(SIDEBAR_MODE_KEY, mode);
   }, [mode]);
+
+  useEffect(() => {
+    setExpanded(expandedSections);
+  }, [expandedSections]);
 
   const handleToggleSection = useCallback((sectionId) => {
     setExpandedSections((prev) => {
@@ -200,6 +215,7 @@ export default function AppSidebar({ onMobileClose }) {
             onClick={cycleMode}
             className="ml-auto p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors"
             title="Collapse sidebar (Ctrl+B)"
+            aria-label="Collapse sidebar"
           >
             <PanelLeftClose className="w-4 h-4" />
           </button>
@@ -209,6 +225,7 @@ export default function AppSidebar({ onMobileClose }) {
             onClick={cycleMode}
             className="absolute -right-3 top-5 z-50 p-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-100 shadow-md transition-colors"
             title="Expand sidebar (Ctrl+B)"
+            aria-label="Expand sidebar"
           >
             <PanelLeftOpen className="w-3.5 h-3.5" />
           </button>
@@ -232,11 +249,13 @@ export default function AppSidebar({ onMobileClose }) {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search menu..."
                 className="w-full bg-slate-100 border border-slate-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-sky-500 focus:bg-white transition-all font-medium"
+                aria-label="Search navigation"
               />
               {search && (
                 <button
                   onClick={() => { setSearch(""); searchInputRef.current?.focus(); }}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 hover:text-slate-800 px-1 font-bold"
+                  aria-label="Clear search"
                 >
                   ESC
                 </button>
@@ -247,7 +266,7 @@ export default function AppSidebar({ onMobileClose }) {
       </AnimatePresence>
 
       {/* Navigation List */}
-      <nav className="flex-1 overflow-y-auto no-scrollbar py-2 space-y-1 px-2">
+      <nav className="flex-1 overflow-y-auto no-scrollbar py-2 space-y-1 px-2" aria-label="Main navigation">
         {search ? (
           <SearchResults
             results={filteredItems || []}
@@ -273,18 +292,9 @@ export default function AppSidebar({ onMobileClose }) {
             {NAVIGATION_CONFIG.map((section) => {
               if (!user) return null;
               const userRole = (user.role || "").toLowerCase();
-              // Must match the backend's is_admin_role() (admin/superadmin/management).
-              // This list omitted "management", so a management user failed
-              // `section.roles.includes(userRole)` on every section and the whole
-              // sidebar rendered empty -- despite the API granting them full access.
               const isSuperOrAdmin = ADMIN_ROLES.includes(userRole);
 
               const canAccessChild = (c) => isSuperOrAdmin || !c.roles || c.roles.includes(userRole);
-              // A section is reachable if the role can open the section itself OR if it
-              // can see any single child. The old check only looked at section.roles, so
-              // `design-team` (roles admin/sales/design_engineer) was unreachable: its
-              // parent `crm` section lists only admin/sales, hiding the whole group from
-              // a design_engineer even though the child was granted to them.
               const canAccessSection =
                 isSuperOrAdmin ||
                 !section.roles ||
@@ -298,6 +308,8 @@ export default function AppSidebar({ onMobileClose }) {
 
               if (hasChildren && visibleChildren.length === 0) return null;
 
+              const isOthersSection = section.id === "others";
+
               return (
                 <Section
                   key={section.id}
@@ -307,10 +319,12 @@ export default function AppSidebar({ onMobileClose }) {
                   onToggle={() => handleToggleSection(section.id)}
                   isMini={isMini}
                   isFull={isFull}
+                  isCollapsed={isCollapsed}
                   currentPath={location.pathname}
                   onNavigate={handleNavigate}
                   favorites={favorites}
                   onToggleFavorite={handleToggleFavorite}
+                  isOthersSection={isOthersSection}
                 />
               );
             })}
@@ -329,17 +343,18 @@ export default function AppSidebar({ onMobileClose }) {
 
       {/* Bottom User Area */}
       <div className="border-t border-slate-200 p-2 shrink-0 space-y-1 bg-slate-50/50">
-        {mode === "collapsed" && (
+        {isCollapsed && (
           <button
             onClick={cycleMode}
             className="w-full flex items-center justify-center py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors"
             title="Expand sidebar (Ctrl+B)"
+            aria-label="Expand sidebar"
           >
             <PanelLeftOpen className="w-4 h-4" />
           </button>
         )}
 
-        <div className={`flex items-center gap-2.5 px-2 py-1.5 ${mode === 'collapsed' ? 'justify-center' : ''}`}>
+        <div className={`flex items-center gap-2.5 px-2 py-1.5 ${isCollapsed ? 'justify-center' : ''}`}>
           <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-display font-black text-xs shrink-0 shadow-xs">
             {user?.name?.[0]?.toUpperCase() || "A"}
           </div>
@@ -354,6 +369,7 @@ export default function AppSidebar({ onMobileClose }) {
               onClick={handleLogout}
               className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
               title="Logout"
+              aria-label="Logout"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -368,19 +384,15 @@ export default function AppSidebar({ onMobileClose }) {
       animate={{ width: isMini ? 72 : isFull ? 260 : 72 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className="hidden lg:flex flex-col h-screen border-r border-slate-200 bg-white relative z-30 select-none shadow-xs"
+      aria-label="Sidebar navigation"
     >
       {sidebarContent}
     </motion.aside>
   );
 }
 
-function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, isMini, isFull, currentPath, onNavigate, favorites, onToggleFavorite }) {
+function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, isMini, isFull, isCollapsed, currentPath, onNavigate, favorites, onToggleFavorite, isOthersSection }) {
   const hasChildren = section.children && section.children.length > 0;
-  // Bug B3: this used to recompute the filter with a hard-coded `roles.includes("admin")`.
-  // The caller already computed the correct list for the signed-in role and threw it
-  // away, so every accordion body collapsed to admin-only children -- a sales user
-  // saw section headers whose contents never rendered, and `design_engineer` could
-  // never see the one section that listed it. The caller's list is now used directly.
   const visibleChildren = prefiltered ?? [];
 
   const activeChildCount = visibleChildren.filter((c) => c.to && isItemActive(c.to, currentPath)).length;
@@ -405,6 +417,8 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
         onClick={onToggle}
         className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 group ${isMini ? "justify-center" : ""}`}
         title={isMini ? section.label : undefined}
+        aria-expanded={isExpanded}
+        aria-controls={`${section.id}-content`}
       >
         <span className="shrink-0 text-sky-600 group-hover:text-sky-700 transition-colors">
           <LucideIcon name={section.icon} className="w-4 h-4" />
@@ -421,7 +435,7 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
           </>
         )}
         {isMini && activeChildCount > 0 && (
-          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-sky-600" />
+          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-sky-600" aria-label={`${activeChildCount} active items`} />
         )}
       </button>
 
@@ -429,11 +443,14 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
       <AnimatePresence initial={false}>
         {isExpanded && isFull && (
           <motion.div
+            id={`${section.id}-content`}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="overflow-hidden pl-3 pr-1 py-1 space-y-0.5 bg-slate-50/80 rounded-xl my-1 border-l-2 border-sky-400/40"
+            role="region"
+            aria-label={`${section.label} items`}
           >
             {visibleChildren.map((child) => (
               <LeafItem
@@ -476,6 +493,7 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
             ].join(" ");
           }}
           title={isMini ? item.label : undefined}
+          aria-current={isActive ? "page" : undefined}
         >
           {({ isActive: navActive }) => {
             const active = navActive || isActive;
@@ -515,6 +533,7 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
           onClick={onToggleFavorite}
           className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md opacity-0 group-hover/item:opacity-100 transition-all ${isFavorite ? "text-amber-500 opacity-100" : "text-slate-400 hover:text-amber-500"}`}
           title={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
         >
           <Star className={`w-3.5 h-3.5 ${isFavorite ? "fill-amber-500" : ""}`} />
         </button>

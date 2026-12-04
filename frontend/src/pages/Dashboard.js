@@ -4,19 +4,75 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import DashboardGrid from "@/components/dashboard/DashboardGrid";
 import { useDashboardLayout } from "@/components/dashboard/hooks/useDashboardLayout";
-import { Plus, Volume2 } from "lucide-react";
-
-// StageBadge/SourceBadge/stageLabels used to be defined here and imported by
-// Leads.js and LeadDetail.js -- a page module exporting shared UI. They now live
-// in @/components/badges, which is also where bug B5 was fixed (the colour map
-// was keyed on stage ids that do not exist).
-export { StageBadge, SourceBadge } from "@/components/badges";
+import { Plus, Users, Target, Trophy, TrendingUp, ArrowUpRight } from "lucide-react";
+import { StageBadge, SourceBadge } from "@/components/badges";
 
 function greet() {
   const h = new Date().getHours();
   if (h < 12) return "morning";
   if (h < 17) return "afternoon";
   return "evening";
+}
+
+function formatINR(value) {
+  const v = Number(value || 0);
+  if (v >= 10000000) return `₹${(v / 10000000).toFixed(2)}Cr`;
+  if (v >= 100000) return `₹${(v / 100000).toFixed(2)}L`;
+  if (v >= 1000) return `₹${(v / 1000).toFixed(1)}K`;
+  return `₹${v}`;
+}
+
+function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" }) {
+  const colorMap = {
+    sky: { bg: "bg-sky-50", border: "border-sky-100", iconBg: "bg-sky-100", iconColor: "text-sky-600", text: "text-sky-700", trend: "text-emerald-600" },
+    indigo: { bg: "bg-indigo-50", border: "border-indigo-100", iconBg: "bg-indigo-100", iconColor: "text-indigo-600", text: "text-indigo-700", trend: "text-emerald-600" },
+    emerald: { bg: "bg-emerald-50", border: "border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-emerald-700", trend: "text-emerald-600" },
+    amber: { bg: "bg-amber-50", border: "border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-emerald-600" },
+    rose: { bg: "bg-rose-50", border: "border-rose-100", iconBg: "bg-rose-100", iconColor: "text-rose-600", text: "text-rose-700", trend: "text-rose-600" },
+  };
+  const c = colorMap[color] || colorMap.sky;
+
+  return (
+    <div className={`${c.bg} ${c.border} border rounded-xl p-5 shadow-xs transition-all duration-200 hover:shadow-sm hover:border-sky-200`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">{label}</p>
+          <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-slate-900">{value}</p>
+          {trend !== undefined && (
+            <div className="flex items-center gap-1 mt-2">
+              <span className={`text-xs font-bold ${trend >= 0 ? c.trend : 'text-rose-600'}`}>
+                {trend >= 0 ? '▲' : '▼'} {Math.abs(trend)}%
+              </span>
+              <span className="text-xs text-slate-500">{trendLabel}</span>
+            </div>
+          )}
+        </div>
+        <div className={`w-10 h-10 rounded-lg ${c.iconBg} flex items-center justify-center shrink-0`}>
+          <Icon className={`w-5 h-5 ${c.iconColor}`} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function QuickActionButton({ label, icon: Icon, onClick, color = "sky", testid }) {
+  const colorMap = {
+    sky: "bg-sky-600 hover:bg-sky-500 text-white",
+    slate: "bg-white border border-slate-200 hover:bg-slate-50 text-slate-900",
+    indigo: "bg-indigo-600 hover:bg-indigo-500 text-white",
+    emerald: "bg-emerald-600 hover:bg-emerald-500 text-white",
+  };
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      data-testid={testid}
+      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all duration-200 ${colorMap[color] || colorMap.sky}`}
+    >
+      <Icon className="w-4 h-4" />
+      {label}
+    </button>
+  );
 }
 
 export default function Dashboard() {
@@ -26,8 +82,6 @@ export default function Dashboard() {
   const board = useDashboardLayout();
 
   useEffect(() => {
-    // One call feeds every widget; it embeds /dashboard/stats plus the delivery
-    // and inbox data, so the dashboard is a single round trip.
     api
       .get("/dashboard/summary")
       .then((r) => setSummary(r.data))
@@ -35,7 +89,6 @@ export default function Dashboard() {
   }, []);
 
   if (!summary) {
-    // The old page spun forever on failure because the fetch had no catch.
     if (loadError) {
       return (
         <div className="p-12 text-center" data-testid="dashboard-error">
@@ -54,10 +107,7 @@ export default function Dashboard() {
       );
     }
     return (
-      <div
-        className="p-12 text-slate-500 text-sm flex items-center justify-center gap-3"
-        data-testid="dashboard-loading"
-      >
+      <div className="p-12 text-slate-500 text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
         <div className="w-5 h-5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
         <span>Loading Console Workspace…</span>
       </div>
@@ -65,13 +115,22 @@ export default function Dashboard() {
   }
 
   const stats = summary.stats;
+  const byStage = stats.by_stage || {};
+  const totalLeads = stats.total ?? 0;
+  const wonKey = summary.won_key;
+  const lostKey = summary.lost_key;
+  const won = byStage[wonKey] ?? 0;
+  const lost = byStage[lostKey] ?? 0;
+  const inPipeline = Math.max(0, totalLeads - won - lost);
+  const conversionRate = totalLeads > 0 ? ((won / totalLeads) * 100).toFixed(1) : "0";
 
   return (
     <div
-      className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-white min-h-screen text-slate-900"
+      className="p-6 lg:p-8 max-w-[1600px] mx-auto space-y-8 bg-white min-h-screen text-slate-900"
       data-testid="dashboard-page"
     >
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      {/* Header Section */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
           <div className="flex items-center gap-3 text-xs text-sky-700 font-bold uppercase tracking-widest mb-2">
             <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200">
@@ -92,32 +151,72 @@ export default function Dashboard() {
             Good {greet()}, {user?.name?.split(" ")[0]}.
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-xl">
-            Real-time pipeline volume, audio/lighting inventory, active quotes, and project performance.
+            Real-time pipeline overview, active quotes, project performance, and operations.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <Volume2 className="w-4 h-4 text-sky-600" />
-            <span className="text-slate-600 font-semibold mr-1">VU Signal</span>
-            <div className="flex items-end gap-0.5 h-4 w-12">
-              <div className="w-1.5 h-[40%] bg-emerald-500 rounded-sm" />
-              <div className="w-1.5 h-[65%] bg-emerald-500 rounded-sm" />
-              <div className="w-1.5 h-[85%] bg-amber-500 rounded-sm" />
-              <div className="w-1.5 h-[100%] bg-sky-600 rounded-sm" />
-            </div>
-          </div>
-
-          <Link
-            to="/leads/new"
-            data-testid="dashboard-add-lead"
-            className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> New Lead
-          </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <QuickActionButton
+            label="New Lead"
+            icon={Plus}
+            onClick={() => window.location.href = "/leads/new"}
+            color="sky"
+            testid="dashboard-add-lead"
+          />
+          <QuickActionButton
+            label="Create Quotation"
+            icon={Target}
+            onClick={() => window.location.href = "/quotations/new"}
+            color="slate"
+            testid="dashboard-create-quotation"
+          />
+          <QuickActionButton
+            label="Add Customer"
+            icon={Users}
+            onClick={() => window.location.href = "/customers"}
+            color="slate"
+            testid="dashboard-add-customer"
+          />
         </div>
       </header>
 
+      {/* KPI Cards Row */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Key Performance Indicators">
+        <KPICard
+          label="Total Leads"
+          value={totalLeads.toLocaleString()}
+          icon={Users}
+          color="sky"
+          trend={stats.leads_trend}
+          trendLabel="vs last period"
+        />
+        <KPICard
+          label="Active Pipeline"
+          value={inPipeline.toLocaleString()}
+          icon={Target}
+          color="indigo"
+          trend={stats.pipeline_trend}
+          trendLabel="vs last period"
+        />
+        <KPICard
+          label="Won Deals"
+          value={won.toLocaleString()}
+          icon={Trophy}
+          color="emerald"
+          trend={stats.won_trend}
+          trendLabel="vs last period"
+        />
+        <KPICard
+          label="Conversion Rate"
+          value={`${conversionRate}%`}
+          icon={TrendingUp}
+          color="amber"
+          trend={stats.conversion_trend}
+          trendLabel="vs last period"
+        />
+      </section>
+
+      {/* Dashboard Grid Widgets */}
       <DashboardGrid
         layout={board.layout}
         hidden={board.hidden}
@@ -134,3 +233,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+export { StageBadge, SourceBadge } from "@/components/badges";

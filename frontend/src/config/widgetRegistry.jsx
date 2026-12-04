@@ -1,6 +1,5 @@
-import { Plus, LayoutGrid, Target, PieChart, BarChart3, FileText, Crown, Tag, Calendar, List, FolderKanban, CheckSquare, ShoppingCart, Truck, Bell } from "lucide-react";
+import { Plus, LayoutGrid, Target, PieChart, BarChart3, FileText, Crown, Tag, Calendar, List, FolderKanban, CheckSquare, ShoppingCart, Truck, Bell, Users, Trophy, TrendingUp, BarChart2, ShieldCheck, Ship, Warehouse } from "lucide-react";
 
-import LeadsWidget from "@/components/dashboard/widgets/LeadsWidget";
 import LeadsInflowWidget from "@/components/dashboard/widgets/LeadsInflowWidget";
 import { LeadSourcesWidget, QuotationStatusWidget } from "@/components/dashboard/widgets/DonutWidgets";
 import PipelineByStageWidget from "@/components/dashboard/widgets/PipelineByStageWidget";
@@ -29,7 +28,6 @@ import {
  * a row of sub-cards or provides its own header), so no WidgetShell chrome wraps it.
  */
 export const WIDGETS = {
-  kpi_leads: { label: "Lead KPIs", icon: LayoutGrid, component: LeadsWidget, bare: true, full: true },
   leads_inflow: { label: "Lead Inflow", icon: Target, component: LeadsInflowWidget },
   lead_sources: { label: "Lead Sources", icon: PieChart, component: LeadSourcesWidget },
   pipeline_by_stage: { label: "Pipeline by Stage", icon: BarChart3, component: PipelineByStageWidget },

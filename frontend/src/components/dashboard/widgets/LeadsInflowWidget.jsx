@@ -34,8 +34,8 @@ export default function LeadsInflowWidget({ stats }) {
         <AreaChart data={trend} margin={{ left: -20, top: 10 }}>
           <defs>
             <linearGradient id="leadGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#0284c7" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#0284c7" stopOpacity={0} />
+              <stop offset="5%" stopColor="#0789C5" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#0789C5" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid stroke="#e2e8f0" vertical={false} />
@@ -48,7 +48,7 @@ export default function LeadsInflowWidget({ stats }) {
           />
           <YAxis tick={{ fontSize: 11, fill: "#64748b" }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip contentStyle={tooltipStyle} />
-          <Area type="monotone" dataKey="count" stroke="#0284c7" strokeWidth={3} fill="url(#leadGrad)" />
+          <Area type="monotone" dataKey="count" stroke="#0789C5" strokeWidth={3} fill="url(#leadGrad)" />
         </AreaChart>
       </ResponsiveContainer>
     </div>
