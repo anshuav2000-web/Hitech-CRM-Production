@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -18,13 +18,13 @@ export default function Leads() {
   const [users, setUsers] = useState([]);
   const [msg, setMsg] = useState("");
 
-  const load = () => {
+  const load = useCallback(() => {
     const params = {};
     if (search) params.search = search;
     if (stage) params.stage = stage;
     if (source) params.source = source;
     api.get("/leads", { params }).then((r) => setLeads(r.data || []));
-  };
+  }, [search, stage, source]);
 
   useEffect(() => {
     api.get("/users/roster").then((r) => setUsers(r.data || []));
@@ -33,7 +33,7 @@ export default function Leads() {
   useEffect(() => {
     const t = setTimeout(load, 250);
     return () => clearTimeout(t);
-  }, [search, stage, source]);
+  }, [load]);
 
   const userName = (id) => users.find((u) => u.id === id)?.name || "—";
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { 
   ShieldCheck, Calculator, AlertCircle, ArrowUpRight, Flame, Thermometer, Snowflake, BadgePercent, Sparkles
@@ -23,11 +23,7 @@ export default function Qualification() {
     urgency: "medium"
   });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       const res = await api.get("/leads");
@@ -41,16 +37,20 @@ export default function Qualification() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [fetchLeadQualification]);
 
-  const fetchLeadQualification = async (leadId) => {
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const fetchLeadQualification = useCallback(async (leadId) => {
     try {
       const res = await api.get(`/leads/${leadId}/qualification`);
       setQualifications(res.data);
     } catch (err) {
       setQualifications([]);
     }
-  };
+  }, []);
 
   const handleLeadChange = (e) => {
     const leadId = e.target.value;

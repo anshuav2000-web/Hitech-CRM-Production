@@ -530,3 +530,13 @@ Migration-driven and idempotent, in `backend/migrations_seed_data.py`:
 **Temp data removed:** 33 test/probe rows (leads, quotations) plus orphaned tasks. Retained
 business seed data: 3 customers (Taj, Marriott, ITC), 3 projects, 3 tasks, 2 contacts,
 1 supplier PO.
+
+## Repair sprint progress (feat/pro-crm-overhaul)
+- Completed: repo inspection; branches created; frontend production build passes with warnings only.
+- Completed: fixed React Hook exhaustive-deps warnings in Leads.js and Qualification.js.
+- Completed: CODEBASE_AUDIT.md created; all API/database rows marked BLOCKED (no live DB).
+- Completed: git committed initial repair + docs on feat/pro-crm-overhaul.
+- Pending: active SSH tunnel/working DATABASE_URL to runtime-test backend/API.
+- Pending: full page-by-page UI/UX overhaul, tests, lint/type-check/build, deployment.
+- Blocked: Supabase connectivity verification (tunnel to 127.0.0.1:15432 not active).
+Database: NOT modified; no migrations executed; no production records touched.
