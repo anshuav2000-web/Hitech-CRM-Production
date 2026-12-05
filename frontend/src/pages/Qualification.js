@@ -79,15 +79,15 @@ export default function Qualification() {
   const getClassificationBadge = (cls) => {
     switch (cls) {
       case "hot":
-        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200"><Flame className="w-3.5 h-3.5 fill-rose-500 animate-pulse" /> Hot Lead</span>;
+        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FFF1F2] text-rose-700 border border-[#FECACA]"><Flame className="w-3.5 h-3.5 fill-rose-500 animate-pulse" /> Hot Lead</span>;
       case "warm":
-        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200"><Thermometer className="w-3.5 h-3.5" /> Warm Lead</span>;
+        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#FFFBEB] text-amber-700 border border-[#FDE68A]"><Thermometer className="w-3.5 h-3.5" /> Warm Lead</span>;
       case "cold":
         return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#EEF3FA] text-[#234A7E] border border-[#C9D8EC]"><Snowflake className="w-3.5 h-3.5" /> Cold Lead</span>;
       case "qualified":
-        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><ShieldCheck className="w-3.5 h-3.5" /> Qualified</span>;
+        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#059669] border border-[#BBF7D0]"><ShieldCheck className="w-3.5 h-3.5" /> Qualified</span>;
       default:
-        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-accent text-slate-700 border border-border"><AlertCircle className="w-3.5 h-3.5" /> Unqualified</span>;
+        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-accent text-muted-foreground border border-border"><AlertCircle className="w-3.5 h-3.5" /> Unqualified</span>;
     }
   };
 
@@ -120,7 +120,7 @@ export default function Qualification() {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-accent border border-border rounded-2xl p-6 space-y-6">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">Select Active Lead for Evaluation</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-2">Select Active Lead for Evaluation</label>
                 <select
                   value={selectedLeadId}
                   onChange={handleLeadChange}
@@ -140,7 +140,7 @@ export default function Qualification() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Budget */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Budget Allocation</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Budget Allocation</label>
                     <select
                       value={bant.budget}
                       onChange={(e) => setBant({ ...bant, budget: e.target.value })}
@@ -155,7 +155,7 @@ export default function Qualification() {
 
                   {/* Authority */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Decision Authority</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Decision Authority</label>
                     <select
                       value={bant.authority}
                       onChange={(e) => setBant({ ...bant, authority: e.target.value })}
@@ -170,7 +170,7 @@ export default function Qualification() {
 
                   {/* Need */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Need Analysis</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Need Analysis</label>
                     <select
                       value={bant.need}
                       onChange={(e) => setBant({ ...bant, need: e.target.value })}
@@ -186,7 +186,7 @@ export default function Qualification() {
 
                   {/* Timeline */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Project Timeline</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Project Timeline</label>
                     <select
                       value={bant.timeline}
                       onChange={(e) => setBant({ ...bant, timeline: e.target.value })}
@@ -202,7 +202,7 @@ export default function Qualification() {
 
                   {/* Product Fit */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Product Catalog Fit</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Product Catalog Fit</label>
                     <select
                       value={bant.product_fit}
                       onChange={(e) => setBant({ ...bant, product_fit: e.target.value })}
@@ -217,7 +217,7 @@ export default function Qualification() {
 
                   {/* Business Size */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Business Scale</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Business Scale</label>
                     <select
                       value={bant.business_size}
                       onChange={(e) => setBant({ ...bant, business_size: e.target.value })}
@@ -240,7 +240,7 @@ export default function Qualification() {
                     onChange={(e) => setBant({ ...bant, decision_maker: e.target.checked })}
                     className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-border rounded"
                   />
-                  <label htmlFor="decision_maker" className="text-sm font-semibold text-slate-700 cursor-pointer">
+                  <label htmlFor="decision_maker" className="text-sm font-semibold text-muted-foreground cursor-pointer">
                     Confirm directly communicating with a verified budget owner / decision authority
                   </label>
                 </div>
@@ -260,9 +260,9 @@ export default function Qualification() {
 
           {/* Right Column: Calculations & History */}
           <div className="space-y-6">
-            <div className="bg-[#0F172A] text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
-              <h3 className="font-display text-lg font-bold flex items-center gap-2 text-[#6E9FCC]">
-                <ShieldCheck className="w-5 h-5 text-[#6E9FCC]" /> Lead Qualification Status
+            <div className="bg-card text-white rounded-2xl p-6 space-y-6 shadow-xl border border-border">
+              <h3 className="font-display text-lg font-bold flex items-center gap-2 text-[#2B579A]">
+                <ShieldCheck className="w-5 h-5 text-[#2B579A]" /> Lead Qualification Status
               </h3>
 
               {qualifications.length === 0 ? (
@@ -272,13 +272,13 @@ export default function Qualification() {
               ) : (
                 <div className="space-y-6">
                   {/* Score circle */}
-                  <div className="flex flex-col items-center justify-center p-4 border border-slate-800 rounded-2xl bg-slate-950">
+                  <div className="flex flex-col items-center justify-center p-4 border border-border rounded-2xl bg-card">
                     <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Qualification Score</span>
-                    <span className="text-5xl font-extrabold text-white mt-2 font-mono">{qualifications[0].score}<span className="text-sm text-[#6E9FCC]">/100</span></span>
+                    <span className="text-5xl font-extrabold text-white mt-2 font-mono">{qualifications[0].score}<span className="text-sm text-[#2B579A]">/100</span></span>
                     <div className="mt-4">{getClassificationBadge(qualifications[0].classification)}</div>
                   </div>
 
-                  <div className="space-y-3.5 border-t border-slate-800 pt-4 text-sm font-medium">
+                  <div className="space-y-3.5 border-t border-border pt-4 text-sm font-medium">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Budget Match:</span>
                       <span className="text-white capitalize">{qualifications[0].budget}</span>
@@ -303,7 +303,7 @@ export default function Qualification() {
             {/* Historical Log */}
             <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
               <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">Evaluation History</h3>
-              <div className="divide-y divide-slate-100 max-h-60 overflow-y-auto pr-2">
+              <div className="divide-y divide-border max-h-60 overflow-y-auto pr-2">
                 {qualifications.map((q, idx) => (
                   <div key={idx} className="py-3 flex justify-between items-center text-xs font-medium">
                     <div>

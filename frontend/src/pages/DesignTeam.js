@@ -76,13 +76,13 @@ export default function DesignTeam() {
   const getStatusBadge = (status) => {
     switch (status) {
       case "approved":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Approved</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#059669] border border-[#BBF7D0]">Approved</span>;
       case "review":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">In Review</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">In Review</span>;
       case "in_progress":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">In Progress</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFBEB] text-amber-700 border border-[#FDE68A]">In Progress</span>;
       default:
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-accent text-slate-700 border border-border">Pending</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-accent text-muted-foreground border border-border">Pending</span>;
     }
   };
 
@@ -130,14 +130,14 @@ export default function DesignTeam() {
               <p className="text-sm text-muted-foreground max-w-sm mx-auto">Create a drawing task for floor plans, custom sound layouts, or venue elevations.</p>
             </div>
           ) : (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-border">
               {designTasks.map((task) => (
                 <div key={task.id} className="p-6 hover:bg-accent transition-all flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">
                       {getStatusBadge(task.status)}
                       <span className="text-xs font-bold text-[#2B579A] uppercase bg-[#EEF3FA] px-2.5 py-0.5 rounded-md border border-[#C9D8EC] capitalize">{task.drawing_type?.replace("_", " ")}</span>
-                      <span className="text-xs font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-md">Revision v{task.revision}</span>
+                      <span className="text-xs font-mono font-bold bg-[#FFFBEB] text-amber-700 border border-[#FDE68A] px-2.5 py-0.5 rounded-md">Revision v{task.revision}</span>
                       <span className="text-xs text-muted-foreground font-mono font-semibold">Due: {task.due_date}</span>
                     </div>
                     <h4 className="font-display text-lg font-bold text-foreground">{task.title}</h4>
@@ -153,7 +153,7 @@ export default function DesignTeam() {
                       <>
                         <button
                           onClick={() => handleUpdateStatus(task.id, "in_progress")}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-accent border border-border cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-muted-foreground hover:bg-accent border border-border cursor-pointer"
                         >
                           Work on it
                         </button>
@@ -165,7 +165,7 @@ export default function DesignTeam() {
                         </button>
                         <button
                           onClick={() => handleUpdateStatus(task.id, "approved")}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-[#059669] bg-[#ECFDF5] hover:bg-emerald-100 border border-[#BBF7D0] cursor-pointer"
                         >
                           Sign-off & Approve
                         </button>
@@ -181,18 +181,18 @@ export default function DesignTeam() {
 
       {/* Assignment Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in text-foreground">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Assign CAD Drawing Task
               </h3>
-              <button onClick={() => setShowModal(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowModal(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
             </div>
             
             <form onSubmit={handleCreateTask} className="space-y-4">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Select Lead / Installation</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Select Lead / Installation</label>
                 <select
                   value={form.lead_id}
                   onChange={(e) => setForm({ ...form, lead_id: e.target.value })}
@@ -205,7 +205,7 @@ export default function DesignTeam() {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Drawing Title *</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Drawing Title *</label>
                 <input
                   required
                   type="text"
@@ -217,7 +217,7 @@ export default function DesignTeam() {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Acoustic Elevation / Drawing Guidelines</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Acoustic Elevation / Drawing Guidelines</label>
                 <textarea
                   rows={3}
                   required
@@ -230,7 +230,7 @@ export default function DesignTeam() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Drawing Category</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Drawing Category</label>
                   <select
                     value={form.drawing_type}
                     onChange={(e) => setForm({ ...form, drawing_type: e.target.value })}
@@ -243,7 +243,7 @@ export default function DesignTeam() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Target Due Date</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Target Due Date</label>
                   <input
                     type="date"
                     required
@@ -254,7 +254,7 @@ export default function DesignTeam() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex justify-end gap-3 pt-4 border-t border-border">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}

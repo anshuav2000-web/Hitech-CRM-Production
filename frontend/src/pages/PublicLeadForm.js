@@ -63,10 +63,10 @@ export default function PublicLeadForm() {
                 <PF label="What are you looking for?" v={form.interested_in} onV={(v) => setForm({ ...form, interested_in: v })} testid="pub-interest" />
                 <div>
                   <label className="label-eyebrow block mb-1.5">Additional details</label>
-                  <textarea rows={3} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" data-testid="pub-notes" />
+                  <textarea rows={3} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" data-testid="pub-notes" />
                 </div>
-                {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
-                <button type="submit" disabled={saving} data-testid="pub-submit" className="w-full text-white px-4 py-3 rounded-md text-sm font-medium hover:opacity-90 transition-all disabled:opacity-60" style={{ background: "#DC2626" }}>
+                {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
+                <button type="submit" disabled={saving} data-testid="pub-submit" className="w-full text-white px-4 py-3 rounded-md text-sm font-medium hover:opacity-90 transition-all disabled:opacity-60" className="bg-[#2B579A]">
                   {saving ? "Submitting…" : "Submit enquiry"}
                 </button>
               </form>
@@ -95,7 +95,7 @@ function PF({ label, v, onV, type = "text", required, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-1.5">{label}</label>
-      <input data-testid={testid} required={required} type={type} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2.5 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} required={required} type={type} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2.5 focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }

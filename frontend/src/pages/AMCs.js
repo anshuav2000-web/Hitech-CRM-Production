@@ -4,10 +4,10 @@ import { useAuth } from "@/context/AuthContext";
 import { Plus, ShieldCheck, AlertTriangle, Trash2, X } from "lucide-react";
 
 const statusStyle = {
-  active:    "bg-green-50 text-green-700 border-green-200",
-  expired:   "bg-accent text-slate-700 border-border",
-  renewed:   "bg-blue-50 text-blue-700 border-blue-200",
-  cancelled: "bg-red-50 text-red-700 border-red-200",
+  active:    "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
+  expired:   "bg-accent text-muted-foreground border-border",
+  renewed:   "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+  cancelled: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
 };
 
 const daysToEnd = (end) => Math.ceil((new Date(end) - new Date()) / (1000 * 60 * 60 * 24));
@@ -64,16 +64,16 @@ export default function AMCs() {
           <p className="text-sm text-muted-foreground mt-1">{totalActive} active · ₹{totalValue.toLocaleString("en-IN", { maximumFractionDigits: 0 })} recurring value · {expiring.length} expiring in 60 days</p>
         </div>
         {isAdmin && (
-          <button onClick={() => setShowForm(true)} data-testid="amc-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" style={{ background: "#DC2626" }}>
+          <button onClick={() => setShowForm(true)} data-testid="amc-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" className="bg-[#2B579A]">
             <Plus className="w-4 h-4" /> New AMC
           </button>
         )}
       </header>
 
       {expiring.length > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-md p-4 mb-4 flex items-start gap-3" data-testid="amc-alert">
+        <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-md p-4 mb-4 flex items-start gap-3" data-testid="amc-alert">
           <AlertTriangle className="w-4 h-4 text-amber-700 mt-0.5 shrink-0" />
-          <div className="text-sm text-amber-900">
+          <div className="text-sm text-[#92400E]">
             <strong>{expiring.length} AMC{expiring.length === 1 ? "" : "s"}</strong> expiring within 60 days · total renewal value <strong>₹{expiring.reduce((s, a) => s + Number(a.value || 0), 0).toLocaleString("en-IN")}</strong>. Reach out to customers now to lock in the renewal.
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function AMCs() {
               const days = daysToEnd(a.end_date);
               const isExpiringSoon = a.status === "active" && days <= 60;
               return (
-                <tr key={a.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors" data-testid={`amc-row-${a.id}`}>
+                <tr key={a.id} className="border-b border-border hover:bg-accent/50 transition-colors" data-testid={`amc-row-${a.id}`}>
                   <td className="px-6 py-3.5">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-muted-foreground" />
@@ -109,7 +109,7 @@ export default function AMCs() {
                   </td>
                   <td className="px-6 py-3.5 text-xs text-muted-foreground">{a.serial_numbers?.length || 0} serial{a.serial_numbers?.length === 1 ? "" : "s"}</td>
                   <td className="px-6 py-3.5 text-xs text-muted-foreground">
-                    {a.start_date} → <strong className={isExpiringSoon ? "text-amber-700" : "text-slate-700"}>{a.end_date}</strong>
+                    {a.start_date} → <strong className={isExpiringSoon ? "text-amber-700" : "text-muted-foreground"}>{a.end_date}</strong>
                     {a.status === "active" && (
                       <div className="text-[10px] uppercase tracking-wider mt-0.5" style={{ color: days < 0 ? "#DC2626" : days <= 60 ? "#D97706" : "#64748B" }}>
                         {days < 0 ? `expired ${Math.abs(days)}d ago` : `${days} days left`}
@@ -126,7 +126,7 @@ export default function AMCs() {
                         {isExpiringSoon && (
                           <button onClick={() => renew(a)} data-testid={`amc-renew-${a.id}`} className="text-xs text-white bg-green-600 hover:bg-green-700 px-2 py-1 rounded-md">Renew +1y</button>
                         )}
-                        <button onClick={() => remove(a.id)} className="text-muted-foreground hover:text-red-600"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => remove(a.id)} className="text-muted-foreground hover:text-muted-foreground"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     )}
                   </td>
@@ -138,7 +138,7 @@ export default function AMCs() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="amc-form-modal">
+        <div className="fixed inset-0 bg-card/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="amc-form-modal">
           <div className="bg-card rounded-md border border-border max-w-xl w-full">
             <div className="px-5 py-3 border-b border-border flex items-center justify-between">
               <div className="font-display text-lg font-bold text-foreground">New AMC</div>
@@ -157,10 +157,10 @@ export default function AMCs() {
                 <label className="label-eyebrow block mb-1.5">Notes</label>
                 <textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full border border-border rounded-md text-sm px-3 py-2" />
               </div>
-              {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
+              {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-                <button type="submit" data-testid="amc-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" style={{ background: "#DC2626" }}>Create AMC</button>
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+                <button type="submit" data-testid="amc-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" className="bg-[#2B579A]">Create AMC</button>
               </div>
             </form>
           </div>
@@ -174,7 +174,7 @@ function Field({ label, v, onV, type = "text", required, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-1.5">{label}</label>
-      <input data-testid={testid} type={type} required={required} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} required={required} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }

@@ -160,7 +160,7 @@ export default function PurchaseOrders() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Purchase Order No *</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Purchase Order No *</label>
                   <input
                     type="text"
                     required
@@ -170,7 +170,7 @@ export default function PurchaseOrders() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Select Supplier / Manufacturer</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Select Supplier / Manufacturer</label>
                   <select
                     value={selectedSupplierId}
                     onChange={(e) => setSelectedSupplierId(e.target.value)}
@@ -186,7 +186,7 @@ export default function PurchaseOrders() {
               {/* Items */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-display text-sm font-bold text-slate-800 uppercase tracking-wide">Itemized Supply Order</h4>
+                  <h4 className="font-display text-sm font-bold text-foreground uppercase tracking-wide">Itemized Supply Order</h4>
                   <button
                     type="button"
                     onClick={handleAddItem}
@@ -202,7 +202,7 @@ export default function PurchaseOrders() {
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="absolute right-4 top-4 text-muted-foreground hover:text-rose-600 cursor-pointer transition-colors"
+                        className="absolute right-4 top-4 text-muted-foreground hover:text-[#E11D48] cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -253,7 +253,7 @@ export default function PurchaseOrders() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Payment Schedule & Terms</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Payment Schedule & Terms</label>
                   <input
                     type="text"
                     value={paymentTerms}
@@ -262,7 +262,7 @@ export default function PurchaseOrders() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Additional Procurement Notes</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Additional Procurement Notes</label>
                   <input
                     type="text"
                     value={notes}
@@ -287,8 +287,8 @@ export default function PurchaseOrders() {
 
           {/* Right Column: Values & History */}
           <div className="space-y-6">
-            <div className="bg-[#0F172A] text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
-              <h3 className="font-display text-sm font-bold text-[#6E9FCC] uppercase tracking-wider">Purchase Order Totals</h3>
+            <div className="bg-card text-white rounded-2xl p-6 space-y-6 shadow-xl border border-border">
+              <h3 className="font-display text-sm font-bold text-[#2B579A] uppercase tracking-wider">Purchase Order Totals</h3>
               
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-sm font-medium text-muted-foreground">
@@ -299,9 +299,9 @@ export default function PurchaseOrders() {
                   <span>Customs / Standard GST (18%):</span>
                   <span className="font-mono text-white text-base">₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
-                <div className="border-t border-slate-800 pt-4 flex justify-between items-center text-base font-extrabold text-[#6E9FCC]">
+                <div className="border-t border-border pt-4 flex justify-between items-center text-base font-extrabold text-[#2B579A]">
                   <span>PO Total:</span>
-                  <span className="font-mono text-xl text-[#6E9FCC]">₹{total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                  <span className="font-mono text-xl text-[#2B579A]">₹{total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
               </div>
             </div>
@@ -311,12 +311,12 @@ export default function PurchaseOrders() {
               <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#2B579A]" /> Issued Purchase Orders (POs)
               </h3>
-              <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
+              <div className="divide-y divide-border max-h-72 overflow-y-auto pr-1">
                 {purchaseOrders.map((po) => (
                   <div key={po.id} className="py-3.5 space-y-1.5 text-xs font-semibold">
                     <div className="flex items-center justify-between">
                       <span className="text-foreground font-bold">{po.po_no}</span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize">{po.status}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] border border-[#BBF7D0] capitalize">{po.status}</span>
                     </div>
                     <div className="flex justify-between text-muted-foreground font-mono">
                       <span>{po.supplier_name}</span>

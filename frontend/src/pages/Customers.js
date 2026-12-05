@@ -45,7 +45,7 @@ export default function Customers() {
           <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Customers</h1>
           <p className="text-sm text-muted-foreground mt-1">{items.length} customers in your workspace</p>
         </div>
-        <button onClick={() => setShowForm(true)} data-testid="customers-add-btn" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+        <button onClick={() => setShowForm(true)} data-testid="customers-add-btn" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors">
           <Plus className="w-4 h-4" /> Add New
         </button>
       </header>
@@ -78,8 +78,8 @@ export default function Customers() {
             <Field label="Total Value (₹)" type="number" value={form.total_value} onChange={(v) => update("total_value", v)} testid="cf-value" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button type="submit" data-testid="cf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800">Save</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button type="submit" data-testid="cf-submit" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent">Save</button>
           </div>
         </form>
       )}
@@ -102,14 +102,14 @@ export default function Customers() {
               <tr><td colSpan={7} className="px-6 py-14 text-center text-muted-foreground">No customers yet.</td></tr>
             )}
             {items.map((c) => (
-              <tr key={c.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors">
+              <tr key={c.id} className="border-b border-border hover:bg-accent/50 transition-colors">
                 <td className="px-6 py-3.5"><Link to={`/customers/${c.id}`} className="font-medium text-foreground hover:underline" data-testid={`customer-row-${c.id}`}>{c.name}</Link></td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.company || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.email || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.phone || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.city || "—"}</td>
                 <td className="px-6 py-3.5"><SegmentBadge segment={c.segment} /></td>
-                <td className="px-6 py-3.5 text-slate-700">{c.total_value ? `₹${Number(c.total_value).toLocaleString("en-IN")}` : "—"}</td>
+                <td className="px-6 py-3.5 text-muted-foreground">{c.total_value ? `₹${Number(c.total_value).toLocaleString("en-IN")}` : "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -122,9 +122,9 @@ export default function Customers() {
 function SegmentBadge({ segment }) {
   const map = {
     enterprise: "bg-purple-50 text-purple-700 border-purple-200",
-    smb: "bg-blue-50 text-blue-700 border-blue-200",
-    startup: "bg-green-50 text-green-700 border-green-200",
-    government: "bg-amber-50 text-amber-700 border-amber-200",
+    smb: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+    startup: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
+    government: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
     education: "bg-pink-50 text-pink-700 border-pink-200",
   };
   return (
@@ -136,7 +136,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -146,7 +146,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

@@ -68,7 +68,7 @@ export default function Leads() {
       </header>
 
       {msg && (
-        <div className="p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between font-bold">
+        <div className="p-4 rounded-xl border border-emerald-300 bg-[#ECFDF5] text-emerald-800 text-xs flex items-center justify-between font-bold">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
@@ -101,7 +101,7 @@ export default function Leads() {
 
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full text-left text-sm text-muted-foreground">
             <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Client Name</th>
@@ -113,7 +113,7 @@ export default function Leads() {
                 <th className="px-6 py-4 font-bold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {leads.length === 0 && (
                 <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground font-medium">No matching leads found.</td></tr>
               )}
@@ -124,31 +124,31 @@ export default function Leads() {
                       {l.name}
                     </Link>
                   </td>
-                  <td className="px-6 py-4 text-slate-700 font-medium">{l.company || "—"}</td>
+                  <td className="px-6 py-4 text-muted-foreground font-medium">{l.company || "—"}</td>
                   <td className="px-6 py-4 text-xs font-medium">
                     {l.email && <div className="text-foreground font-bold">{l.email}</div>}
                     {l.phone && <div className="text-muted-foreground">{l.phone}</div>}
                   </td>
                   <td className="px-6 py-4"><SourceBadge source={l.source} /></td>
                   <td className="px-6 py-4"><StageBadge stage={l.stage} /></td>
-                  <td className="px-6 py-4 text-xs font-bold text-slate-800">{userName(l.assigned_to)}</td>
+                  <td className="px-6 py-4 text-xs font-bold text-foreground">{userName(l.assigned_to)}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="inline-flex items-center gap-1.5 justify-end">
                       <Link
                         to={`/leads/${l.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2.5 py-1 rounded-lg transition-all"
                         title="View & Edit Lead Details"
                       >
-                        <Pencil className="w-3 h-3 text-slate-700" /> View / Edit
+                        <Pencil className="w-3 h-3 text-muted-foreground" /> View / Edit
                       </Link>
 
                       {isAdmin && (
                         <button
                           onClick={() => deleteLead(l.id, l.name)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                           title="Super Admin Delete Lead"
                         >
-                          <Trash2 className="w-3 h-3 text-rose-600" /> Delete
+                          <Trash2 className="w-3 h-3 text-[#E11D48]" /> Delete
                         </button>
                       )}
                     </div>

@@ -213,7 +213,7 @@ export default function Team() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowRoleModal(true)}
-            className="inline-flex items-center gap-2 bg-accent border border-border text-foreground px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-200 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-accent border border-border text-foreground px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-accent transition-all cursor-pointer"
           >
             <Shield className="w-4 h-4 text-[#2B579A]" /> Create Custom Role
           </button>
@@ -228,7 +228,7 @@ export default function Team() {
       </header>
 
       {msg && (
-        <div className="p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between font-bold">
+        <div className="p-4 rounded-xl border border-emerald-300 bg-[#ECFDF5] text-emerald-800 text-xs flex items-center justify-between font-bold">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
@@ -294,14 +294,14 @@ export default function Team() {
 
       {/* Pending Brand Access Requests */}
       {requests.length > 0 && (
-        <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-3" data-testid="pending-requests">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
+        <div className="p-5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] space-y-3" data-testid="pending-requests">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#92400E]">
             <ShieldCheck className="w-4 h-4 text-amber-600" />
             <span>Pending Brand Access Requests ({requests.length})</span>
           </div>
           <div className="space-y-2">
             {requests.map((r) => (
-              <div key={r.id} className="bg-card border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-4 shadow-2xs">
+              <div key={r.id} className="bg-card border border-[#FDE68A] rounded-xl p-3 flex items-center justify-between gap-4 shadow-2xs">
                 <div className="text-xs">
                   <span className="font-bold text-foreground">{r.user_name}</span>
                   <span className="text-muted-foreground"> requests catalog access to </span>
@@ -309,10 +309,10 @@ export default function Team() {
                   {r.reason && <span className="text-muted-foreground italic ml-2">"{r.reason}"</span>}
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => actionRequest(r.id, "approve")} className="px-3 py-1 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">
+                  <button onClick={() => actionRequest(r.id, "approve")} className="px-3 py-1 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-[#ECFDF5]0">
                     Approve
                   </button>
-                  <button onClick={() => actionRequest(r.id, "deny")} className="px-3 py-1 rounded-lg text-xs font-bold text-muted-foreground bg-accent hover:bg-slate-200">
+                  <button onClick={() => actionRequest(r.id, "deny")} className="px-3 py-1 rounded-lg text-xs font-bold text-muted-foreground bg-accent hover:bg-accent">
                     Deny
                   </button>
                 </div>
@@ -338,7 +338,7 @@ export default function Team() {
                   <th className="px-6 py-4 font-bold text-right">Actions & Onboarding</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {filteredUsers.map((u) => (
                   <tr key={u.id} className="hover:bg-accent transition-colors group" data-testid={`user-row-${u.id}`}>
                     <td className="px-6 py-4 font-bold text-foreground">
@@ -375,7 +375,7 @@ export default function Team() {
                     </td>
                     <td className="px-6 py-4">
                       {["admin", "superadmin"].includes(u.role) ? (
-                        <span className="text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">All Brands Granted</span>
+                        <span className="text-xs text-[#059669] font-bold bg-[#ECFDF5] border border-[#BBF7D0] px-2.5 py-0.5 rounded-full">All Brands Granted</span>
                       ) : (
                         <div className="flex flex-wrap gap-1 max-w-xs max-h-16 overflow-y-auto no-scrollbar">
                           {(u.allowed_brands || []).map((b) => (
@@ -391,23 +391,23 @@ export default function Team() {
                         {/* Send Welcome Email */}
                         <button
                           onClick={() => sendWelcomeEmail(u.id, u.name, u.email)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#234A7E] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                           title="Send Welcome & Onboarding Email with Credentials"
                         >
-                          <Send className="w-3 h-3 text-indigo-600" /> Send Mail
+                          <Send className="w-3 h-3 text-[#2B579A]" /> Send Mail
                         </button>
 
                         {/* Edit Employee Details */}
                         <button
                           onClick={() => openEditUser(u)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2 py-1 rounded-lg transition-all cursor-pointer"
                           title="Edit Employee Details & Brand Access"
                         >
                           <Pencil className="w-3 h-3 text-muted-foreground" /> Edit
                         </button>
 
                         {!["admin", "superadmin"].includes(u.role) && (
-                          <button onClick={() => removeUser(u.id)} className="p-1.5 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 rounded-lg">
+                          <button onClick={() => removeUser(u.id)} className="p-1.5 text-muted-foreground hover:text-[#E11D48] hover:bg-[#FFF1F2] rounded-lg">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         )}
@@ -432,7 +432,7 @@ export default function Team() {
                   {r.is_system ? (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent text-muted-foreground border border-border">System Built-In</span>
                   ) : (
-                    <button onClick={() => deleteCustomRole(r.id)} className="text-muted-foreground hover:text-rose-600 p-1">
+                    <button onClick={() => deleteCustomRole(r.id)} className="text-muted-foreground hover:text-[#E11D48] p-1">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
@@ -458,7 +458,7 @@ export default function Team() {
 
       {/* Add / Edit Employee Modal */}
       {showUserModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-card border border-border rounded-2xl w-full max-w-2xl p-6 space-y-4 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-display text-xl font-bold text-foreground">
@@ -467,7 +467,7 @@ export default function Team() {
               <button onClick={() => setShowUserModal(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
             </div>
 
-            {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-bold">{err}</div>}
+            {err && <div className="p-3 text-xs bg-[#FFF1F2] border border-[#FECACA] text-rose-700 rounded-xl font-bold">{err}</div>}
 
             <form onSubmit={submitUser} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -567,7 +567,7 @@ export default function Team() {
 
       {/* Add Custom Role Modal */}
       {showRoleModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border border-border rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
@@ -575,7 +575,7 @@ export default function Team() {
               </h3>
               <button onClick={() => setShowRoleModal(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
             </div>
-            {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl">{err}</div>}
+            {err && <div className="p-3 text-xs bg-[#FFF1F2] border border-[#FECACA] text-rose-700 rounded-xl">{err}</div>}
 
             <form onSubmit={submitRole} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">

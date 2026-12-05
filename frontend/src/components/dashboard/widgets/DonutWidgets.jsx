@@ -31,7 +31,7 @@ function Donut({ rows, colors, emptyText, testid }) {
           <div key={s.name} className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
               <div className="w-2.5 h-2.5 rounded-full" style={{ background: colors[s.name] || "#0789C5" }} />
-              <span className="capitalize text-slate-700 font-semibold">{s.name}</span>
+              <span className="capitalize text-muted-foreground font-semibold">{s.name}</span>
             </div>
             <span className="font-bold text-foreground">{s.value}</span>
           </div>

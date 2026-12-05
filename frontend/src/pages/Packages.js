@@ -68,7 +68,7 @@ export default function Packages() {
           <p className="text-sm text-muted-foreground mt-1">Pre-built system bundles. Apply any package to a quotation in one click.</p>
         </div>
         {isAdmin && (
-          <button onClick={() => { setPf({ ...pf, brand: activeBrand }); setShowForm(true); }} data-testid="pkg-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" style={{ background: "#DC2626" }}>
+          <button onClick={() => { setPf({ ...pf, brand: activeBrand }); setShowForm(true); }} data-testid="pkg-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" className="bg-[#2B579A]">
             <Plus className="w-4 h-4" /> New package
           </button>
         )}
@@ -82,7 +82,7 @@ export default function Packages() {
             disabled={b.locked}
             data-testid={`pkg-brand-${b.name}`}
             className={`whitespace-nowrap px-4 py-2.5 rounded-md text-sm font-semibold transition-colors border flex items-center gap-2 ${
-              activeBrand === b.name ? "bg-[#0F172A] text-white border-slate-900" : "bg-card text-slate-700 border-border hover:border-border"
+              activeBrand === b.name ? "bg-card text-white border-slate-900" : "bg-card text-muted-foreground border-border hover:border-border"
             } ${b.locked ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             {b.locked && <span className="text-xs">🔒</span>}
@@ -108,7 +108,7 @@ export default function Packages() {
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{p.brand} · {(p.items.length + (p.components?.length || 0))} item{(p.items.length + (p.components?.length || 0)) === 1 ? "" : "s"}{p.fixed_price_inr ? " · Fixed bundle" : ""}</div>
               </div>
               {isAdmin && (
-                <button onClick={() => remove(p.id)} className="text-slate-300 hover:text-red-600" data-testid={`pkg-delete-${p.id}`}>
+                <button onClick={() => remove(p.id)} className="text-muted-foreground hover:text-muted-foreground" data-testid={`pkg-delete-${p.id}`}>
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -117,22 +117,22 @@ export default function Packages() {
             <div className="space-y-1 mb-3 text-xs flex-1">
               {/* Catalog-linked items */}
               {p.items.slice(0, 6).map((it, idx) => (
-                <div key={`it-${idx}`} className="flex items-center justify-between border-b border-slate-100 pb-1 last:border-0">
-                  <span className="text-slate-700 truncate">{it.product?.name || "—"}</span>
+                <div key={`it-${idx}`} className="flex items-center justify-between border-b border-border pb-1 last:border-0">
+                  <span className="text-muted-foreground truncate">{it.product?.name || "—"}</span>
                   <span className="font-semibold text-foreground shrink-0 ml-2">×{it.qty}</span>
                 </div>
               ))}
               {p.items.length > 6 && <div className="text-muted-foreground">+ {p.items.length - 6} more catalog items…</div>}
               {/* Free-form components (imported bundles) */}
               {(p.components || []).slice(0, 8).map((c, idx) => (
-                <div key={`co-${idx}`} className="flex items-center justify-between border-b border-slate-100 pb-1 last:border-0">
-                  <span className="text-slate-700 truncate">{c.description || c.model}</span>
+                <div key={`co-${idx}`} className="flex items-center justify-between border-b border-border pb-1 last:border-0">
+                  <span className="text-muted-foreground truncate">{c.description || c.model}</span>
                   <span className="font-semibold text-foreground shrink-0 ml-2">×{c.qty}</span>
                 </div>
               ))}
               {(p.components?.length || 0) > 8 && <div className="text-muted-foreground">+ {p.components.length - 8} more components…</div>}
             </div>
-            <div className="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <div className="border-t border-border pt-3 flex items-center justify-between">
               <div>
                 <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
                   {p.fixed_price_inr ? "Bundle price" : "Est. total"}
@@ -145,7 +145,7 @@ export default function Packages() {
                 to={`/quotations/new?package=${p.id}`}
                 data-testid={`pkg-use-${p.id}`}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-white px-3 py-1.5 rounded-md hover:opacity-90"
-                style={{ background: "#DC2626" }}
+                className="bg-[#2B579A]"
               >
                 Use in quote <ArrowRight className="w-3 h-3" />
               </Link>
@@ -155,7 +155,7 @@ export default function Packages() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="pkg-form-modal">
+        <div className="fixed inset-0 bg-card/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="pkg-form-modal">
           <div className="bg-card rounded-md border border-border max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="px-5 py-3 border-b border-border flex items-center justify-between">
               <div className="font-display text-lg font-bold text-foreground">New package template</div>
@@ -196,18 +196,18 @@ export default function Packages() {
                         })}
                       </select>
                       <input type="number" min={1} value={it.qty} onChange={(e) => setPf({ ...pf, items: pf.items.map((x, idx) => idx === i ? { ...x, qty: e.target.value } : x) })} className="w-20 border border-border rounded-md text-sm px-2 py-1.5 text-center" />
-                      <button type="button" onClick={() => setPf({ ...pf, items: pf.items.filter((_, idx) => idx !== i) })} className="text-muted-foreground hover:text-red-600"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => setPf({ ...pf, items: pf.items.filter((_, idx) => idx !== i) })} className="text-muted-foreground hover:text-muted-foreground"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   ))}
                 </div>
-                <button type="button" onClick={() => setPf({ ...pf, items: [...pf.items, { product_id: "", qty: 1 }] })} className="mt-2 text-xs text-slate-700 hover:text-foreground inline-flex items-center gap-1">
+                <button type="button" onClick={() => setPf({ ...pf, items: [...pf.items, { product_id: "", qty: 1 }] })} className="mt-2 text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
                   <Plus className="w-3 h-3" /> Add item
                 </button>
               </div>
-              {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
+              {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-                <button type="submit" data-testid="pkg-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" style={{ background: "#DC2626" }}>Create package</button>
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+                <button type="submit" data-testid="pkg-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" className="bg-[#2B579A]">Create package</button>
               </div>
             </form>
           </div>

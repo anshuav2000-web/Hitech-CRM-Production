@@ -12,10 +12,10 @@
 
 export const FALLBACK_STAGES = [
   // Initiation
-  { key: "new", label: "New Lead", accent: "bg-blue-500", group: "Initiation" },
-  { key: "assigned", label: "Assigned", accent: "bg-indigo-500", group: "Initiation" },
+  { key: "new", label: "New Lead", accent: "bg-[#EFF6FF]0", group: "Initiation" },
+  { key: "assigned", label: "Assigned", accent: "bg-[#EEF3FA]0", group: "Initiation" },
   { key: "contact_attempted", label: "Contact Attempted", accent: "bg-[#EEF3FA]0", group: "Initiation" },
-  { key: "contacted", label: "Contacted", accent: "bg-emerald-500", group: "Initiation" },
+  { key: "contacted", label: "Contacted", accent: "bg-[#ECFDF5]0", group: "Initiation" },
   { key: "not_contacted", label: "Not Contacted", accent: "bg-slate-400", group: "Initiation" },
   { key: "call_back_later", label: "Call Back Later", accent: "bg-amber-400", group: "Initiation" },
   // Qualification
@@ -23,7 +23,7 @@ export const FALLBACK_STAGES = [
   { key: "interested", label: "Interested", accent: "bg-teal-500", group: "Qualification" },
   { key: "qualified", label: "Qualified", accent: "bg-emerald-600", group: "Qualification" },
   { key: "need_analysis", label: "Need Analysis", accent: "bg-orange-500", group: "Qualification" },
-  { key: "forward_to_design", label: "Forward to Design", accent: "bg-rose-500", group: "Qualification" },
+  { key: "forward_to_design", label: "Forward to Design", accent: "bg-[#FFF1F2]0", group: "Qualification" },
   { key: "drawing", label: "CAD Drawing", accent: "bg-rose-600", group: "Qualification" },
   // Quotation Flow
   { key: "boq_creation", label: "BOQ Creation", accent: "bg-[#2B579A]", group: "Quotation Flow" },
@@ -55,24 +55,24 @@ export const FALLBACK_LOST_KEY = "lost_lead";
 
 /** Tailwind classes need to exist statically, so accents are looked up, not built. */
 const ACCENT_BY_COLOR = {
-  slate: "bg-slate-400", blue: "bg-blue-500", sky: "bg-[#EEF3FA]0", emerald: "bg-emerald-500",
-  teal: "bg-teal-500", amber: "bg-amber-400", orange: "bg-orange-500", rose: "bg-rose-500",
-  purple: "bg-purple-500", indigo: "bg-indigo-500", red: "bg-red-600",
+  slate: "bg-slate-400", blue: "bg-[#EFF6FF]0", sky: "bg-[#EEF3FA]0", emerald: "bg-[#ECFDF5]0",
+  teal: "bg-teal-500", amber: "bg-amber-400", orange: "bg-orange-500", rose: "bg-[#FFF1F2]0",
+  purple: "bg-purple-500", indigo: "bg-[#EEF3FA]0", red: "bg-red-600",
 };
 
 /** Pill tint pairs used by badges across the app. */
 const TINT_BY_COLOR = {
-  slate: "bg-accent text-slate-700 border-border",
-  sky: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
-  blue: "bg-blue-50 text-blue-700 border-blue-200",
-  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  slate: "bg-accent text-muted-foreground border-border",
+  sky: "brand-badge",
+  blue: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+  emerald: "status-success",
   teal: "bg-teal-50 text-teal-700 border-teal-200",
-  amber: "bg-amber-50 text-amber-700 border-amber-200",
+  amber: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
   orange: "bg-orange-50 text-orange-700 border-orange-200",
-  rose: "bg-rose-50 text-rose-700 border-rose-200",
-  red: "bg-rose-50 text-rose-700 border-rose-200",
+  rose: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
+  red: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
   purple: "bg-purple-50 text-purple-700 border-purple-200",
-  indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  indigo: "brand-badge",
 };
 
 export const accentFor = (color) => ACCENT_BY_COLOR[color] || "bg-slate-400";

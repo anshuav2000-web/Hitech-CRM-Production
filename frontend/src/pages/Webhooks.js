@@ -108,7 +108,7 @@ export default function Webhooks() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wide">n8n Webhook URL</label>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wide">n8n Webhook URL</label>
                 <input
                   type="url"
                   required
@@ -120,7 +120,7 @@ export default function Webhooks() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wide">Admin WhatsApp Number</label>
+                <label className="block text-xs font-semibold text-muted-foreground mb-1.5 uppercase tracking-wide">Admin WhatsApp Number</label>
                 <input
                   type="text"
                   value={settings?.admin_phone || ""}
@@ -139,12 +139,12 @@ export default function Webhooks() {
                   onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })}
                   className="w-4 h-4 text-[#2B579A] border-border rounded focus:ring-[#2B579A]/20"
                 />
-                <label htmlFor="enabled" className="text-sm font-medium text-slate-700">Enable webhook delivery</label>
+                <label htmlFor="enabled" className="text-sm font-medium text-muted-foreground">Enable webhook delivery</label>
               </div>
             </div>
 
-            <div className="mt-6 pt-6 border-t border-slate-100">
-              <h3 className="text-xs font-semibold text-slate-700 mb-3 uppercase tracking-wide">Trigger Events</h3>
+            <div className="mt-6 pt-6 border-t border-border">
+              <h3 className="text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wide">Trigger Events</h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   ["lead_created", "New lead captured"],
@@ -159,14 +159,14 @@ export default function Webhooks() {
                       onChange={() => toggleEvent(key)}
                       className="w-4 h-4 text-[#2B579A] border-border rounded focus:ring-[#2B579A]/20"
                     />
-                    <label htmlFor={`evt-${key}`} className="text-sm text-slate-700">{label}</label>
+                    <label htmlFor={`evt-${key}`} className="text-sm text-muted-foreground">{label}</label>
                   </div>
                 ))}
               </div>
             </div>
 
             {error && (
-              <div className="mt-4 bg-red-50 border border-red-200 text-red-800 rounded-md px-4 py-3 text-sm">{error}</div>
+              <div className="mt-4 bg-[#FEF2F2] border border-[#FECACA] text-[#2B579A] rounded-md px-4 py-3 text-sm">{error}</div>
             )}
 
             <div className="mt-6 flex items-center gap-3">
@@ -190,7 +190,7 @@ export default function Webhooks() {
             </div>
 
             {testResult && (
-              <div className={`mt-4 rounded-md px-4 py-3 text-sm ${testResult.ok ? "bg-green-50 border border-green-200 text-green-800" : "bg-red-50 border border-red-200 text-red-800"}`}>
+              <div className={`mt-4 rounded-md px-4 py-3 text-sm ${testResult.ok ? "bg-[#F0FDF4] border border-[#BBF7D0] text-[#2B579A]" : "bg-[#FEF2F2] border border-[#FECACA] text-[#2B579A]"}`}>
                 {testResult.ok ? (
                   <span className="font-semibold">Success</span>
                 ) : (
@@ -205,7 +205,7 @@ export default function Webhooks() {
 
         {/* Info + Logs */}
         <div className="space-y-6">
-          <div className="bg-[#0F172A] text-white rounded-md p-6">
+          <div className="bg-card text-white rounded-md p-6">
             <div className="label-eyebrow !text-white/70 mb-2">How it works</div>
             <p className="text-sm text-white/90 leading-relaxed">
               When a lead or quotation is created, the CRM POSTs a JSON payload to your n8n webhook URL. In n8n, use a <span className="font-mono text-xs bg-card/10 px-1.5 py-0.5 rounded">Webhook</span> node as the trigger, then add a <span className="font-mono text-xs bg-card/10 px-1.5 py-0.5 rounded">WhatsApp</span> node (Meta Cloud API / Twilio) to notify the admin.
@@ -248,8 +248,8 @@ export default function Webhooks() {
               {logs.map((log) => (
                 <div key={log.id} className="border border-border rounded-md p-3">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-mono font-semibold text-slate-700">{log.event}</span>
-                    <span className={`inline-flex items-center gap-1 text-xs font-semibold ${log.status === "success" ? "text-green-700" : "text-red-700"}`}>
+                    <span className="text-xs font-mono font-semibold text-muted-foreground">{log.event}</span>
+                    <span className={`inline-flex items-center gap-1 text-xs font-semibold ${log.status === "success" ? "text-[#15803D]" : "text-[#B91C1C]"}`}>
                       {log.status === "success" ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
                       {log.status_code || log.status}
                     </span>

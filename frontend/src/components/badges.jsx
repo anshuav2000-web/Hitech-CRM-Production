@@ -39,17 +39,17 @@ export const statusColors = {
 };
 
 const TINTS = {
-  slate: "bg-accent text-slate-700 border-border",
-  sky: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
-  blue: "bg-blue-50 text-blue-700 border-blue-200",
-  emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  slate: "bg-accent text-muted-foreground border-border",
+  sky: "brand-badge",
+  blue: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+  emerald: "status-success",
   teal: "bg-teal-50 text-teal-700 border-teal-200",
-  amber: "bg-amber-50 text-amber-700 border-amber-200",
+  amber: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
   orange: "bg-orange-50 text-orange-700 border-orange-200",
-  rose: "bg-rose-50 text-rose-700 border-rose-200",
-  red: "bg-rose-50 text-rose-700 border-rose-200",
+  rose: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
+  red: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
   purple: "bg-purple-50 text-purple-700 border-purple-200",
-  indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  indigo: "brand-badge",
   pink: "bg-pink-50 text-pink-700 border-pink-200",
 };
 
@@ -63,9 +63,9 @@ export function StageBadge({ stage }) {
   // Terminal stages read as outcomes, so they get a solid semantic colour even
   // if an admin picked an arbitrary palette colour for them.
   const semantic = meta?.isWon
-    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+    ? "status-success"
     : meta?.isLost
-      ? "bg-rose-50 text-rose-700 border-rose-200"
+      ? "bg-[#FFF1F2] text-rose-700 border-[#FECACA]"
       : tint;
 
   return (

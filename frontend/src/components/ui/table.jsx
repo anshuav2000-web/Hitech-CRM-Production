@@ -6,7 +6,7 @@ const Table = React.forwardRef(({ className, ...props }, ref) => (
   <div className="relative w-full overflow-auto">
     <table
       ref={ref}
-      className={cn("w-full text-sm text-left text-slate-700", className)}
+      className={cn("w-full text-sm text-left text-muted-foreground", className)}
       {...props} />
   </div>
 ))
@@ -37,7 +37,7 @@ const TableRow = React.forwardRef(({ className, ...props }, ref) => (
   <tr
     ref={ref}
     className={cn(
-      "border-b border-slate-100 transition-colors hover:bg-accent data-[state=selected]:bg-[#EEF3FA]",
+      "border-b border-border transition-colors hover:bg-accent data-[state=selected]:bg-[#EEF3FA]",
       className
     )}
     {...props} />

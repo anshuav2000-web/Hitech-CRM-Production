@@ -94,7 +94,7 @@ export default function Projects() {
       </header>
 
       {msg && (
-        <div className="p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between font-bold">
+        <div className="p-4 rounded-xl border border-emerald-300 bg-[#ECFDF5] text-emerald-800 text-xs flex items-center justify-between font-bold">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
@@ -107,7 +107,7 @@ export default function Projects() {
         <form onSubmit={submit} className="bg-accent border border-border rounded-2xl p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h3 className="font-display text-base font-bold text-foreground">{editingId ? "Super Admin: Edit Production Project" : "Create New Project"}</h3>
-            <button type="button" onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
+            <button type="button" onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Project Name *" value={form.name} onChange={(v) => update("name", v)} testid="pf-name" />
@@ -128,7 +128,7 @@ export default function Projects() {
 
       <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full text-left text-sm text-muted-foreground">
             <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Project Name</th>
@@ -139,14 +139,14 @@ export default function Projects() {
                 <th className="px-6 py-4 font-bold text-right">Super Admin Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {items.length === 0 && (
                 <tr><td colSpan={6} className="px-6 py-12 text-center text-muted-foreground font-medium">No projects logged yet.</td></tr>
               )}
               {items.map((p) => (
                 <tr key={p.id} className="hover:bg-accent transition-colors group">
                   <td className="px-6 py-4 font-bold text-foreground">{p.name}</td>
-                  <td className="px-6 py-4 text-slate-700 font-semibold">{p.client || "—"}</td>
+                  <td className="px-6 py-4 text-muted-foreground font-semibold">{p.client || "—"}</td>
                   <td className="px-6 py-4"><StatusBadge status={p.status} /></td>
                   <td className="px-6 py-4 text-muted-foreground text-xs font-mono">
                     {p.start_date || "—"} → {p.end_date || "—"}
@@ -158,19 +158,19 @@ export default function Projects() {
                     <div className="inline-flex items-center gap-1.5 justify-end">
                       <button
                         onClick={() => startEdit(p)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                         title="Edit Project"
                       >
-                        <Pencil className="w-3 h-3 text-slate-700" /> Edit
+                        <Pencil className="w-3 h-3 text-muted-foreground" /> Edit
                       </button>
 
                       {isAdmin && (
                         <button
                           onClick={() => deleteProject(p.id, p.name)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                           title="Super Admin Delete Project"
                         >
-                          <Trash2 className="w-3 h-3 text-rose-600" /> Delete
+                          <Trash2 className="w-3 h-3 text-[#E11D48]" /> Delete
                         </button>
                       )}
                     </div>
@@ -187,9 +187,9 @@ export default function Projects() {
 
 function StatusBadge({ status }) {
   const map = {
-    active: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    completed: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
-    on_hold: "bg-amber-50 text-amber-700 border-amber-200",
+    active: "status-success",
+    completed: "brand-badge",
+    on_hold: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
   };
   return (
     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border capitalize ${map[status] || map.active}`}>
@@ -201,7 +201,7 @@ function StatusBadge({ status }) {
 function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
+      <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">{label}</label>
       <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
     </div>
   );
@@ -211,7 +211,7 @@ function Select({ label, value, onChange, options, testid }) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
+      <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">{label}</label>
       <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>

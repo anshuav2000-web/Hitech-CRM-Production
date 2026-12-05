@@ -29,7 +29,7 @@ export default function DashboardGrid({ layout, hidden, saving, error, stats, su
       </div>
 
       {error ? (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold px-4 py-3">
+        <div className="rounded-xl border border-[#FECACA] bg-[#FFF1F2] text-rose-700 text-xs font-semibold px-4 py-3">
           Could not save your layout — it has been restored to the last saved version.
         </div>
       ) : null}

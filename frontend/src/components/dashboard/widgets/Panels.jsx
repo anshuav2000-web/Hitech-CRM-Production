@@ -15,7 +15,7 @@ export function TopRepsWidget({ stats }) {
   return (
     <div data-testid="top-reps">
       <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+        <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center text-amber-600">
           <Crown className="w-4 h-4" />
         </div>
         <div>
@@ -33,7 +33,7 @@ export function TopRepsWidget({ stats }) {
               className="flex items-center gap-3 p-2 rounded-xl hover:bg-accent transition-colors"
               data-testid={`rep-${r.id}`}
             >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-display font-black text-white shrink-0 bg-[#0F172A]">
+              <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-display font-black text-white shrink-0 bg-card">
                 {i + 1}
               </div>
               <div className="flex-1 min-w-0">
@@ -110,7 +110,7 @@ export function FollowUpsWidget({ stats }) {
             <Link
               key={a.id}
               to={`/leads/${a.lead_id}`}
-              className="block hover:bg-accent p-2.5 rounded-xl border border-slate-100 transition-colors"
+              className="block hover:bg-accent p-2.5 rounded-xl border border-border transition-colors"
             >
               <div className="text-[10px] uppercase font-bold text-[#2B579A]">
                 {new Date(a.follow_up_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}{" "}
@@ -154,7 +154,7 @@ export function OperationsWidget({ stats }) {
         ) : (
           <div className="space-y-2.5">
             {ops.shipments_arriving_soon.slice(0, 5).map((s) => (
-              <div key={s.id} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0">
+              <div key={s.id} className="flex items-center justify-between border-b border-border pb-2 last:border-0">
                 <div className="text-xs">
                   <div className="font-bold text-foreground">{s.po_no} · {s.oem}</div>
                   <div className="text-muted-foreground capitalize">{s.status.replace("_", " ")}</div>
@@ -169,7 +169,7 @@ export function OperationsWidget({ stats }) {
       <div data-testid="ops-stock">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#BBF7D0] flex items-center justify-center text-emerald-600 font-bold">
               <Warehouse className="w-4 h-4" />
             </div>
             <div>
@@ -201,7 +201,7 @@ export function OperationsWidget({ stats }) {
       <div data-testid="ops-amcs">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A] font-bold">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
@@ -221,7 +221,7 @@ export function OperationsWidget({ stats }) {
         ) : (
           <div className="space-y-2 max-h-44 overflow-y-auto no-scrollbar">
             {ops.amcs_expiring_soon.slice(0, 5).map((a) => (
-              <div key={a.id} className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-0">
+              <div key={a.id} className="flex items-center justify-between border-b border-border pb-2 last:border-0">
                 <div className="text-xs min-w-0">
                   <div className="font-bold text-foreground truncate">{a.customer_name}</div>
                   <div className="text-muted-foreground font-semibold">₹{Number(a.value).toLocaleString("en-IN")}</div>
@@ -254,7 +254,7 @@ export function RecentLeadsWidget({ stats }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left text-slate-700" data-testid="recent-leads-table">
+        <table className="w-full text-sm text-left text-muted-foreground" data-testid="recent-leads-table">
           <thead className="text-xs uppercase tracking-wider text-muted-foreground bg-accent/70 border-b border-border font-bold">
             <tr>
               <th className="px-6 py-4 font-bold">Client Name</th>
@@ -264,7 +264,7 @@ export function RecentLeadsWidget({ stats }) {
               <th className="px-6 py-4 font-bold text-right">Created Date</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-border">
             {(stats.recent || []).length === 0 && (
               <tr>
                 <td colSpan={5} className="px-6 py-12 text-center text-muted-foreground">

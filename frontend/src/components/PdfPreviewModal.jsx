@@ -51,7 +51,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-card/60 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-card border border-border rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-in">
         {/* Header bar */}
         <div className="px-6 py-4 border-b border-border bg-accent flex items-center justify-between shrink-0">
@@ -70,7 +70,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
               <button
                 onClick={handleWebhook}
                 disabled={sendingWebhook}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#234A7E] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] transition-all cursor-pointer"
               >
                 <Send className={`w-3.5 h-3.5 ${sendingWebhook ? "animate-pulse" : ""}`} />
                 {sendingWebhook ? "Sending..." : "Send Webhook"}
@@ -87,7 +87,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-slate-200 transition-colors ml-2"
+              className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ml-2"
             >
               <X className="w-5 h-5" />
             </button>
@@ -95,9 +95,9 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
         </div>
 
         {msg && (
-          <div className="px-6 py-2 bg-emerald-50 border-b border-emerald-200 text-xs font-bold text-emerald-800 flex justify-between items-center">
+          <div className="px-6 py-2 bg-[#ECFDF5] border-b border-[#BBF7D0] text-xs font-bold text-emerald-800 flex justify-between items-center">
             <span>{msg}</span>
-            <button onClick={() => setMsg("")} className="text-muted-foreground hover:text-slate-800">Dismiss</button>
+            <button onClick={() => setMsg("")} className="text-muted-foreground hover:text-foreground">Dismiss</button>
           </div>
         )}
 

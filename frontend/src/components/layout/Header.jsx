@@ -239,7 +239,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
               <Bell className="w-4 h-4" />
               {unread > 0 ? (
                 <span
-                  className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-rose-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center"
+                  className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-[#FFF1F2]0 text-white rounded-full text-[10px] font-bold flex items-center justify-center"
                   data-testid="notification-badge"
                 >
                   {unread > 99 ? "99+" : unread}
@@ -270,7 +270,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
               aria-expanded={showUserMenu}
               aria-haspopup="true"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center font-display font-black text-xs shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-card text-white flex items-center justify-center font-display font-black text-xs shadow-sm">
                 {user?.name?.[0]?.toUpperCase() || "A"}
               </div>
               <div className="flex flex-col">
@@ -326,7 +326,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-start justify-center pt-[15vh]"
+            className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-start justify-center pt-[15vh]"
             onClick={() => setSearchOpen(false)}
           >
             <motion.div
@@ -365,7 +365,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
                         <button
                           key={p.to}
                           onClick={() => goTo(p.to)}
-                          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-foreground hover:bg-accent transition-colors"
+                          className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                         >
                           <Command className="w-3.5 h-3.5 text-[#2B579A]" />
                           {p.label}
@@ -389,7 +389,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
                           <button
                             key={`${cat.key}-${item.id}`}
                             onClick={() => goTo(resultPath(cat.key, item))}
-                            className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-accent transition-colors text-left"
+                            className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-sm text-muted-foreground hover:bg-accent transition-colors text-left"
                           >
                             <span className="font-semibold truncate">
                               {resultTitle(cat.key, item)}

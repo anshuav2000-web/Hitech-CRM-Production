@@ -8,13 +8,13 @@ import QuotationActions from "@/components/quotations/QuotationActions";
 
 const STATUS = ["draft", "under_review", "sent", "viewed", "accepted", "rejected", "expired"];
 const statusStyle = {
-  draft: "bg-accent text-slate-700 border-border",
-  under_review: "bg-amber-50 text-amber-700 border-amber-200",
-  sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
-  viewed: "bg-indigo-50 text-indigo-700 border-indigo-200",
-  accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  rejected: "bg-rose-50 text-rose-700 border-rose-200",
-  expired: "bg-slate-200 text-muted-foreground border-border",
+  draft: "bg-accent text-muted-foreground border-border",
+  under_review: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+  sent: "brand-badge",
+  viewed: "brand-badge",
+  accepted: "status-success",
+  rejected: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
+  expired: "bg-accent text-muted-foreground border-border",
 };
 
 export default function Quotations() {
@@ -129,7 +129,7 @@ export default function Quotations() {
       </header>
 
       {msg && (
-        <div className="p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between font-bold">
+        <div className="p-4 rounded-xl border border-emerald-300 bg-[#ECFDF5] text-emerald-800 text-xs flex items-center justify-between font-bold">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
@@ -141,7 +141,7 @@ export default function Quotations() {
       {/* Main Quotations Table */}
       <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full text-left text-sm text-muted-foreground">
             <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Quote Ref #</th>
@@ -153,7 +153,7 @@ export default function Quotations() {
                 <th className="px-6 py-4 font-bold text-right">Preview, PDF & Super Admin Controls</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {quotes.length === 0 && (
                 <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground font-medium">No quotations generated yet. Click "Build Quotation" to create one.</td></tr>
               )}
@@ -212,15 +212,15 @@ export default function Quotations() {
 
                       <button
                         onClick={() => sendQuoteWebhook(q.id, q.quote_no)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#234A7E] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Send PDF Proposal to Connected Webhook"
                       >
-                        <Send className="w-3 h-3 text-indigo-600" /> Webhook
+                        <Send className="w-3 h-3 text-[#2B579A]" /> Webhook
                       </button>
 
                       <button
                         onClick={() => convertToSO(q.id, q.quote_no)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-[#ECFDF5] border border-[#BBF7D0] hover:bg-emerald-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Convert to Sales Order"
                       >
                         <ShoppingBag className="w-3 h-3 text-emerald-600" /> Sales Order
@@ -228,28 +228,28 @@ export default function Quotations() {
 
                       <button
                         onClick={() => convertToProject(q.id, q.quote_no)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-800 bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Convert to Production Project"
                       >
-                        <FolderKanban className="w-3 h-3 text-indigo-600" /> Project
+                        <FolderKanban className="w-3 h-3 text-[#2B579A]" /> Project
                       </button>
 
                       {/* SUPER ADMIN EDIT & DELETE ACTIONS */}
                       <Link
                         to={`/quotations/new?edit=${q.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2 py-1 rounded-lg transition-all"
                         title="Super Admin Edit Quotation"
                       >
-                        <Pencil className="w-3 h-3 text-slate-700" /> Edit
+                        <Pencil className="w-3 h-3 text-muted-foreground" /> Edit
                       </Link>
 
                       {isAdmin && (
                         <button
                           onClick={() => deleteQuote(q.id, q.quote_no)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
                           title="Super Admin Delete Quotation"
                         >
-                          <Trash2 className="w-3 h-3 text-rose-600" /> Delete
+                          <Trash2 className="w-3 h-3 text-[#E11D48]" /> Delete
                         </button>
                       )}
                     </div>
@@ -266,7 +266,7 @@ export default function Quotations() {
             <div key={q.id} className="bg-card rounded-xl border border-border p-3"
               data-testid={`quote-actionbar-${q.id}`}>
               <div className="flex items-center gap-2 mb-2">
-                <span className="font-mono text-xs font-bold text-slate-700">{q.quote_no}</span>
+                <span className="font-mono text-xs font-bold text-muted-foreground">{q.quote_no}</span>
                 <span className="text-[11px] text-muted-foreground truncate">Duplicate, share and approve this quotation</span>
               </div>
               <QuotationActions

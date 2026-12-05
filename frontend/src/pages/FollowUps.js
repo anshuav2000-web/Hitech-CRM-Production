@@ -81,11 +81,11 @@ export default function FollowUps() {
   const getFupBadge = (status) => {
     switch (status) {
       case "completed":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Completed</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#059669] border border-[#BBF7D0]">Completed</span>;
       case "missed":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Missed Fup</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFF1F2] text-rose-700 border border-[#FECACA]">Missed Fup</span>;
       default:
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Pending</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFBEB] text-amber-700 border border-[#FDE68A]">Pending</span>;
     }
   };
 
@@ -123,7 +123,7 @@ export default function FollowUps() {
 
               <form onSubmit={handleCreateFollowUp} className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Select Lead / Company</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Select Lead / Company</label>
                   <select
                     value={form.lead_id}
                     onChange={(e) => setForm({ ...form, lead_id: e.target.value })}
@@ -137,7 +137,7 @@ export default function FollowUps() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Date</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Date</label>
                     <input
                       type="date"
                       required
@@ -147,7 +147,7 @@ export default function FollowUps() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Time</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Time</label>
                     <input
                       type="time"
                       required
@@ -159,7 +159,7 @@ export default function FollowUps() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Communication Channel</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Communication Channel</label>
                   <select
                     value={form.type}
                     onChange={(e) => setForm({ ...form, type: e.target.value })}
@@ -176,7 +176,7 @@ export default function FollowUps() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">Action & Discussion Agenda</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">Action & Discussion Agenda</label>
                   <textarea
                     rows={3}
                     required
@@ -190,7 +190,7 @@ export default function FollowUps() {
                 {/* Alarm toggles */}
                 <div className="space-y-3 pt-3 border-t border-border text-sm font-semibold">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700 flex items-center gap-1.5"><Bell className="w-4 h-4 text-[#2B579A]" /> Notifications</span>
+                    <span className="text-muted-foreground flex items-center gap-1.5"><Bell className="w-4 h-4 text-[#2B579A]" /> Notifications</span>
                     <input
                       type="checkbox"
                       checked={form.reminder_enabled}
@@ -199,7 +199,7 @@ export default function FollowUps() {
                     />
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700 flex items-center gap-1.5"><AlertCircle className="w-4 h-4 text-amber-600" /> Overdue Escalation</span>
+                    <span className="text-muted-foreground flex items-center gap-1.5"><AlertCircle className="w-4 h-4 text-amber-600" /> Overdue Escalation</span>
                     <input
                       type="checkbox"
                       checked={form.escalation_enabled}
@@ -235,7 +235,7 @@ export default function FollowUps() {
                   <p className="text-sm text-muted-foreground max-w-sm mx-auto">Nice job! There are no pending customer follow-ups currently scheduled.</p>
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-border">
                   {followUps.map((item) => (
                     <div key={item.id} className="p-6 hover:bg-accent transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-2">
@@ -251,7 +251,7 @@ export default function FollowUps() {
                           <User className="w-3.5 h-3.5" />
                           <span>Owner Account: {item.created_by || "Admin"}</span>
                           {item.reminder_enabled && <span className="text-emerald-600 flex items-center gap-1">• <Bell className="w-3 h-3" /> SMS + Mail alert active</span>}
-                          {item.escalation_enabled && <span className="text-rose-600 flex items-center gap-1">• <AlertCircle className="w-3 h-3" /> Auto-escalated</span>}
+                          {item.escalation_enabled && <span className="text-[#E11D48] flex items-center gap-1">• <AlertCircle className="w-3 h-3" /> Auto-escalated</span>}
                         </div>
                       </div>
 
@@ -259,7 +259,7 @@ export default function FollowUps() {
                         <div className="flex items-center gap-3">
                           <button
                             onClick={() => handleMarkCompleted(item.id)}
-                            className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-xl text-xs font-bold text-[#059669] bg-[#ECFDF5] border border-[#BBF7D0] hover:bg-emerald-100 transition-all cursor-pointer"
                           >
                             <CheckCircle2 className="w-4 h-4" /> Mark Complete
                           </button>

@@ -25,10 +25,10 @@ function formatINR(value) {
 function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" }) {
   const colorMap = {
     sky: { bg: "bg-[#EEF3FA] border-[#C9D8EC]", iconBg: "bg-[#D9E4F2]", iconColor: "text-[#2B579A]", text: "text-[#234A7E]", trend: "text-emerald-600", border: "border" },
-    indigo: { bg: "bg-indigo-50 border-indigo-100", iconBg: "bg-indigo-100", iconColor: "text-indigo-600", text: "text-indigo-700", trend: "text-emerald-600", border: "border" },
-    emerald: { bg: "bg-emerald-50 border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-emerald-700", trend: "text-emerald-600", border: "border" },
-    amber: { bg: "bg-amber-50 border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-rose-600", border: "border" },
-    rose: { bg: "bg-rose-50 border-rose-100", iconBg: "bg-rose-100", iconColor: "text-rose-600", text: "text-rose-700", trend: "text-rose-600", border: "border" },
+    indigo: { bg: "bg-[#EEF3FA] border-indigo-100", iconBg: "bg-[#D9E4F2]", iconColor: "text-[#2B579A]", text: "text-[#234A7E]", trend: "text-emerald-600", border: "border" },
+    emerald: { bg: "bg-[#ECFDF5] border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-[#059669]", trend: "text-emerald-600", border: "border" },
+    amber: { bg: "bg-[#FFFBEB] border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-[#E11D48]", border: "border" },
+    rose: { bg: "bg-[#FFF1F2] border-rose-100", iconBg: "bg-rose-100", iconColor: "text-[#E11D48]", text: "text-rose-700", trend: "text-[#E11D48]", border: "border" },
   };
   const c = colorMap[color] || colorMap.sky;
 
@@ -40,7 +40,7 @@ function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" })
           <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-foreground dark:text-white">{value}</p>
           {trend !== undefined && (
             <div className="flex items-center gap-1 mt-2">
-              <span className={`text-xs font-bold ${trend >= 0 ? c.trend : 'text-rose-600'}`}>
+              <span className={`text-xs font-bold ${trend >= 0 ? c.trend : 'text-[#E11D48]'}`}>
                 {trend >= 0 ? '▲' : '▼'} {Math.abs(trend)}%
               </span>
               <span className="text-xs text-muted-foreground dark:text-muted-foreground">{trendLabel}</span>
@@ -59,8 +59,8 @@ function QuickActionButton({ label, icon: Icon, onClick, color = "sky", testid }
   const colorMap = {
     sky: "bg-[#2B579A] hover:bg-[#2B579A] text-white",
     slate: "bg-card border border-border hover:bg-accent text-foreground",
-    indigo: "bg-indigo-600 hover:bg-indigo-500 text-white",
-    emerald: "bg-emerald-600 hover:bg-emerald-500 text-white",
+    indigo: "bg-indigo-600 hover:bg-[#EEF3FA]0 text-white",
+    emerald: "bg-emerald-600 hover:bg-[#ECFDF5]0 text-white",
   };
   return (
     <button
@@ -136,7 +136,7 @@ export default function Dashboard() {
       {/* Header Section */}
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[hsl(var(--border))] pb-6 bg-[hsl(var(--card))] shadow-sm sticky top-16 z-10 rounded-xl border">
         <div>
-          <div className="flex items-center gap-3 text-xs text-[#234A7E] dark:text-[#6E9FCC] font-bold uppercase tracking-widest mb-2">
+          <div className="flex items-center gap-3 text-xs text-[#234A7E] dark:text-[#2B579A] font-bold uppercase tracking-widest mb-2">
             <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF3FA] dark:bg-[#2B579A]/20 border border-[#C9D8EC] dark:border-[#1E4074]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2B579A] animate-ping" />
               Live System Workspace

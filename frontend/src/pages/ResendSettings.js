@@ -153,7 +153,7 @@ export default function ResendSettings() {
                     key={i}
                     type="button"
                     onClick={() => applyPreset(p)}
-                    className="px-3 py-1 rounded-lg text-xs font-bold bg-card border border-border hover:border-[#6E9FCC] hover:bg-[#EEF3FA] text-slate-800 transition-all cursor-pointer shadow-2xs"
+                    className="px-3 py-1 rounded-lg text-xs font-bold bg-card border border-border hover:border-[#6E9FCC] hover:bg-[#EEF3FA] text-foreground transition-all cursor-pointer shadow-2xs"
                   >
                     {p.label}
                   </button>
@@ -165,7 +165,7 @@ export default function ResendSettings() {
             <div className="bg-card border border-border rounded-xl p-4 space-y-3 shadow-2xs">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="sm:col-span-2">
-                  <label className="block text-[10px] font-bold text-slate-700 mb-1 uppercase">Zoho SMTP Host *</label>
+                  <label className="block text-[10px] font-bold text-muted-foreground mb-1 uppercase">Zoho SMTP Host *</label>
                   <input
                     type="text"
                     required
@@ -176,7 +176,7 @@ export default function ResendSettings() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-700 mb-1 uppercase">Port *</label>
+                  <label className="block text-[10px] font-bold text-muted-foreground mb-1 uppercase">Port *</label>
                   <input
                     type="number"
                     required
@@ -190,7 +190,7 @@ export default function ResendSettings() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-700 mb-1 uppercase">Zoho User Email *</label>
+                  <label className="block text-[10px] font-bold text-muted-foreground mb-1 uppercase">Zoho User Email *</label>
                   <input
                     type="email"
                     required
@@ -201,7 +201,7 @@ export default function ResendSettings() {
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-700 mb-1 uppercase">Zoho Password / App Key *</label>
+                  <label className="block text-[10px] font-bold text-muted-foreground mb-1 uppercase">Zoho Password / App Key *</label>
                   {/* Not `required`: the API returns a mask for an already-stored
                       password, and this field starts empty on purpose. Leaving it
                       blank keeps the stored password; typing a value replaces it. */}
@@ -224,7 +224,7 @@ export default function ResendSettings() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Sender Email Address</label>
+                <label className="block text-xs font-bold text-muted-foreground mb-1 uppercase tracking-wide">Sender Email Address</label>
                 <input
                   type="email"
                   required
@@ -235,7 +235,7 @@ export default function ResendSettings() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">Sender Name</label>
+                <label className="block text-xs font-bold text-muted-foreground mb-1 uppercase tracking-wide">Sender Name</label>
                 <input
                   type="text"
                   required
@@ -248,7 +248,7 @@ export default function ResendSettings() {
             </div>
 
             {error && (
-              <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3 text-xs font-bold">{error}</div>
+              <div className="bg-[#FFF1F2] border border-[#FECACA] text-rose-800 rounded-xl p-3 text-xs font-bold">{error}</div>
             )}
 
             <div className="flex items-center gap-3 pt-2 border-t border-border">
@@ -267,7 +267,7 @@ export default function ResendSettings() {
         {/* Right Column: Outbox Logs */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-card border border-border rounded-2xl p-6 shadow-xs">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
               <div className="flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-[#2B579A]" />
                 <h3 className="font-display text-lg font-bold text-foreground">System Outbox Logs ({logs.length})</h3>
@@ -285,12 +285,12 @@ export default function ResendSettings() {
                   <div key={log.id} className="border border-border rounded-xl p-3 bg-accent/50 hover:bg-accent transition-colors">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs font-bold text-foreground truncate flex-1 mr-2">{log.subject}</span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#059669] bg-[#ECFDF5] border border-[#BBF7D0] px-2 py-0.5 rounded-full shrink-0">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Sent
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                      <span>To: <code className="font-mono text-slate-700 font-bold">{log.to_email}</code></span>
+                      <span>To: <code className="font-mono text-muted-foreground font-bold">{log.to_email}</code></span>
                       {log.html && (
                         <button
                           onClick={() => setSelectedMail(log)}
@@ -310,7 +310,7 @@ export default function ResendSettings() {
 
       {/* HTML Email Preview Modal */}
       {selectedMail && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-card/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border border-border rounded-2xl w-full max-w-2xl p-6 space-y-4 shadow-2xl animate-scale-in max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div>
@@ -318,19 +318,19 @@ export default function ResendSettings() {
                 <h3 className="font-display text-lg font-bold text-foreground">{selectedMail.subject}</h3>
                 <p className="text-xs text-muted-foreground">To: {selectedMail.to_email} | Sent: {new Date(selectedMail.created_at).toLocaleString()}</p>
               </div>
-              <button onClick={() => setSelectedMail(null)} className="p-2 rounded-xl text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setSelectedMail(null)} className="p-2 rounded-xl text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="flex-1 bg-accent p-4 rounded-xl overflow-y-auto border border-border">
               {selectedMail.html ? (
                 <div dangerouslySetInnerHTML={{ __html: selectedMail.html }} />
               ) : (
-                <pre className="text-xs text-slate-800 font-mono whitespace-pre-wrap">{selectedMail.body}</pre>
+                <pre className="text-xs text-foreground font-mono whitespace-pre-wrap">{selectedMail.body}</pre>
               )}
             </div>
 
             <div className="flex justify-end pt-2 border-t border-border">
-              <button onClick={() => setSelectedMail(null)} className="px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-slate-800">Close Preview</button>
+              <button onClick={() => setSelectedMail(null)} className="px-5 py-2 rounded-xl bg-card text-white text-xs font-bold hover:bg-accent">Close Preview</button>
             </div>
           </div>
         </div>

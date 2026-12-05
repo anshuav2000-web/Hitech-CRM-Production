@@ -36,7 +36,7 @@ export default function Login() {
         </div>
 
         <div className="max-w-sm w-full mx-auto py-12">
-          <div className="label-eyebrow mb-4 text-[#2B579A] dark:text-[#6E9FCC]">Sales OS · v1.0</div>
+          <div className="label-eyebrow mb-4 text-[#2B579A] dark:text-[#2B579A]">Sales OS · v1.0</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground mb-3">
             Sign in to your<br />command center.
           </h1>
@@ -71,7 +71,7 @@ export default function Login() {
               />
             </div>
             {error && (
-              <div className="text-sm text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-800 px-3 py-2 rounded-xl" data-testid="login-error">
+              <div className="text-sm text-[#E11D48] dark:text-rose-400 bg-[#FFF1F2] dark:bg-rose-900/10 border border-[#FECACA] dark:border-rose-800 px-3 py-2 rounded-xl" data-testid="login-error">
                 {error}
               </div>
             )}
@@ -104,7 +104,7 @@ export default function Login() {
         <div className="absolute inset-0 bg-gradient-to-tr from-background via-slate-900/20 to-transparent dark:from-background dark:via-slate-800/30" />
         <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1642426028488-04f91c79d233?w=1600&q=80')", backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="absolute bottom-0 left-0 right-0 p-12 text-foreground">
-          <div className="label-eyebrow mb-4 text-[#2B579A] dark:text-[#6E9FCC]">Built for India · Imported brands</div>
+          <div className="label-eyebrow mb-4 text-[#2B579A] dark:text-[#2B579A]">Built for India · Imported brands</div>
           <div className="font-display text-3xl font-bold leading-tight max-w-md">
             "Every prospect, every brand, every follow-up — in one ruthless workflow."
           </div>

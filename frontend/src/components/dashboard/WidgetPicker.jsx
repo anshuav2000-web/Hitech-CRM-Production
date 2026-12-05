@@ -15,7 +15,7 @@ export default function WidgetPicker({ hidden, onAdd, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

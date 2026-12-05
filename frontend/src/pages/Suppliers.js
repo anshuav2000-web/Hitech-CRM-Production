@@ -39,7 +39,7 @@ export default function Suppliers() {
           <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Suppliers</h1>
           <p className="text-sm text-muted-foreground mt-1">{items.length} suppliers in your workspace</p>
         </div>
-        <button onClick={() => setShowForm(true)} data-testid="suppliers-add-btn" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+        <button onClick={() => setShowForm(true)} data-testid="suppliers-add-btn" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors">
           <Plus className="w-4 h-4" /> Add New
         </button>
       </header>
@@ -57,8 +57,8 @@ export default function Suppliers() {
             <Field label="Lead ID" value={form.lead_id} onChange={(v) => update("lead_id", v)} testid="sf-lead" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button type="submit" data-testid="sf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800">Save</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button type="submit" data-testid="sf-submit" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent">Save</button>
           </div>
         </form>
       )}
@@ -82,14 +82,14 @@ export default function Suppliers() {
               <tr><td colSpan={8} className="px-6 py-14 text-center text-muted-foreground">No suppliers yet.</td></tr>
             )}
             {items.map((s) => (
-              <tr key={s.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors">
+              <tr key={s.id} className="border-b border-border hover:bg-accent/50 transition-colors">
                 <td className="px-6 py-3.5"><Link to={`/suppliers/${s.id}`} className="font-medium text-foreground hover:underline" data-testid={`supplier-row-${s.id}`}>{s.name}</Link></td>
                 <td className="px-6 py-3.5 text-muted-foreground">{s.company || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{s.email || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{s.phone || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{s.city || "—"}</td>
-                <td className="px-6 py-3.5 capitalize text-slate-700">{s.category}</td>
-                <td className="px-6 py-3.5 text-slate-700">{s.rating || "—"}</td>
+                <td className="px-6 py-3.5 capitalize text-muted-foreground">{s.category}</td>
+                <td className="px-6 py-3.5 text-muted-foreground">{s.rating || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{s.lead_id || "—"}</td>
               </tr>
             ))}
@@ -104,7 +104,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -114,7 +114,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

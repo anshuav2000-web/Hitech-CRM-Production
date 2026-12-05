@@ -144,7 +144,7 @@ const { config } = useConfig();
             aria-selected={tab === tid}
             onClick={() => setTab(tid)}
             className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 border-b-2 -mb-px transition-colors ${
-              tab === tid ? "border-[#2B579A] text-[#234A7E]" : "border-transparent text-muted-foreground hover:text-slate-800"
+              tab === tid ? "border-[#2B579A] text-[#234A7E]" : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
             data-testid={`project-tab-${tid}`}
           >
@@ -173,7 +173,7 @@ function Overview({ project, related }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div className={card}>
-        <h2 className="text-sm font-bold text-slate-700 mb-3">Details</h2>
+        <h2 className="text-sm font-bold text-muted-foreground mb-3">Details</h2>
         <dl className="grid grid-cols-2 gap-y-2 text-sm">
           <dt className="text-muted-foreground">Status</dt><dd className="font-semibold">{project.status || "\u2014"}</dd>
           <dt className="text-muted-foreground">Start</dt><dd>{project.start_date || "\u2014"}</dd>
@@ -183,12 +183,12 @@ function Overview({ project, related }) {
         </dl>
       </div>
       <div className={card}>
-        <h2 className="text-sm font-bold text-slate-700 mb-3">Stage history</h2>
+        <h2 className="text-sm font-bold text-muted-foreground mb-3">Stage history</h2>
         {history.length === 0 ? <Empty>No stage changes yet.</Empty> : (
           <ol className="space-y-2">
             {history.map((h, i) => (
               <li key={i} className="text-sm border-l-2 border-[#C9D8EC] pl-3">
-                <div className="font-semibold text-slate-800">{h.from_stage || "new"} &rarr; {h.to_stage}</div>
+                <div className="font-semibold text-foreground">{h.from_stage || "new"} &rarr; {h.to_stage}</div>
                 <div className="text-xs text-muted-foreground">
                   {h.changed_by_name || h.changed_by} &middot;{" "}
                   {h.changed_at ? new Date(h.changed_at).toLocaleString("en-IN") : ""}
@@ -200,7 +200,7 @@ function Overview({ project, related }) {
         )}
       </div>
       <div className={card}>
-        <h2 className="text-sm font-bold text-slate-700 mb-2">Client</h2>
+        <h2 className="text-sm font-bold text-muted-foreground mb-2">Client</h2>
         {related?.lead ? (
           <Link to={`/leads/${related.lead.id}`} className="text-sm font-semibold text-[#234A7E] hover:underline">
             {related.lead.name} {related.lead.company ? `(${related.lead.company})` : ""}
@@ -235,14 +235,14 @@ function Tasks({ projectId, tasks, onChange }) {
           {tasks.map((t) => (
             <li key={t.id} className={`${card} flex items-center justify-between gap-3 py-3`}>
               <div>
-                <div className="text-sm font-semibold text-slate-800">{t.title}</div>
+                <div className="text-sm font-semibold text-foreground">{t.title}</div>
                 <div className="text-xs text-muted-foreground">
                   {t.priority} &middot; {t.status}
                   {t.due_date ? ` \u00b7 due ${t.due_date}` : ""}
                 </div>
               </div>
               <button onClick={() => api.delete(`/tasks/${t.id}`).then(onChange)}
-                className="text-rose-600 hover:text-rose-700" aria-label={`Delete ${t.title}`}>
+                className="text-[#E11D48] hover:text-rose-700" aria-label={`Delete ${t.title}`}>
                 <Trash2 className="w-4 h-4" />
               </button>
             </li>
@@ -326,7 +326,7 @@ function Contacts({ projectId, rows, onChange }) {
                 </div>
               </div>
               <button onClick={() => api.delete(`/projects/${projectId}/contacts/${c.id}`).then(onChange)}
-                className="text-rose-600" aria-label={`Delete ${c.name}`}>
+                className="text-[#E11D48]" aria-label={`Delete ${c.name}`}>
                 <Trash2 className="w-4 h-4" />
               </button>
             </li>
@@ -387,17 +387,17 @@ function Integrations({ data, projectId, onChange }) {
             {items.map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-sm font-semibold text-slate-800">
+                  <div className="text-sm font-semibold text-foreground">
                     {i.label}
-                    {i.in_use ? <span className="ml-2 text-[10px] font-bold text-emerald-700">in use</span> : null}
+                    {i.in_use ? <span className="ml-2 text-[10px] font-bold text-[#059669]">in use</span> : null}
                   </div>
                   <div className="text-xs text-muted-foreground">{i.description}</div>
                 </div>
                 <button
                   onClick={() => api.post(`/projects/${projectId}/integrations/${i.id}`).then(onChange)}
                   className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold ${
-                    i.in_use ? "bg-emerald-600 text-white hover:bg-emerald-500"
-                             : "bg-accent text-slate-700 border border-border hover:bg-slate-200"
+                    i.in_use ? "bg-emerald-600 text-white hover:bg-[#ECFDF5]0"
+                             : "bg-accent text-muted-foreground border border-border hover:bg-accent"
                   }`}
                   data-testid={`project-integration-${i.id}`}
                 >
@@ -418,7 +418,7 @@ function Timeline({ rows }) {
     <ol className="space-y-2" data-testid="project-activity">
       {rows.map((a) => (
         <li key={a.id} className={`${card} py-3`}>
-          <div className="text-sm text-slate-800">{a.content}</div>
+          <div className="text-sm text-foreground">{a.content}</div>
           <div className="text-xs text-muted-foreground">
             {a.type} &middot; {a.created_at ? new Date(a.created_at).toLocaleString("en-IN") : ""}
           </div>

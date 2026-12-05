@@ -6,7 +6,7 @@ const empty = "text-sm text-muted-foreground py-8 text-center";
 
 function Row({ primary, secondary, to }) {
   const inner = (
-    <div className="flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0">
+    <div className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0">
       <div className="min-w-0">
         <div className="text-xs font-bold text-foreground truncate">{primary}</div>
         {secondary ? <div className="text-[11px] text-muted-foreground truncate">{secondary}</div> : null}
@@ -54,7 +54,7 @@ export function TasksWidget({ data }) {
     <div className={card} data-testid="widget-tasks">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+          <div className="w-8 h-8 rounded-lg bg-[#ECFDF5] border border-[#BBF7D0] flex items-center justify-center text-emerald-600">
             <CheckSquare className="w-4 h-4" />
           </div>
           <div>
@@ -83,7 +83,7 @@ export function PurchaseOrdersWidget({ data }) {
     <div className={card} data-testid="widget-purchase-orders">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600">
+          <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A]">
             <ShoppingCart className="w-4 h-4" />
           </div>
           <div>
@@ -126,7 +126,7 @@ export function NotificationsWidget({ data }) {
     <div className={card} data-testid="widget-notifications">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+          <div className="w-8 h-8 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center text-amber-600">
             <Bell className="w-4 h-4" />
           </div>
           <div>
@@ -170,7 +170,7 @@ export function SalesSummaryWidget({ stats }) {
       <div className="grid grid-cols-2 gap-3">
         <Tile label="Quotations" value={q.count ?? 0} />
         <Tile label="Pipeline Value" value={`₹${Number(q.pipeline_value || 0).toLocaleString("en-IN")}`} accent="text-[#234A7E]" />
-        <Tile label="Accepted" value={`₹${Number(q.accepted_value || 0).toLocaleString("en-IN")}`} accent="text-emerald-700" />
+        <Tile label="Accepted" value={`₹${Number(q.accepted_value || 0).toLocaleString("en-IN")}`} accent="text-[#059669]" />
         <Tile label="Total Quoted" value={`₹${Number(q.total_value || 0).toLocaleString("en-IN")}`} />
       </div>
     </div>

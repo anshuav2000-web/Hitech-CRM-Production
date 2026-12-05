@@ -92,7 +92,7 @@ export default function Pipeline() {
         </div>
       </header>
 
-      <div className="flex gap-2.5 overflow-x-auto pb-2 border-b border-slate-100" data-testid="pipeline-groups">
+      <div className="flex gap-2.5 overflow-x-auto pb-2 border-b border-border" data-testid="pipeline-groups">
         {groups.map((g) => (
           <button
             key={g}
@@ -120,7 +120,7 @@ export default function Pipeline() {
               onDrop={() => onDrop(s.key)}
               className="w-80 flex-shrink-0 bg-accent/60 border border-border rounded-2xl flex flex-col max-h-[calc(100vh-220px)] shadow-xs"
             >
-              <div className="px-4.5 py-4.5 flex items-center justify-between border-b border-slate-100">
+              <div className="px-4.5 py-4.5 flex items-center justify-between border-b border-border">
                 <div className="flex items-center gap-2">
                   <div className={`w-2.5 h-2.5 rounded-full ${s.accent} shadow-sm`} />
                   <span className="font-bold text-xs uppercase tracking-wider text-foreground">{s.label}</span>
@@ -144,7 +144,7 @@ export default function Pipeline() {
                         <h4 className="font-display font-extrabold text-sm text-foreground">{l.name}</h4>
                         {l.company && <p className="text-xs text-muted-foreground font-semibold">{l.company}</p>}
                       </div>
-                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider border-t border-slate-100 pt-2.5 text-muted-foreground">
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider border-t border-border pt-2.5 text-muted-foreground">
                         <span className="capitalize">{l.source?.replace(/_/g, " ")}</span>
                         {l.budget && (
                           <span className="font-mono text-foreground font-extrabold">

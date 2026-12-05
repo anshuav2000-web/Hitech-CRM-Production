@@ -23,7 +23,7 @@ export default function Import() {
             onClick={() => setTab(t.key)}
             data-testid={`import-tab-${t.key}`}
             className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-              tab === t.key ? "border-red-600 text-foreground" : "border-transparent text-muted-foreground hover:text-slate-700"
+              tab === t.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-muted-foreground"
             }`}
           >
             <t.icon className="w-4 h-4" /> {t.label}
@@ -73,16 +73,16 @@ function LeadsImport() {
                 className="hidden"
               />
               <Upload className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
-              <div className="text-sm font-semibold text-slate-700">{file ? file.name : "Click to select .csv or .xlsx"}</div>
+              <div className="text-sm font-semibold text-muted-foreground">{file ? file.name : "Click to select .csv or .xlsx"}</div>
               <div className="text-xs text-muted-foreground mt-1">Max ~5,000 rows per upload</div>
             </label>
-            {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
+            {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
             <button
               type="submit"
               disabled={!file || busy}
               data-testid="import-leads-submit"
-              className="w-full inline-flex items-center justify-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90 disabled:opacity-50"
-              style={{ background: "#DC2626" }}
+              className="w-full inline-flex items-center justify-center gap-2 text-foreground px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent disabled:opacity-50"
+              className="bg-[#2B579A]"
             >
               {busy ? "Importing…" : "Import leads"} <ArrowRight className="w-4 h-4" />
             </button>
@@ -94,17 +94,17 @@ function LeadsImport() {
           {!result ? (
             <div className="bg-accent border border-border rounded-md p-6 text-center text-sm text-muted-foreground">Results will appear here after import.</div>
           ) : (
-            <div className="bg-green-50 border border-green-200 rounded-md p-5" data-testid="import-leads-result">
+            <div className="bg-[#F0FDF4] border border-[#BBF7D0] rounded-md p-5" data-testid="import-leads-result">
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle2 className="w-5 h-5 text-green-700" />
-                <div className="font-display text-base font-bold text-green-900">Import complete</div>
+                <CheckCircle2 className="w-5 h-5 text-[#15803D]" />
+                <div className="font-display text-base font-bold text-[#059669]">Import complete</div>
               </div>
-              <div className="text-sm text-green-800 leading-relaxed">
+              <div className="text-sm text-[#2B579A] leading-relaxed">
                 <strong>{result.created}</strong> leads created · <strong>{result.skipped}</strong> skipped · <strong>{result.total}</strong> total rows.
               </div>
               {result.errors?.length > 0 && (
                 <details className="mt-3 text-xs">
-                  <summary className="cursor-pointer text-slate-700">View {result.errors.length} errors</summary>
+                  <summary className="cursor-pointer text-muted-foreground">View {result.errors.length} errors</summary>
                   <ul className="mt-2 space-y-1 list-disc pl-5">
                     {result.errors.map((e, i) => <li key={i} className="text-muted-foreground">{e}</li>)}
                   </ul>
@@ -176,7 +176,7 @@ function PdfImport() {
               className="hidden"
             />
             <Upload className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
-            <div className="text-sm font-semibold text-slate-700">{file ? file.name : "Click to select .pdf"}</div>
+            <div className="text-sm font-semibold text-muted-foreground">{file ? file.name : "Click to select .pdf"}</div>
             <div className="text-xs text-muted-foreground mt-1">Text-based PDF (not scanned image)</div>
           </label>
 
@@ -184,13 +184,13 @@ function PdfImport() {
             onClick={parseFile}
             disabled={!file || busy}
             data-testid="import-pdf-parse"
-            className="w-full mt-3 inline-flex items-center justify-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90 disabled:opacity-50"
-            style={{ background: "#0F172A" }}
+            className="w-full mt-3 inline-flex items-center justify-center gap-2 text-foreground px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent disabled:opacity-50"
+            className="bg-[#2B579A]"
           >
             <Sparkles className="w-4 h-4" />
             {busy && !parsed ? "AI parsing…" : "Parse with AI"}
           </button>
-          {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md mt-3">{err}</div>}
+          {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md mt-3">{err}</div>}
         </div>
 
         <div>
@@ -209,7 +209,7 @@ function PdfImport() {
                 <div className="label-eyebrow mb-1">Items</div>
                 <div className="border border-border rounded-md max-h-60 overflow-y-auto">
                   {(parsed.items || []).map((it, i) => (
-                    <div key={i} className="border-b border-slate-100 last:border-0 p-2 grid grid-cols-12 gap-1 text-xs">
+                    <div key={i} className="border-b border-border last:border-0 p-2 grid grid-cols-12 gap-1 text-xs">
                       <input value={it.product || ""} onChange={(e) => updateItem(i, "product", e.target.value)} className="col-span-6 border border-border rounded-sm px-1.5 py-1" placeholder="Product" />
                       <input value={it.brand || ""} onChange={(e) => updateItem(i, "brand", e.target.value)} className="col-span-2 border border-border rounded-sm px-1.5 py-1" placeholder="Brand" />
                       <input type="number" value={it.qty || 1} onChange={(e) => updateItem(i, "qty", e.target.value)} className="col-span-1 border border-border rounded-sm px-1.5 py-1 text-center" />
@@ -219,15 +219,15 @@ function PdfImport() {
                   ))}
                 </div>
               </div>
-              <div className="text-xs text-slate-700 border-t border-border pt-2 text-right">
+              <div className="text-xs text-muted-foreground border-t border-border pt-2 text-right">
                 Subtotal ₹{subtotal.toLocaleString("en-IN", { maximumFractionDigits: 0 })} · GST ₹{tax.toLocaleString("en-IN", { maximumFractionDigits: 0 })} · <strong>Total ₹{(subtotal + tax).toLocaleString("en-IN", { maximumFractionDigits: 0 })}</strong>
               </div>
               <button
                 onClick={confirm}
                 disabled={busy || !parsed.customer_name}
                 data-testid="import-pdf-confirm"
-                className="w-full inline-flex items-center justify-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90 disabled:opacity-50"
-                style={{ background: "#DC2626" }}
+                className="w-full inline-flex items-center justify-center gap-2 text-foreground px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent disabled:opacity-50"
+                className="bg-[#2B579A]"
               >
                 {busy ? "Saving…" : "Create lead + quotation"}
               </button>

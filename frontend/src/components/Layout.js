@@ -69,7 +69,7 @@ export default function Layout() {
                     key={to} to={to} end={to === "/"} data-testid={testid}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
-                        isActive ? "bg-[#0F172A] text-white shadow-sm" : "text-slate-700 hover:bg-accent hover:translate-x-0.5"
+                        isActive ? "bg-card text-white shadow-sm" : "text-muted-foreground hover:bg-accent hover:translate-x-0.5"
                       }`
                     }
                   >
@@ -89,7 +89,7 @@ export default function Layout() {
                     key={to} to={to} data-testid={testid}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
-                        isActive ? "bg-[#0F172A] text-white shadow-sm" : "text-slate-700 hover:bg-accent hover:translate-x-0.5"
+                        isActive ? "bg-card text-white shadow-sm" : "text-muted-foreground hover:bg-accent hover:translate-x-0.5"
                       }`
                     }
                   >
@@ -104,7 +104,7 @@ export default function Layout() {
 
         <div className="border-t border-border p-3">
           <div className="flex items-center gap-3 px-2 py-2">
-            <div className="w-9 h-9 rounded-md text-white flex items-center justify-center font-display font-bold text-sm" style={{ background: "#DC2626" }}>
+            <div className="w-9 h-9 rounded-md text-white flex items-center justify-center font-display font-bold text-sm" className="bg-[#2B579A]">
               {user?.name?.[0]?.toUpperCase() || "?"}
             </div>
             <div className="flex-1 min-w-0">

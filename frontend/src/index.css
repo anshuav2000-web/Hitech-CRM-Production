@@ -280,7 +280,7 @@ input:focus, select:focus, textarea:focus {
 
 /* ---------- Focus Ring ---------- */
 .focus-ring {
-  @apply focus:outline-none focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] focus:ring-offset-2 focus:ring-offset-white;
+  @apply focus:outline-none focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A];
 }
 
 /* ---------- Hi-Tech AVL Brand Color: #2B579A ---------- */
@@ -309,12 +309,28 @@ input:focus, select:focus, textarea:focus {
   @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[#EEF3FA] text-[#2B579A] border border-[#C9D8EC];
 }
 
-/* ---------- Button System ---------- */
-.btn-primary {
-  @apply brand-primary;
+/* ---------- Semantic Status Colors (light/dark safe) ---------- */
+.status-success {
+  @apply bg-emerald-50/60 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50;
 }
+.status-warning {
+  @apply bg-amber-50/60 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/50;
+}
+.status-error {
+  @apply bg-rose-50/60 dark:bg-rose-900/20 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800/50;
+}
+.status-info {
+  @apply bg-blue-50/60 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/50;
+}
+
+/* ---------- Button: Brand Primary (alt) ---------- */
+.btn-brand {
+  @apply bg-[#2B579A] text-white font-bold rounded-xl px-5 py-2.5 shadow-md shadow-[#2B579A]/20 transition-all duration-200 hover:bg-[#234A7E] hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* ---------- Button: Secondary (theme-safe) ---------- */
 .btn-secondary {
-  @apply bg-white border border-slate-200 text-slate-900 font-bold rounded-xl px-5 py-2.5 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply bg-card border border-border text-foreground font-bold rounded-xl px-5 py-2.5 shadow-sm transition-all duration-200 hover:bg-accent hover:border-primary/50 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
 }
 .btn-ghost {
   @apply bg-transparent text-slate-700 font-bold rounded-xl px-4 py-2 transition-all duration-200 hover:bg-slate-100 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;

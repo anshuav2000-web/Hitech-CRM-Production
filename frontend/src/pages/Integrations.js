@@ -136,13 +136,13 @@ export default function Integrations() {
         icon={Globe2}
       >
         <div className="flex items-center gap-3 bg-accent border border-border rounded-md p-3 mb-3">
-          <code className="flex-1 text-sm text-slate-800 font-mono break-all">{PUBLIC_URL}</code>
+          <code className="flex-1 text-sm text-foreground font-mono break-all">{PUBLIC_URL}</code>
           <CopyBtn value={PUBLIC_URL} testid="copy-public-url" />
           <a
             href={PUBLIC_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-slate-700 hover:text-foreground p-1.5"
+            className="text-muted-foreground hover:text-foreground p-1.5"
             title="Open in new tab"
             data-testid="open-public-url"
           >
@@ -183,8 +183,8 @@ export default function Integrations() {
         icon={Code2}
       >
         <div className="flex items-center gap-3 bg-accent border border-border rounded-md p-3 mb-3">
-          <span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-1 rounded-sm">POST</span>
-          <code className="flex-1 text-sm text-slate-800 font-mono break-all">{API_URL}</code>
+          <span className="text-xs font-bold text-[#15803D] bg-[#ECFDF5] px-2 py-1 rounded-sm">POST</span>
+          <code className="flex-1 text-sm text-foreground font-mono break-all">{API_URL}</code>
           <CopyBtn value={API_URL} testid="copy-api-url" />
         </div>
         <CodeBlock title="cURL example" code={curlSnippet} testid="copy-curl" />
@@ -206,7 +206,7 @@ export default function Integrations() {
         </div>
       </Section>
 
-      <div className="bg-[#0F172A] text-white rounded-md p-6 mt-6">
+      <div className="bg-card text-white rounded-md p-6 mt-6">
         <div className="label-eyebrow !text-white/70 mb-2">Heads up</div>
         <p className="text-sm text-white/90 leading-relaxed">
           All five methods land in <span className="font-semibold">/leads</span> under{" "}
@@ -226,7 +226,7 @@ function Section({ num, title, subtitle, icon: Icon, children }) {
   return (
     <div className="bg-card border border-border rounded-md p-6 mb-4">
       <div className="flex items-start gap-4 mb-5">
-        <div className="font-display text-3xl font-black tracking-tighter text-slate-300">{num}</div>
+        <div className="font-display text-3xl font-black tracking-tighter text-muted-foreground">{num}</div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <Icon className="w-4 h-4 text-muted-foreground" />
@@ -244,7 +244,7 @@ function CodeBlock({ code, title, testid }) {
   return (
     <div className="relative">
       {title && <div className="label-eyebrow mb-2">{title}</div>}
-      <pre className="bg-slate-950 text-slate-100 text-xs leading-relaxed p-4 rounded-md overflow-x-auto font-mono">{code}</pre>
+      <pre className="bg-card text-slate-100 text-xs leading-relaxed p-4 rounded-md overflow-x-auto font-mono">{code}</pre>
       <div className="absolute top-2 right-2">
         <CopyBtn value={code} testid={testid} dark />
       </div>
@@ -273,7 +273,7 @@ function CopyBtn({ value, dark = false, testid }) {
       onClick={copy}
       data-testid={testid}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-        dark ? "bg-slate-800 text-white hover:bg-slate-700" : "bg-[#0F172A] text-white hover:bg-slate-800"
+        dark ? "bg-card text-white hover:bg-slate-700" : "bg-card text-white hover:bg-accent"
       }`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -322,7 +322,7 @@ function LiveTest() {
   return (
     <div className="bg-card border border-border rounded-md p-6 mt-4" data-testid="live-test-panel">
       <div className="flex items-start gap-4 mb-5">
-        <div className="font-display text-3xl font-black tracking-tighter text-slate-300">06</div>
+        <div className="font-display text-3xl font-black tracking-tighter text-muted-foreground">06</div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
             <Send className="w-4 h-4 text-muted-foreground" />
@@ -371,7 +371,7 @@ function LiveTest() {
         data-testid="live-test-submit"
         onClick={send}
         disabled={status === "loading" || !name.trim()}
-        className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-md hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-md hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Send className="w-4 h-4" />
         {status === "loading" ? "Sending…" : "Send test lead"}
@@ -380,7 +380,7 @@ function LiveTest() {
       {status === "ok" && (
         <div
           data-testid="live-test-success"
-          className="mt-4 bg-green-50 border border-green-200 text-green-800 rounded-md px-4 py-3 text-sm"
+          className="mt-4 bg-[#F0FDF4] border border-[#BBF7D0] text-[#2B579A] rounded-md px-4 py-3 text-sm"
         >
           ✓ Lead created. ID:{" "}
           <span className="font-mono">{leadId}</span> — open the{" "}
@@ -393,7 +393,7 @@ function LiveTest() {
       {status === "err" && (
         <div
           data-testid="live-test-error"
-          className="mt-4 bg-red-50 border border-red-200 text-red-800 rounded-md px-4 py-3 text-sm"
+          className="mt-4 bg-[#FEF2F2] border border-[#FECACA] text-[#2B579A] rounded-md px-4 py-3 text-sm"
         >
           ✗ Failed: {err}
         </div>

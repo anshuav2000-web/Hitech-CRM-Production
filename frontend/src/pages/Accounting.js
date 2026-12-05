@@ -122,7 +122,7 @@ export default function Accounting() {
       </header>
 
       {msg && (
-        <div className="p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs flex items-center justify-between font-bold">
+        <div className="p-4 rounded-xl border border-emerald-300 bg-[#ECFDF5] text-emerald-800 text-xs flex items-center justify-between font-bold">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
@@ -135,7 +135,7 @@ export default function Accounting() {
         <form onSubmit={submit} className="bg-accent border border-border rounded-2xl p-6 space-y-4 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h3 className="font-display text-base font-bold text-foreground">{editingId ? "Super Admin: Edit Invoice Record" : "Create New Document"}</h3>
-            <button type="button" onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
+            <button type="button" onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Doc No *" value={form.doc_no} onChange={(v) => update("doc_no", v)} testid="af-doc" />
@@ -156,7 +156,7 @@ export default function Accounting() {
 
       <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full text-left text-sm text-muted-foreground">
             <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Doc No</th>
@@ -168,7 +168,7 @@ export default function Accounting() {
                 <th className="px-6 py-4 font-bold text-right">Preview, PDF & Super Admin Controls</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {items.length === 0 && (
                 <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground font-medium">No financial documents logged yet.</td></tr>
               )}
@@ -176,7 +176,7 @@ export default function Accounting() {
                 <tr key={a.id} className="hover:bg-accent transition-colors group">
                   <td className="px-6 py-4 font-bold text-foreground font-mono">{a.doc_no}</td>
                   <td className="px-6 py-4 uppercase text-xs font-bold text-[#234A7E]">{a.type}</td>
-                  <td className="px-6 py-4 text-slate-800 font-bold">{a.party || "—"}</td>
+                  <td className="px-6 py-4 text-foreground font-bold">{a.party || "—"}</td>
                   <td className="px-6 py-4 text-right font-display font-extrabold text-foreground">
                     {a.amount ? `₹${Number(a.amount).toLocaleString("en-IN")}` : "—"}
                   </td>
@@ -208,28 +208,28 @@ export default function Accounting() {
 
                       <button
                         onClick={() => sendInvoiceWebhook(a.id, a.doc_no)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#234A7E] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Send PDF Invoice to Connected Webhook"
                       >
-                        <Send className="w-3.5 h-3.5 text-indigo-600" /> Webhook
+                        <Send className="w-3.5 h-3.5 text-[#2B579A]" /> Webhook
                       </button>
 
                       {/* SUPER ADMIN EDIT & DELETE ACTIONS */}
                       <button
                         onClick={() => startEdit(a)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Super Admin Edit Document"
                       >
-                        <Pencil className="w-3 h-3 text-slate-700" /> Edit
+                        <Pencil className="w-3 h-3 text-muted-foreground" /> Edit
                       </button>
 
                       {isAdmin && (
                         <button
                           onClick={() => deleteInvoice(a.id, a.doc_no)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100 px-2 py-1 rounded-lg transition-all cursor-pointer"
                           title="Super Admin Delete Document"
                         >
-                          <Trash2 className="w-3 h-3 text-rose-600" /> Delete
+                          <Trash2 className="w-3 h-3 text-[#E11D48]" /> Delete
                         </button>
                       )}
                     </div>
@@ -258,11 +258,11 @@ export default function Accounting() {
 
 function StatusBadge({ status }) {
   const map = {
-    draft: "bg-accent text-slate-700 border-border",
-    sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
-    paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    overdue: "bg-rose-50 text-rose-700 border-rose-200",
-    cancelled: "bg-slate-200 text-muted-foreground border-border",
+    draft: "bg-accent text-muted-foreground border-border",
+    sent: "brand-badge",
+    paid: "status-success",
+    overdue: "bg-[#FFF1F2] text-rose-700 border-[#FECACA]",
+    cancelled: "bg-accent text-muted-foreground border-border",
   };
   return (
     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border capitalize ${map[status] || map.draft}`}>
@@ -274,7 +274,7 @@ function StatusBadge({ status }) {
 function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
+      <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">{label}</label>
       <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
     </div>
   );
@@ -284,7 +284,7 @@ function Select({ label, value, onChange, options, testid }) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
+      <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground block mb-1">{label}</label>
       <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>

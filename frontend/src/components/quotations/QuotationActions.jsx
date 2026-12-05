@@ -4,8 +4,8 @@ import { api } from "@/lib/api";
 
 const btn = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all";
 const primary = `${btn} text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-sm`;
-const ghost = `${btn} text-slate-700 bg-accent border border-border hover:bg-slate-200`;
-const danger = `${btn} text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100`;
+const ghost = `${btn} text-muted-foreground bg-accent border border-border hover:bg-accent`;
+const danger = `${btn} text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100`;
 
 /**
  * Phase 5 quotation actions: duplicate, share (WhatsApp/email/link/print) and the
@@ -124,7 +124,7 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
                 <Send className="w-3 h-3" /> Submit for approval
               </button>
             )}
-            <button type="button" className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition-all"
+            <button type="button" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669] bg-[#ECFDF5] border border-[#BBF7D0] hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition-all"
               onClick={approve} disabled={busy === "approve" || !canEdit}
               data-testid={`quote-approve-${quote.id}`}>
               <CheckCircle2 className="w-3 h-3" /> Approve
@@ -142,7 +142,7 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
         )}
 
         {quote.converted_to_po ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669] bg-[#ECFDF5] border border-[#BBF7D0] px-2.5 py-1 rounded-lg"
             data-testid={`quote-po-converted-${quote.id}`}>
             PO {quote.converted_po_no || "created"}
           </span>
@@ -190,7 +190,7 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
         </div>
       ) : null}
 
-      {error ? <div className="text-[11px] font-bold text-rose-600">{error}</div> : null}
+      {error ? <div className="text-[11px] font-bold text-[#E11D48]">{error}</div> : null}
     </div>
   );
 }

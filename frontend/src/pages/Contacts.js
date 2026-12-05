@@ -42,7 +42,7 @@ export default function Contacts() {
           <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Contacts</h1>
           <p className="text-sm text-muted-foreground mt-1">{items.length} contacts in your workspace</p>
         </div>
-        <button onClick={() => setShowForm(true)} data-testid="contacts-add-btn" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+        <button onClick={() => setShowForm(true)} data-testid="contacts-add-btn" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors">
           <Plus className="w-4 h-4" /> Add New
         </button>
       </header>
@@ -74,8 +74,8 @@ export default function Contacts() {
             <Field label="Customer ID" value={form.customer_id} onChange={(v) => update("customer_id", v)} testid="cf-customer" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button type="submit" data-testid="cf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800">Save</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button type="submit" data-testid="cf-submit" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent">Save</button>
           </div>
         </form>
       )}
@@ -97,7 +97,7 @@ export default function Contacts() {
               <tr><td colSpan={6} className="px-6 py-14 text-center text-muted-foreground">No contacts yet.</td></tr>
             )}
             {items.map((c) => (
-              <tr key={c.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors">
+              <tr key={c.id} className="border-b border-border hover:bg-accent/50 transition-colors">
                 <td className="px-6 py-3.5"><Link to={`/contacts/${c.id}`} className="font-medium text-foreground hover:underline" data-testid={`contact-row-${c.id}`}>{c.name}</Link></td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.email || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{c.phone || "—"}</td>
@@ -117,7 +117,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -127,7 +127,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

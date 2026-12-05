@@ -39,7 +39,7 @@ export default function BookingSystem() {
           <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Booking System</h1>
           <p className="text-sm text-muted-foreground mt-1">{items.length} bookings in your workspace</p>
         </div>
-        <button onClick={() => setShowForm(true)} data-testid="booking-system-add-btn" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+        <button onClick={() => setShowForm(true)} data-testid="booking-system-add-btn" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors">
           <Plus className="w-4 h-4" /> Add New
         </button>
       </header>
@@ -55,8 +55,8 @@ export default function BookingSystem() {
             <Select label="Status" value={form.status} onChange={(v) => update("status", v)} options={BOOKING_STATUSES} testid="bf-status" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button type="submit" data-testid="bf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800">Save</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button type="submit" data-testid="bf-submit" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent">Save</button>
           </div>
         </form>
       )}
@@ -78,11 +78,11 @@ export default function BookingSystem() {
               <tr><td colSpan={6} className="px-6 py-14 text-center text-muted-foreground">No bookings yet.</td></tr>
             )}
             {items.map((b) => (
-              <tr key={b.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors">
+              <tr key={b.id} className="border-b border-border hover:bg-accent/50 transition-colors">
                 <td className="px-6 py-3.5"><Link to={`/bookings/${b.id}`} className="font-medium text-foreground hover:underline" data-testid={`booking-row-${b.id}`}>{b.service}</Link></td>
                 <td className="px-6 py-3.5 text-muted-foreground">{b.customer_name || "—"}</td>
-                <td className="px-6 py-3.5 text-slate-700">{b.date ? new Date(b.date).toLocaleDateString() : "—"}</td>
-                <td className="px-6 py-3.5 text-slate-700">{b.time || "—"}</td>
+                <td className="px-6 py-3.5 text-muted-foreground">{b.date ? new Date(b.date).toLocaleDateString() : "—"}</td>
+                <td className="px-6 py-3.5 text-muted-foreground">{b.time || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{b.resource || "—"}</td>
                 <td className="px-6 py-3.5"><StatusBadge status={b.status} /></td>
               </tr>
@@ -96,9 +96,9 @@ export default function BookingSystem() {
 
 function StatusBadge({ status }) {
   const map = {
-    confirmed: "bg-green-50 text-green-700 border-green-200",
-    pending: "bg-amber-50 text-amber-700 border-amber-200",
-    cancelled: "bg-red-50 text-red-700 border-red-200",
+    confirmed: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
+    pending: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+    cancelled: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
   };
   return (
     <span className={`inline-block px-2 py-0.5 rounded-sm text-xs font-medium border capitalize ${map[status] || ""}`}>{status || "—"}</span>
@@ -109,7 +109,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -119,7 +119,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

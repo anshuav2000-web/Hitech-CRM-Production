@@ -40,7 +40,7 @@ export default function Tasks() {
           <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Tasks</h1>
           <p className="text-sm text-muted-foreground mt-1">{items.length} tasks in your workspace</p>
         </div>
-        <button onClick={() => setShowForm(true)} data-testid="tasks-add-btn" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors">
+        <button onClick={() => setShowForm(true)} data-testid="tasks-add-btn" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors">
           <Plus className="w-4 h-4" /> Add New
         </button>
       </header>
@@ -56,8 +56,8 @@ export default function Tasks() {
             <Field label="Lead ID" value={form.lead_id} onChange={(v) => update("lead_id", v)} testid="tf-lead" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button type="submit" data-testid="tf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800">Save</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button type="submit" data-testid="tf-submit" className="inline-flex items-center gap-2 bg-card text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-accent">Save</button>
           </div>
         </form>
       )}
@@ -79,11 +79,11 @@ export default function Tasks() {
               <tr><td colSpan={6} className="px-6 py-14 text-center text-muted-foreground">No tasks yet.</td></tr>
             )}
             {items.map((t) => (
-              <tr key={t.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors">
+              <tr key={t.id} className="border-b border-border hover:bg-accent/50 transition-colors">
                 <td className="px-6 py-3.5"><Link to={`/tasks/${t.id}`} className="font-medium text-foreground hover:underline" data-testid={`task-row-${t.id}`}>{t.title}</Link></td>
                 <td className="px-6 py-3.5"><PriorityBadge priority={t.priority} /></td>
                 <td className="px-6 py-3.5"><StatusBadge status={t.status} /></td>
-                <td className="px-6 py-3.5 text-slate-700">{t.due_date ? new Date(t.due_date).toLocaleDateString() : "—"}</td>
+                <td className="px-6 py-3.5 text-muted-foreground">{t.due_date ? new Date(t.due_date).toLocaleDateString() : "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{t.assigned_to || "—"}</td>
                 <td className="px-6 py-3.5 text-muted-foreground">{t.lead_id || "—"}</td>
               </tr>
@@ -97,10 +97,10 @@ export default function Tasks() {
 
 function PriorityBadge({ priority }) {
   const map = {
-    low: "bg-accent text-slate-700 border-border",
-    medium: "bg-blue-50 text-blue-700 border-blue-200",
-    high: "bg-amber-50 text-amber-700 border-amber-200",
-    urgent: "bg-red-50 text-red-700 border-red-200",
+    low: "bg-accent text-muted-foreground border-border",
+    medium: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+    high: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+    urgent: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
   };
   return (
     <span className={`inline-block px-2 py-0.5 rounded-sm text-xs font-medium border capitalize ${map[priority] || ""}`}>{priority || "—"}</span>
@@ -109,9 +109,9 @@ function PriorityBadge({ priority }) {
 
 function StatusBadge({ status }) {
   const map = {
-    pending: "bg-accent text-slate-700 border-border",
-    in_progress: "bg-blue-50 text-blue-700 border-blue-200",
-    completed: "bg-green-50 text-green-700 border-green-200",
+    pending: "bg-accent text-muted-foreground border-border",
+    in_progress: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+    completed: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
   };
   return (
     <span className={`inline-block px-2 py-0.5 rounded-sm text-xs font-medium border capitalize ${map[status] || ""}`}>{status?.replace("_", " ") || "—"}</span>
@@ -122,7 +122,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -132,7 +132,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

@@ -58,7 +58,7 @@ export default function WorkOrders() {
             <Field label="Scheduled Date" type="date" value={form.scheduled_date} onChange={(v) => update("scheduled_date", v)} testid="wf-date" />
           </div>
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
             <button type="submit" data-testid="wf-submit" className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-[#234A7E]">Save</button>
           </div>
         </form>
@@ -101,10 +101,10 @@ export default function WorkOrders() {
 
 function PriorityBadge({ priority }) {
   const map = {
-    low: "bg-accent text-slate-700 border-border",
-    medium: "bg-blue-50 text-blue-700 border-blue-200",
-    high: "bg-amber-50 text-amber-700 border-amber-200",
-    urgent: "bg-red-50 text-red-700 border-red-200",
+    low: "bg-accent text-muted-foreground border-border",
+    medium: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+    high: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+    urgent: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
   };
   return (
     <span className={`inline-block px-2 py-0.5 rounded-sm text-xs font-medium border capitalize ${map[priority] || ""}`}>{priority || "—"}</span>
@@ -113,10 +113,10 @@ function PriorityBadge({ priority }) {
 
 function StatusBadge({ status }) {
   const map = {
-    scheduled: "bg-blue-50 text-blue-700 border-blue-200",
-    in_progress: "bg-amber-50 text-amber-700 border-amber-200",
-    completed: "bg-green-50 text-green-700 border-green-200",
-    cancelled: "bg-red-50 text-red-700 border-red-200",
+    scheduled: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+    in_progress: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+    completed: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
+    cancelled: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
   };
   return (
     <span className={`inline-block px-2 py-0.5 rounded-sm text-xs font-medium border capitalize ${map[status] || ""}`}>{status?.replace("_", " ") || "—"}</span>
@@ -127,7 +127,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }
@@ -137,7 +137,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

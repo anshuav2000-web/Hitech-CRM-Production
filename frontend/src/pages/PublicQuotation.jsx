@@ -37,7 +37,7 @@ export default function PublicQuotation() {
     return (
       <div className="min-h-screen flex items-center justify-center p-6" data-testid="public-quote-error">
         <div className="text-center">
-          <FileText className="w-12 h-12 mx-auto text-slate-300 mb-3" />
+          <FileText className="w-12 h-12 mx-auto text-muted-foreground mb-3" />
           <p className="text-muted-foreground">{error}</p>
         </div>
       </div>
@@ -63,14 +63,14 @@ export default function PublicQuotation() {
           </button>
         </div>
 
-        <div className="px-8 py-5 grid grid-cols-2 gap-4 text-sm border-b border-slate-100">
+        <div className="px-8 py-5 grid grid-cols-2 gap-4 text-sm border-b border-border">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Prepared For</div>
-            <div className="font-semibold text-slate-800">{quote.client_name}</div>
+            <div className="font-semibold text-foreground">{quote.client_name}</div>
           </div>
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Date</div>
-            <div className="text-slate-700">{new Date(quote.created_at || Date.now()).toLocaleDateString("en-IN")}</div>
+            <div className="text-muted-foreground">{new Date(quote.created_at || Date.now()).toLocaleDateString("en-IN")}</div>
           </div>
         </div>
 
@@ -86,13 +86,13 @@ export default function PublicQuotation() {
             </thead>
             <tbody>
               {(quote.items || []).map((it, i) => (
-                <tr key={i} className="border-b border-slate-100">
+                <tr key={i} className="border-b border-border">
                   <td className="py-2.5">
-                    <div className="font-semibold text-slate-800">{it.product}</div>
+                    <div className="font-semibold text-foreground">{it.product}</div>
                     {it.brand ? <div className="text-xs text-muted-foreground">{it.brand}</div> : null}
                   </td>
-                  <td className="py-2.5 text-right text-slate-700">{it.qty}</td>
-                  <td className="py-2.5 text-right text-slate-700">{money(it.unit_price)}</td>
+                  <td className="py-2.5 text-right text-muted-foreground">{it.qty}</td>
+                  <td className="py-2.5 text-right text-muted-foreground">{money(it.unit_price)}</td>
                   <td className="py-2.5 text-right font-semibold text-foreground">{money(it.line_total ?? it.unit_price * it.qty)}</td>
                 </tr>
               ))}
@@ -126,7 +126,7 @@ function Row({ label, value }) {
   return (
     <div className="flex justify-between">
       <span className="text-muted-foreground">{label}</span>
-      <span className="font-semibold text-slate-800">{value}</span>
+      <span className="font-semibold text-foreground">{value}</span>
     </div>
   );
 }

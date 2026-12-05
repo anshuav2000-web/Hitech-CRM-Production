@@ -539,7 +539,7 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
 
       {/* Mini Mode Tooltip */}
       {isMini && (
-        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-3 py-1.5 bg-[#0F172A] text-white border border-slate-800 rounded-xl text-xs whitespace-nowrap opacity-0 group-hover/item:opacity-100 transition-opacity duration-200 pointer-events-none z-50 shadow-xl">
+        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-3 py-1.5 bg-card text-white border border-border rounded-xl text-xs whitespace-nowrap opacity-0 group-hover/item:opacity-100 transition-opacity duration-200 pointer-events-none z-50 shadow-xl">
           <div className="font-bold">{item.label}</div>
           {parentLabel && <div className="text-[10px] text-muted-foreground font-medium">{parentLabel}</div>}
         </div>

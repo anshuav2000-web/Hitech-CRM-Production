@@ -177,13 +177,13 @@ export default function LeadDetail() {
             {lead.interested_in && (
               <div className="mt-4 text-sm">
                 <div className="label-eyebrow mb-1">Interested in</div>
-                <div className="text-slate-800">{lead.interested_in}</div>
+                <div className="text-foreground">{lead.interested_in}</div>
               </div>
             )}
             {lead.notes && (
               <div className="mt-4 text-sm">
                 <div className="label-eyebrow mb-1">Notes</div>
-                <div className="text-slate-700 whitespace-pre-line">{lead.notes}</div>
+                <div className="text-muted-foreground whitespace-pre-line">{lead.notes}</div>
               </div>
             )}
           </div>
@@ -219,7 +219,7 @@ export default function LeadDetail() {
               onClick={runAi}
               disabled={aiLoading}
               data-testid="ai-summary-btn"
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 bg-card text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4" /> {aiLoading ? "Thinking…" : "AI Next Action"}
             </button>
@@ -235,7 +235,7 @@ export default function LeadDetail() {
       </div>
 
       {aiOutput && (
-        <div className="bg-[#0F172A] text-white rounded-md p-5 mb-4 prose prose-invert prose-sm max-w-none" data-testid="ai-summary-output">
+        <div className="bg-card text-white rounded-md p-5 mb-4 prose prose-invert prose-sm max-w-none" data-testid="ai-summary-output">
           <div className="flex items-center gap-2 label-eyebrow !text-white/70 mb-2">
             <Sparkles className="w-3.5 h-3.5" /> AI Coach
           </div>
@@ -258,9 +258,9 @@ export default function LeadDetail() {
               value={newAct.content}
               onChange={(e) => setNewAct({ ...newAct, content: e.target.value })}
               placeholder="What happened? (e.g., Called, asked for spec sheet)"
-              className="flex-1 px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+              className="flex-1 px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none"
             />
-            <button type="submit" data-testid="activity-add-btn" className="bg-[#0F172A] text-white px-3 rounded-md text-sm hover:bg-slate-800 inline-flex items-center gap-1">
+            <button type="submit" data-testid="activity-add-btn" className="bg-card text-white px-3 rounded-md text-sm hover:bg-accent inline-flex items-center gap-1">
               <Plus className="w-4 h-4" /> Log
             </button>
           </form>
@@ -269,13 +269,13 @@ export default function LeadDetail() {
             {activities.length === 0 && <div className="text-sm text-muted-foreground ml-6 py-4">No activity yet.</div>}
             {activities.map((a) => (
               <div key={a.id} className="mb-5 ml-6 relative">
-                <div className="absolute -left-[1.85rem] mt-1.5 h-2.5 w-2.5 rounded-full bg-[#0F172A] ring-4 ring-white" />
+                <div className="absolute -left-[1.85rem] mt-1.5 h-2.5 w-2.5 rounded-full bg-card ring-4 ring-white" />
                 <div className="flex items-baseline gap-2">
                   <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">{a.type.replace("_", " ")}</span>
                   <span className="text-xs text-muted-foreground">{new Date(a.created_at).toLocaleString()}</span>
                   <span className="text-xs text-muted-foreground">· {userName(a.user_id)}</span>
                 </div>
-                <div className="text-sm text-slate-800 mt-1">{a.content}</div>
+                <div className="text-sm text-foreground mt-1">{a.content}</div>
               </div>
             ))}
           </div>
@@ -388,7 +388,7 @@ export default function LeadDetail() {
                   </select>
                 </div>
                 <div className="flex items-end pb-1">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-muted-foreground">
                     <input
                       type="checkbox"
                       checked={qualForm.decision_maker}
@@ -400,7 +400,7 @@ export default function LeadDetail() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="flex items-center justify-between border-t border-border pt-3">
                 <div className="flex items-center gap-4 text-xs font-bold">
                   {qualification ? (
                     <>
@@ -414,7 +414,7 @@ export default function LeadDetail() {
                 <button
                   type="submit"
                   disabled={savingQual}
-                  className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
+                  className="bg-card text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-accent disabled:opacity-50"
                 >
                   {savingQual ? "Evaluating..." : "Evaluate & Save"}
                 </button>
@@ -518,11 +518,11 @@ export default function LeadDetail() {
                 />
               </div>
 
-              <div className="flex justify-end pt-2 border-t border-slate-100">
+              <div className="flex justify-end pt-2 border-t border-border">
                 <button
                   type="submit"
                   disabled={savingReq}
-                  className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
+                  className="bg-card text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-accent disabled:opacity-50"
                 >
                   {savingReq ? "Saving..." : "Save Discussions"}
                 </button>
@@ -570,7 +570,7 @@ function InfoLine({ icon: Icon, label, value }) {
   return (
     <div>
       <div className="flex items-center gap-1.5 label-eyebrow mb-1"><Icon className="w-3 h-3" />{label}</div>
-      <div className="text-sm text-slate-800 truncate">{value}</div>
+      <div className="text-sm text-foreground truncate">{value}</div>
     </div>
   );
 }
@@ -630,7 +630,7 @@ function QuotationModal({ leadId, onClose, onSaved }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="quote-modal">
+    <div className="fixed inset-0 bg-card/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="quote-modal">
       <div className="bg-card rounded-md border border-border max-w-3xl w-full max-h-[90vh] overflow-y-auto">
         <div className="px-6 py-4 border-b border-border flex items-center justify-between">
           <div className="font-display text-xl font-bold text-foreground">New Quotation</div>
@@ -641,7 +641,7 @@ function QuotationModal({ leadId, onClose, onSaved }) {
             <div className="text-xs text-muted-foreground -mb-1">Tip: pick a catalog item to auto-fill product, brand & price.</div>
           )}
           {items.map((it, i) => (
-            <div key={i} className="space-y-2 pb-2 border-b border-slate-100 last:border-0">
+            <div key={i} className="space-y-2 pb-2 border-b border-border last:border-0">
               {products.length > 0 && (
                 <CatalogPicker
                   products={products}
@@ -671,14 +671,14 @@ function QuotationModal({ leadId, onClose, onSaved }) {
                 <input type="number" className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.tax_pct} onChange={(e) => setItem(i, "tax_pct", e.target.value)} />
               </div>
               <div className="col-span-1">
-                <button onClick={() => removeLine(i)} className="text-muted-foreground hover:text-red-600 p-1.5">
+                <button onClick={() => removeLine(i)} className="text-muted-foreground hover:text-muted-foreground p-1.5">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
               </div>
             </div>
           ))}
-          <button onClick={addLine} className="text-sm text-slate-700 hover:text-foreground inline-flex items-center gap-1" data-testid="q-add-line">
+          <button onClick={addLine} className="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1" data-testid="q-add-line">
             <Plus className="w-4 h-4" /> Add line
           </button>
 
@@ -698,11 +698,11 @@ function QuotationModal({ leadId, onClose, onSaved }) {
             </div>
           </div>
 
-          {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
+          {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
 
           <div className="flex justify-end gap-2 pt-2">
-            <button onClick={onClose} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-            <button onClick={submit} disabled={saving} data-testid="q-submit" className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm hover:bg-slate-800 disabled:opacity-60">
+            <button onClick={onClose} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+            <button onClick={submit} disabled={saving} data-testid="q-submit" className="bg-card text-white px-4 py-2 rounded-md text-sm hover:bg-accent disabled:opacity-60">
               {saving ? "Saving…" : "Create quotation"}
             </button>
           </div>
@@ -742,7 +742,7 @@ function CatalogPicker({ products, onPick, testid }) {
         onFocus={() => setOpen(true)}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         placeholder={`Search catalog (${products.length} products)…`}
-        className="w-full border border-border rounded-md text-sm px-3 py-1.5 bg-accent focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+        className="w-full border border-border rounded-md text-sm px-3 py-1.5 bg-accent focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none"
       />
       {open && filtered.length > 0 && (
         <div className="absolute z-20 left-0 right-0 mt-1 bg-card border border-border rounded-md shadow-lg max-h-72 overflow-y-auto" data-testid={`${testid}-list`}>
@@ -758,15 +758,15 @@ function CatalogPicker({ products, onPick, testid }) {
                   setQ("");
                   setOpen(false);
                 }}
-                className="w-full text-left px-3 py-2 hover:bg-accent border-b border-slate-100 last:border-0 text-sm flex items-center justify-between gap-3"
+                className="w-full text-left px-3 py-2 hover:bg-accent border-b border-border last:border-0 text-sm flex items-center justify-between gap-3"
               >
-                <span className="truncate text-slate-800">{label}</span>
+                <span className="truncate text-foreground">{label}</span>
                 <span className="shrink-0 font-semibold text-foreground">₹{Number(p.unit_price).toLocaleString("en-IN")}</span>
               </button>
             );
           })}
           {q.trim() && products.length > 50 && filtered.length === 50 && (
-            <div className="px-3 py-2 text-xs text-muted-foreground bg-accent border-t border-slate-100">Showing first 50 matches — refine your search…</div>
+            <div className="px-3 py-2 text-xs text-muted-foreground bg-accent border-t border-border">Showing first 50 matches — refine your search…</div>
           )}
         </div>
       )}

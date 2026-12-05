@@ -10,11 +10,11 @@ const STATUS_LABELS = {
   cleared: "Cleared", received: "Received",
 };
 const STATUS_STYLES = {
-  planned: "bg-accent text-slate-700 border-border",
-  in_transit: "bg-blue-50 text-blue-700 border-blue-200",
-  customs: "bg-amber-50 text-amber-700 border-amber-200",
+  planned: "bg-accent text-muted-foreground border-border",
+  in_transit: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+  customs: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
   cleared: "bg-purple-50 text-purple-700 border-purple-200",
-  received: "bg-green-50 text-green-700 border-green-200",
+  received: "bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]",
 };
 
 export default function Shipments() {
@@ -69,7 +69,7 @@ export default function Shipments() {
           <p className="text-sm text-muted-foreground mt-1">{list.length} purchase orders · {list.filter((s) => ["planned", "in_transit", "customs"].includes(s.status)).length} in transit</p>
         </div>
         {isAdmin && (
-          <button onClick={() => setShowForm(true)} data-testid="shipment-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" style={{ background: "#DC2626" }}>
+          <button onClick={() => setShowForm(true)} data-testid="shipment-add-btn" className="inline-flex items-center gap-2 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:opacity-90" className="bg-[#2B579A]">
             <Plus className="w-4 h-4" /> New PO
           </button>
         )}
@@ -93,9 +93,9 @@ export default function Shipments() {
             {list.map((s) => {
               const totalUnits = s.items.reduce((a, i) => a + Number(i.qty || 0), 0);
               return (
-                <tr key={s.id} className="border-b border-slate-100 hover:bg-accent/50 transition-colors" data-testid={`shipment-row-${s.id}`}>
+                <tr key={s.id} className="border-b border-border hover:bg-accent/50 transition-colors" data-testid={`shipment-row-${s.id}`}>
                   <td className="px-6 py-3.5 font-semibold text-foreground">{s.po_no}</td>
-                  <td className="px-6 py-3.5 text-slate-700">{s.oem} <span className="text-xs text-muted-foreground">({s.currency})</span></td>
+                  <td className="px-6 py-3.5 text-muted-foreground">{s.oem} <span className="text-xs text-muted-foreground">({s.currency})</span></td>
                   <td className="px-6 py-3.5 text-muted-foreground">{s.items.length} skus · {totalUnits} units</td>
                   <td className="px-6 py-3.5 text-muted-foreground font-mono text-xs">{s.bl_awb || "—"}</td>
                   <td className="px-6 py-3.5 text-muted-foreground text-xs">{s.eta || "—"}</td>
@@ -105,7 +105,7 @@ export default function Shipments() {
                     </select>
                   </td>
                   <td className="px-6 py-3.5 text-right">
-                    {isAdmin && <button onClick={() => remove(s.id)} className="text-muted-foreground hover:text-red-600"><Trash2 className="w-4 h-4" /></button>}
+                    {isAdmin && <button onClick={() => remove(s.id)} className="text-muted-foreground hover:text-muted-foreground"><Trash2 className="w-4 h-4" /></button>}
                   </td>
                 </tr>
               );
@@ -115,7 +115,7 @@ export default function Shipments() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="shipment-form-modal">
+        <div className="fixed inset-0 bg-card/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="shipment-form-modal">
           <div className="bg-card rounded-md border border-border max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="px-5 py-3 border-b border-border flex items-center justify-between">
               <div className="font-display text-lg font-bold text-foreground flex items-center gap-2"><Ship className="w-4 h-4" /> New purchase order</div>
@@ -151,11 +151,11 @@ export default function Shipments() {
                       </select>
                       <input type="number" min={1} value={it.qty} onChange={(e) => setForm({ ...form, items: form.items.map((x, idx) => idx === i ? { ...x, qty: e.target.value } : x) })} className="w-20 border border-border rounded-md text-sm px-2 py-1.5" placeholder="Qty" />
                       <input type="number" value={it.fob_unit} onChange={(e) => setForm({ ...form, items: form.items.map((x, idx) => idx === i ? { ...x, fob_unit: e.target.value } : x) })} className="w-28 border border-border rounded-md text-sm px-2 py-1.5" placeholder={`FOB ${form.currency}`} />
-                      <button type="button" onClick={() => setForm({ ...form, items: form.items.filter((_, idx) => idx !== i) })} className="text-muted-foreground hover:text-red-600"><Trash2 className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => setForm({ ...form, items: form.items.filter((_, idx) => idx !== i) })} className="text-muted-foreground hover:text-muted-foreground"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   ))}
                 </div>
-                <button type="button" onClick={() => setForm({ ...form, items: [...form.items, { product_id: "", qty: 1, fob_unit: 0 }] })} className="mt-2 text-xs text-slate-700 hover:text-foreground inline-flex items-center gap-1">
+                <button type="button" onClick={() => setForm({ ...form, items: [...form.items, { product_id: "", qty: 1, fob_unit: 0 }] })} className="mt-2 text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
                   <Plus className="w-3 h-3" /> Add item
                 </button>
               </div>
@@ -163,10 +163,10 @@ export default function Shipments() {
                 <label className="label-eyebrow block mb-1.5">Notes</label>
                 <textarea rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="w-full border border-border rounded-md text-sm px-3 py-2" />
               </div>
-              {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
+              {err && <div className="text-sm text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] px-3 py-2 rounded-md">{err}</div>}
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
-                <button type="submit" data-testid="sh-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" style={{ background: "#DC2626" }}>Create PO</button>
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-sm text-muted-foreground hover:bg-accent rounded-md">Cancel</button>
+                <button type="submit" data-testid="sh-submit" className="text-white px-4 py-2 rounded-md text-sm hover:opacity-90" className="bg-[#2B579A]">Create PO</button>
               </div>
             </form>
           </div>
@@ -180,7 +180,7 @@ function Field({ label, v, onV, type = "text", required, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-1.5">{label}</label>
-      <input data-testid={testid} type={type} required={required} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} required={required} value={v} onChange={(e) => onV(e.target.value)} className="w-full border border-border rounded-md text-sm px-3 py-2 focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none" />
     </div>
   );
 }

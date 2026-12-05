@@ -108,7 +108,7 @@ export default function GenericModulePage() {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
@@ -208,7 +208,7 @@ export default function GenericModulePage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-700">
+            <table className="w-full text-left text-sm text-muted-foreground">
               <thead className="bg-accent text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
                 <tr>
                   <th className="px-6 py-4 font-bold">Title / Name</th>
@@ -218,7 +218,7 @@ export default function GenericModulePage() {
                   <th className="px-6 py-4 font-bold text-right">Value / Metric</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {filtered.map((item, idx) => (
                   <tr key={item.id || idx} className="hover:bg-accent transition-colors group">
                     <td className="px-6 py-4 font-bold text-foreground flex items-center gap-3">
@@ -228,7 +228,7 @@ export default function GenericModulePage() {
                       <span className="group-hover:text-[#2B579A] transition-colors">{item.title || item.name || "Untitled Record"}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#059669] border border-[#BBF7D0]">
                         <CheckCircle2 className="w-3 h-3" /> {item.status || "Active"}
                       </span>
                     </td>

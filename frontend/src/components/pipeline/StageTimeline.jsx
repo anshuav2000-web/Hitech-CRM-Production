@@ -39,7 +39,7 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -66,7 +66,7 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
 
         <div className="p-6 max-h-[55vh] overflow-y-auto">
           {error ? (
-            <div className="text-sm text-rose-600 py-6 text-center">Could not load stage history.</div>
+            <div className="text-sm text-[#E11D48] py-6 text-center">Could not load stage history.</div>
           ) : !data ? (
             <div className="text-sm text-muted-foreground py-6 text-center">Loading…</div>
           ) : history.length === 0 ? (
@@ -77,7 +77,7 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
                 <li key={i} className="flex items-start gap-3">
                   <div className="flex flex-col items-center shrink-0 pt-1">
                     <div className="w-2.5 h-2.5 rounded-full bg-[#2B579A]" />
-                    {i < history.length - 1 && <div className="w-px flex-1 min-h-[24px] bg-slate-200 mt-1" />}
+                    {i < history.length - 1 && <div className="w-px flex-1 min-h-[24px] bg-accent mt-1" />}
                   </div>
                   <div className="flex-1 pb-1">
                     <div className="flex items-center gap-2 text-xs font-bold text-foreground">

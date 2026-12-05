@@ -54,7 +54,7 @@ export default function Inventory() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by brand, name, model…"
-          className="w-full pl-9 pr-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+          className="w-full pl-9 pr-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none"
         />
       </div>
 
@@ -73,15 +73,15 @@ export default function Inventory() {
             <tbody>
               {filtered.length === 0 && <tr><td colSpan={5} className="px-6 py-14 text-center text-muted-foreground">No products with stock yet.</td></tr>}
               {filtered.map((p) => (
-                <tr key={p.id} onClick={() => setActiveProduct(p)} className={`border-b border-slate-100 cursor-pointer transition-colors ${activeProduct?.id === p.id ? "bg-red-50/40" : "hover:bg-accent/50"}`} data-testid={`inv-row-${p.id}`}>
+                <tr key={p.id} onClick={() => setActiveProduct(p)} className={`border-b border-border cursor-pointer transition-colors ${activeProduct?.id === p.id ? "bg-[#FEF2F2]/40" : "hover:bg-accent/50"}`} data-testid={`inv-row-${p.id}`}>
                   <td className="px-5 py-3">
                     <div className="text-sm font-semibold text-foreground">{p.name}</div>
                     <div className="text-xs text-muted-foreground">{p.brand} · {p.model || "—"}</div>
                   </td>
                   <td className="px-3 py-3 text-right font-semibold" style={{ color: p.in_stock > 0 ? "#16A34A" : "#94A3B8" }}>{p.in_stock}</td>
-                  <td className="px-3 py-3 text-right text-slate-700">{p.in_transit}</td>
-                  <td className="px-3 py-3 text-right text-slate-700">{p.reserved}</td>
-                  <td className="px-3 py-3 text-right text-slate-700">{p.sold}</td>
+                  <td className="px-3 py-3 text-right text-muted-foreground">{p.in_transit}</td>
+                  <td className="px-3 py-3 text-right text-muted-foreground">{p.reserved}</td>
+                  <td className="px-3 py-3 text-right text-muted-foreground">{p.sold}</td>
                 </tr>
               ))}
             </tbody>

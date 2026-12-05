@@ -165,7 +165,7 @@ export default function SocialMedia() {
       {/* Meta Facebook Connection Banner */}
       <div className="bg-accent border border-border rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shrink-0 shadow-md shadow-blue-500/20">
+          <div className="w-10 h-10 rounded-xl bg-[#2B579A] text-white flex items-center justify-center font-bold shrink-0 shadow-md shadow-[#2B579A]/20">
             <Facebook className="w-5 h-5" />
           </div>
           <div>
@@ -176,7 +176,7 @@ export default function SocialMedia() {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" /> Connected
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-accent text-muted-foreground">
                   Not Connected
                 </span>
               )}
@@ -194,7 +194,7 @@ export default function SocialMedia() {
             <button
               onClick={disconnectMeta}
               disabled={metaLoading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-700 bg-[#FFF1F2] border border-[#FECACA] hover:bg-rose-100 transition-all cursor-pointer"
             >
               <Unplug className="w-3.5 h-3.5" /> Disconnect Meta
             </button>
@@ -202,7 +202,7 @@ export default function SocialMedia() {
             <button
               onClick={connectMeta}
               disabled={metaLoading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-[#EFF6FF]0 shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
             >
               <Facebook className="w-4 h-4" />
               {metaLoading ? "Connecting Meta..." : "Connect Meta Facebook Suite"}
@@ -240,7 +240,7 @@ export default function SocialMedia() {
         <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Total Impressions</span>
-            <Eye className="w-4 h-4 text-indigo-600" />
+            <Eye className="w-4 h-4 text-[#2B579A]" />
           </div>
           <div className="font-display text-3xl font-black text-[#234A7E]">{totalViews.toLocaleString()}</div>
         </div>
@@ -253,8 +253,8 @@ export default function SocialMedia() {
             onClick={() => setPlatformFilter("all")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
               platformFilter === "all"
-                ? "bg-[#0F172A] text-white border-slate-900 shadow-xs"
-                : "bg-card text-slate-700 border-border hover:bg-accent"
+                ? "bg-card text-foreground border-border shadow-xs"
+                : "bg-card text-muted-foreground border-border hover:bg-accent"
             }`}
           >
             All Channels
@@ -266,7 +266,7 @@ export default function SocialMedia() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border capitalize ${
                 platformFilter === p
                   ? "bg-[#2B579A] text-white border-[#2B579A] shadow-xs"
-                  : "bg-card text-slate-700 border-border hover:bg-accent"
+                  : "bg-card text-muted-foreground border-border hover:bg-accent"
               }`}
             >
               {p}
@@ -288,19 +288,19 @@ export default function SocialMedia() {
 
       {/* Create Post Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-card/40 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-card border border-border rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-border pb-3">
               <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Compose Social Campaign Post
               </h3>
-              <button onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-foreground"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={submit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Target Platform</label>
+                  <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Target Platform</label>
                   <select
                     value={form.platform}
                     onChange={(e) => update("platform", e.target.value)}
@@ -311,7 +311,7 @@ export default function SocialMedia() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Status</label>
+                  <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Status</label>
                   <select
                     value={form.status}
                     onChange={(e) => update("status", e.target.value)}
@@ -323,7 +323,7 @@ export default function SocialMedia() {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Campaign Headline / Title *</label>
+                <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Campaign Headline / Title *</label>
                 <input
                   required
                   type="text"
@@ -335,7 +335,7 @@ export default function SocialMedia() {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Post Content & Copy</label>
+                <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Post Content & Copy</label>
                 <textarea
                   rows={3}
                   value={form.content}
@@ -347,7 +347,7 @@ export default function SocialMedia() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Scheduled Date & Time</label>
+                  <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Scheduled Date & Time</label>
                   <input
                     type="datetime-local"
                     value={form.scheduled_at}
@@ -357,7 +357,7 @@ export default function SocialMedia() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Media Banner URL</label>
+                  <label className="text-xs font-bold uppercase text-muted-foreground block mb-1">Media Banner URL</label>
                   <input
                     type="url"
                     value={form.media_url}
@@ -368,7 +368,7 @@ export default function SocialMedia() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border">
                 <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Post</button>
               </div>
@@ -380,7 +380,7 @@ export default function SocialMedia() {
       {/* Main Table */}
       <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-700">
+          <table className="w-full text-left text-sm text-muted-foreground">
             <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Headline / Campaign Title</th>
@@ -392,7 +392,7 @@ export default function SocialMedia() {
                 <th className="px-6 py-4 font-bold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {loading ? (
                 <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-sm font-medium">Loading social campaign data...</td></tr>
               ) : filteredItems.length === 0 ? (
@@ -423,7 +423,7 @@ export default function SocialMedia() {
                       {isAdmin && (
                         <button
                           onClick={() => deletePost(s.id)}
-                          className="p-1.5 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          className="p-1.5 text-muted-foreground hover:text-[#E11D48] hover:bg-[#FFF1F2] rounded-lg transition-colors"
                           title="Delete post"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -443,9 +443,9 @@ export default function SocialMedia() {
 
 function StatusBadge({ status }) {
   const map = {
-    draft: "bg-accent text-slate-700 border-border",
-    scheduled: "bg-amber-50 text-amber-700 border-amber-200",
-    published: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    draft: "bg-accent text-muted-foreground border-border",
+    scheduled: "bg-[#FFFBEB] text-amber-700 border-[#FDE68A]",
+    published: "status-success",
   };
   return (
     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border capitalize ${map[status] || map.draft}`}>

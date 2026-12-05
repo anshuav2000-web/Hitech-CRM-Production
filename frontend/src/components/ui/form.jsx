@@ -63,7 +63,7 @@ const FormLabel = React.forwardRef(({ className, ...props }, ref) => {
   return (
     <Label
       ref={ref}
-      className={cn(error && "text-rose-600", className)}
+      className={cn(error && "text-[#E11D48]", className)}
       htmlFor={formItemId}
       {...props} />
   );
@@ -113,7 +113,7 @@ const FormMessage = React.forwardRef(({ className, children, ...props }, ref) =>
     <p
       ref={ref}
       id={formMessageId}
-      className={cn("text-xs font-medium text-rose-600", className)}
+      className={cn("text-xs font-medium text-[#E11D48]", className)}
       {...props}>
       {body}
     </p>

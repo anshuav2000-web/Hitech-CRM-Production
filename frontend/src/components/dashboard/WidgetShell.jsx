@@ -25,7 +25,7 @@ export default function WidgetShell({
       className="bg-card border border-border rounded-xl shadow-xs flex flex-col h-full overflow-hidden card-hover"
       aria-label={title}
     >
-      <header className="flex items-center gap-2 px-5 py-3 border-b border-slate-100">
+      <header className="flex items-center gap-2 px-5 py-3 border-b border-border">
         {Icon ? (
           <span className="w-7 h-7 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A] shrink-0">
             <Icon className="w-3.5 h-3.5" />
@@ -55,7 +55,7 @@ export default function WidgetShell({
               onClick={onHide}
               title="Hide widget"
               aria-label={`Hide ${title}`}
-              className="w-6 h-6 rounded-md text-muted-foreground hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors focus-ring"
+              className="w-6 h-6 rounded-md text-muted-foreground hover:text-[#E11D48] hover:bg-[#FFF1F2] flex items-center justify-center transition-colors focus-ring"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -71,7 +71,7 @@ export default function WidgetShell({
 /** Ordered-list controls used inside the shell header. */
 export function ReorderButtons({ onMoveUp, onMoveDown, label }) {
   return (
-    <span className="flex items-center text-slate-300">
+    <span className="flex items-center text-muted-foreground">
       <GripVertical className="w-3.5 h-3.5" aria-hidden="true" />
       <button
         type="button"
@@ -100,7 +100,7 @@ export function ResetButton({ onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all focus-ring"
+      className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-accent px-2.5 py-1 rounded-lg transition-all focus-ring"
     >
       <RotateCcw className="w-3 h-3" /> Reset layout
     </button>
