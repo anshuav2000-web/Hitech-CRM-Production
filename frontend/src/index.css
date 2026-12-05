@@ -131,7 +131,35 @@ body {
     --glass-bg: 255 255 255 / 0.95;
     --glass-border: 226 232 240;
     --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
-    --accent-warm: 30 80% 55%;
+  --accent-warm: 30 80% 55%;
+  --accent-warm-foreground: 0 0% 100%;
+  }
+
+.dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 199 89% 48%;
+    --radius: 0.75rem;
+    --glass-bg: 15 23 42 / 0.95;
+    --glass-border: 30 41 59;
+    --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    --accent-warm: 30 80% 60%;
     --accent-warm-foreground: 0 0% 100%;
   }
 }
@@ -141,19 +169,21 @@ body { @apply bg-background text-foreground; }
 
 /* ---------- Glass & Card Utilities ---------- */
 .glass {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  background: hsl(var(--glass-bg));
+  border: 1px solid hsl(var(--glass-border));
+  box-shadow: var(--glass-shadow);
 }
 
 .glass-card {
-  @apply bg-white border border-slate-200 rounded-xl p-6 transition-all duration-200 hover:border-sky-500/40 hover:shadow-lg;
+  @apply border border-[hsl(var(--border))] rounded-xl p-6 transition-all duration-200 hover:border-sky-500/40 hover:shadow-lg;
+  background: hsl(var(--card));
   position: relative;
   z-index: 1;
 }
 
 .card {
-  @apply bg-white border border-slate-200 rounded-xl shadow-xs;
+  @apply border border-[hsl(var(--border))] rounded-xl shadow-xs;
+  background: hsl(var(--card));
 }
 
 .card-hover {

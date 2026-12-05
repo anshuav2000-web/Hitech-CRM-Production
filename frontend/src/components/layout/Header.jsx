@@ -5,6 +5,7 @@ import {
   Search, Bell, ChevronRight, Command, Menu, X, Sun, Moon, Settings, User, LogOut
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/components/ThemeProvider";
 import { HitechLogo } from "@/components/Brand";
 import { api } from "@/lib/api";
 
@@ -95,6 +96,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
@@ -245,6 +247,20 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
               ) : null}
             </button>
           </div>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            className="relative p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+            aria-label={resolvedTheme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            data-testid="theme-toggle"
+          >
+            {resolvedTheme === "light" ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <Sun className="w-4 h-4 text-yellow-500" />
+            )}
+          </button>
 
           {/* User Profile Menu */}
           <div className="relative" ref={userMenuRef}>
