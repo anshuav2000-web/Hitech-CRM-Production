@@ -103,14 +103,14 @@ export default function Accounting() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="accounting-page">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="accounting-page">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Finance & Billing</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <FileText className="w-8 h-8 text-[#2B579A]" /> Accounting & Invoices
           </h1>
-          <p className="text-sm text-slate-600 mt-1">{items.length} accounting records in your financial ledger</p>
+          <p className="text-sm text-muted-foreground mt-1">{items.length} accounting records in your financial ledger</p>
         </div>
         <button
           onClick={() => { setEditingId(null); setForm({ doc_no: "", type: "invoice", party: "", amount: "", status: "draft", date: "" }); setShowForm(true); }}
@@ -127,15 +127,15 @@ export default function Accounting() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
           </div>
-          <button onClick={() => setMsg("")} className="hover:text-slate-900 text-slate-500">Dismiss</button>
+          <button onClick={() => setMsg("")} className="hover:text-foreground text-muted-foreground">Dismiss</button>
         </div>
       )}
 
       {showForm && (
-        <form onSubmit={submit} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h3 className="font-display text-base font-bold text-slate-900">{editingId ? "Super Admin: Edit Invoice Record" : "Create New Document"}</h3>
-            <button type="button" onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
+        <form onSubmit={submit} className="bg-accent border border-border rounded-2xl p-6 space-y-4 shadow-sm">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <h3 className="font-display text-base font-bold text-foreground">{editingId ? "Super Admin: Edit Invoice Record" : "Create New Document"}</h3>
+            <button type="button" onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Doc No *" value={form.doc_no} onChange={(v) => update("doc_no", v)} testid="af-doc" />
@@ -145,8 +145,8 @@ export default function Accounting() {
             <Select label="Status" value={form.status} onChange={(v) => update("status", v)} options={STATUSES} testid="af-status" />
             <Field label="Date" type="date" value={form.date} onChange={(v) => update("date", v)} testid="af-date" />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+          <div className="flex justify-end gap-2 pt-2 border-t border-border">
+            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
             <button type="submit" data-testid="af-submit" className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-[#2B579A]">
               {editingId ? "Update Document" : "Save Record"}
             </button>
@@ -154,10 +154,10 @@ export default function Accounting() {
         </form>
       )}
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+      <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-700">
-            <thead className="bg-slate-100/80 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 font-bold">
+            <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Doc No</th>
                 <th className="px-6 py-4 font-bold">Type</th>
@@ -170,18 +170,18 @@ export default function Accounting() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {items.length === 0 && (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 font-medium">No financial documents logged yet.</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground font-medium">No financial documents logged yet.</td></tr>
               )}
               {items.map((a) => (
-                <tr key={a.id} className="hover:bg-slate-50 transition-colors group">
-                  <td className="px-6 py-4 font-bold text-slate-900 font-mono">{a.doc_no}</td>
+                <tr key={a.id} className="hover:bg-accent transition-colors group">
+                  <td className="px-6 py-4 font-bold text-foreground font-mono">{a.doc_no}</td>
                   <td className="px-6 py-4 uppercase text-xs font-bold text-[#234A7E]">{a.type}</td>
                   <td className="px-6 py-4 text-slate-800 font-bold">{a.party || "—"}</td>
-                  <td className="px-6 py-4 text-right font-display font-extrabold text-slate-900">
+                  <td className="px-6 py-4 text-right font-display font-extrabold text-foreground">
                     {a.amount ? `₹${Number(a.amount).toLocaleString("en-IN")}` : "—"}
                   </td>
                   <td className="px-6 py-4"><StatusBadge status={a.status} /></td>
-                  <td className="px-6 py-4 text-slate-500 text-xs font-mono">{a.date ? new Date(a.date).toLocaleDateString() : "—"}</td>
+                  <td className="px-6 py-4 text-muted-foreground text-xs font-mono">{a.date ? new Date(a.date).toLocaleDateString() : "—"}</td>
                   <td className="px-6 py-4 text-right">
                     <div className="inline-flex items-center gap-1.5 flex-wrap justify-end">
                       <button
@@ -217,7 +217,7 @@ export default function Accounting() {
                       {/* SUPER ADMIN EDIT & DELETE ACTIONS */}
                       <button
                         onClick={() => startEdit(a)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
                         title="Super Admin Edit Document"
                       >
                         <Pencil className="w-3 h-3 text-slate-700" /> Edit
@@ -258,11 +258,11 @@ export default function Accounting() {
 
 function StatusBadge({ status }) {
   const map = {
-    draft: "bg-slate-100 text-slate-700 border-slate-200",
+    draft: "bg-accent text-slate-700 border-border",
     sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
     paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
     overdue: "bg-rose-50 text-rose-700 border-rose-200",
-    cancelled: "bg-slate-200 text-slate-600 border-slate-300",
+    cancelled: "bg-slate-200 text-muted-foreground border-border",
   };
   return (
     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border capitalize ${map[status] || map.draft}`}>
@@ -275,7 +275,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
     </div>
   );
 }
@@ -285,7 +285,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

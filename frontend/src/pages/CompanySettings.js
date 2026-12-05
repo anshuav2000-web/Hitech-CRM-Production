@@ -47,12 +47,12 @@ export default function CompanySettings() {
       <header className="mb-6">
         <div>
           <div className="label-eyebrow mb-2">Administration</div>
-          <h1 className="font-display text-4xl font-bold tracking-tighter text-slate-900">Company Settings</h1>
-          <p className="text-sm text-slate-600 mt-1">Manage your company profile and preferences</p>
+          <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Company Settings</h1>
+          <p className="text-sm text-muted-foreground mt-1">Manage your company profile and preferences</p>
         </div>
       </header>
 
-      <form onSubmit={submit} className="glass-card bg-white border border-slate-200 rounded-md p-6 space-y-5">
+      <form onSubmit={submit} className="glass-card bg-card border border-border rounded-md p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field label="Company Name" value={form.company_name} onChange={(v) => update("company_name", v)} testid="csf-name" />
           <Field label="Email" type="email" value={form.email} onChange={(v) => update("email", v)} testid="csf-email" />
@@ -69,11 +69,11 @@ export default function CompanySettings() {
             value={form.address}
             onChange={(e) => update("address", e.target.value)}
             rows={3}
-            className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+            className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
           />
         </div>
         <div className="flex justify-end">
-          <button type="submit" disabled={saving} data-testid="csf-submit" className="inline-flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
+          <button type="submit" disabled={saving} data-testid="csf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
             <Building2 className="w-4 h-4" /> {saving ? "Saving…" : "Save Settings"}
           </button>
         </div>
@@ -86,7 +86,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
     </div>
   );
 }

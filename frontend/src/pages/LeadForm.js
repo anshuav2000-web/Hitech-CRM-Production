@@ -65,13 +65,13 @@ export default function LeadForm() {
 
   return (
     <div className="p-8 max-w-5xl mx-auto" data-testid="lead-form-page">
-      <Link to="/leads" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900 mb-4">
+      <Link to="/leads" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4">
         <ArrowLeft className="w-4 h-4" /> Back to leads
       </Link>
-      <h1 className="font-display text-4xl font-bold tracking-tighter text-slate-900 mb-1">New lead</h1>
-      <p className="text-sm text-slate-600 mb-8">Capture a prospect manually. Every field integrates automatically with our Enterprise ERP pipeline.</p>
+      <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground mb-1">New lead</h1>
+      <p className="text-sm text-muted-foreground mb-8">Capture a prospect manually. Every field integrates automatically with our Enterprise ERP pipeline.</p>
 
-      <form onSubmit={submit} className="bg-white border border-slate-200 rounded-md p-6 space-y-5">
+      <form onSubmit={submit} className="bg-card border border-border rounded-md p-6 space-y-5">
         <h2 className="font-display text-lg font-bold border-b border-slate-100 pb-2">Client Details</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field label="Name *" name="name" value={form.name} onChange={(v) => update("name", v)} required testid="lf-name" />
@@ -107,7 +107,7 @@ export default function LeadForm() {
             onChange={(e) => update("requirements", e.target.value)}
             rows={3}
             placeholder="Describe technical requirements, quantities, site location specifics..."
-            className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+            className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
           />
         </div>
 
@@ -119,14 +119,14 @@ export default function LeadForm() {
             onChange={(e) => update("notes", e.target.value)}
             rows={3}
             placeholder="Add general notes..."
-            className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+            className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
           />
         </div>
 
         {error && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{error}</div>}
         <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
-          <Link to="/leads" className="px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-md">Cancel</Link>
-          <button type="submit" disabled={saving} data-testid="lf-submit" className="inline-flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
+          <Link to="/leads" className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</Link>
+          <button type="submit" disabled={saving} data-testid="lf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
             <Save className="w-4 h-4" /> {saving ? "Saving…" : "Create lead"}
           </button>
         </div>
@@ -145,7 +145,7 @@ function Field({ label, value, onChange, type = "text", required, testid }) {
         required={required}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+        className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
       />
     </div>
   );
@@ -160,7 +160,7 @@ function Select({ label, value, onChange, options, testid }) {
         data-testid={testid}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize"
+        className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize"
       >
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>

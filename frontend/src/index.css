@@ -73,7 +73,7 @@ body {
 .brand-bg {
   position: relative;
   overflow-x: hidden;
-  background: #FFFFFF;
+  background: hsl(var(--card));
 }
 .brand-bg::before {
   content: '';

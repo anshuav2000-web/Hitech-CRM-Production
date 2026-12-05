@@ -34,7 +34,7 @@ const HitechLogo = ({ className = "h-9", invert = false }) => (
         e.currentTarget.src = HITECH_LOGO_FALLBACK;
       }}
       alt="Hi-Tech Audio & Image LLP"
-      className={`${className} w-auto object-contain ${invert ? "rounded-md bg-white px-1.5 py-1" : ""}`}
+      className={`${className} w-auto object-contain ${invert ? "rounded-md bg-card px-1.5 py-1" : ""}`}
     />
   </div>
 );

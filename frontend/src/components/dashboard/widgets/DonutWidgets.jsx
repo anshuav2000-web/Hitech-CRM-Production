@@ -12,7 +12,7 @@ const tooltipStyle = {
 /** Shared donut + legend body used by both the sources and quotation-status widgets. */
 function Donut({ rows, colors, emptyText, testid }) {
   if (!rows.length) {
-    return <div className="text-sm text-slate-500 py-12 text-center">{emptyText}</div>;
+    return <div className="text-sm text-muted-foreground py-12 text-center">{emptyText}</div>;
   }
   return (
     <div data-testid={testid}>
@@ -33,7 +33,7 @@ function Donut({ rows, colors, emptyText, testid }) {
               <div className="w-2.5 h-2.5 rounded-full" style={{ background: colors[s.name] || "#0789C5" }} />
               <span className="capitalize text-slate-700 font-semibold">{s.name}</span>
             </div>
-            <span className="font-bold text-slate-900">{s.value}</span>
+            <span className="font-bold text-foreground">{s.value}</span>
           </div>
         ))}
       </div>
@@ -49,7 +49,7 @@ export function LeadSourcesWidget({ stats }) {
   return (
     <div>
       <div className="label-eyebrow mb-1">Inbound Channels</div>
-      <div className="font-display text-xl font-bold text-slate-900 mb-4">Lead Sources</div>
+      <div className="font-display text-xl font-bold text-foreground mb-4">Lead Sources</div>
       <Donut rows={rows} colors={sourceColors} emptyText="No lead sources logged yet." testid="lead-source-chart" />
     </div>
   );
@@ -63,7 +63,7 @@ export function QuotationStatusWidget({ stats }) {
   return (
     <div>
       <div className="label-eyebrow mb-1">Financial Quotes</div>
-      <div className="font-display text-xl font-bold text-slate-900 mb-4">Quotation Status</div>
+      <div className="font-display text-xl font-bold text-foreground mb-4">Quotation Status</div>
       <Donut rows={rows} colors={statusColors} emptyText="No quotations generated yet." testid="quote-status-chart" />
     </div>
   );

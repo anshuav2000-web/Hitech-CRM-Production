@@ -46,12 +46,12 @@ export default function SystemSettings() {
       <header className="mb-6">
         <div>
           <div className="label-eyebrow mb-2">Administration</div>
-          <h1 className="font-display text-4xl font-bold tracking-tighter text-slate-900">System Settings</h1>
-          <p className="text-sm text-slate-600 mt-1">Configure application-wide preferences and integrations</p>
+          <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">System Settings</h1>
+          <p className="text-sm text-muted-foreground mt-1">Configure application-wide preferences and integrations</p>
         </div>
       </header>
 
-      <form onSubmit={submit} className="glass-card bg-white border border-slate-200 rounded-md p-6 space-y-5">
+      <form onSubmit={submit} className="glass-card bg-card border border-border rounded-md p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Field label="App Name" value={form.app_name} onChange={(v) => update("app_name", v)} testid="ssf-app" />
           <Field label="Logo URL" value={form.logo_url} onChange={(v) => update("logo_url", v)} testid="ssf-logo" />
@@ -62,7 +62,7 @@ export default function SystemSettings() {
           <Select label="Backup Frequency" value={form.backup_frequency} onChange={(v) => update("backup_frequency", v)} options={["daily", "weekly", "monthly"]} testid="ssf-backup" />
         </div>
         <div className="flex justify-end">
-          <button type="submit" disabled={saving} data-testid="ssf-submit" className="inline-flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
+          <button type="submit" disabled={saving} data-testid="ssf-submit" className="inline-flex items-center gap-2 bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-slate-800 disabled:opacity-60">
             <Settings2 className="w-4 h-4" /> {saving ? "Saving…" : "Save Settings"}
           </button>
         </div>
@@ -75,7 +75,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none" />
     </div>
   );
 }
@@ -85,7 +85,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="label-eyebrow block mb-2">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-md text-sm bg-white focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 border border-border rounded-md text-sm bg-card focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

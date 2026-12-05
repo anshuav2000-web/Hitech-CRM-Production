@@ -22,7 +22,7 @@ export default function WidgetShell({
 }) {
   return (
     <section
-      className="bg-white border border-slate-200 rounded-xl shadow-xs flex flex-col h-full overflow-hidden card-hover"
+      className="bg-card border border-border rounded-xl shadow-xs flex flex-col h-full overflow-hidden card-hover"
       aria-label={title}
     >
       <header className="flex items-center gap-2 px-5 py-3 border-b border-slate-100">
@@ -32,8 +32,8 @@ export default function WidgetShell({
           </span>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-sm font-bold text-slate-900 truncate">{title}</h2>
-          {subtitle ? <p className="text-[11px] text-slate-500 truncate">{subtitle}</p> : null}
+          <h2 className="font-display text-sm font-bold text-foreground truncate">{title}</h2>
+          {subtitle ? <p className="text-[11px] text-muted-foreground truncate">{subtitle}</p> : null}
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
@@ -44,7 +44,7 @@ export default function WidgetShell({
               onClick={() => onResize(!large)}
               title={large ? "Collapse height" : "Expand height"}
               aria-label={large ? `Collapse ${title}` : `Expand ${title}`}
-              className="w-6 h-6 rounded-md text-slate-400 hover:text-[#2B579A] hover:bg-[#EEF3FA] flex items-center justify-center transition-colors focus-ring"
+              className="w-6 h-6 rounded-md text-muted-foreground hover:text-[#2B579A] hover:bg-[#EEF3FA] flex items-center justify-center transition-colors focus-ring"
             >
               {large ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             </button>
@@ -55,7 +55,7 @@ export default function WidgetShell({
               onClick={onHide}
               title="Hide widget"
               aria-label={`Hide ${title}`}
-              className="w-6 h-6 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors focus-ring"
+              className="w-6 h-6 rounded-md text-muted-foreground hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors focus-ring"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -100,7 +100,7 @@ export function ResetButton({ onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all focus-ring"
+      className="inline-flex items-center gap-1 text-[11px] font-bold text-muted-foreground bg-accent border border-border hover:bg-slate-200 px-2.5 py-1 rounded-lg transition-all focus-ring"
     >
       <RotateCcw className="w-3 h-3" /> Reset layout
     </button>

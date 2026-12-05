@@ -90,34 +90,34 @@ export default function FollowUps() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-white text-slate-900 min-h-screen">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-card text-foreground min-h-screen">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise ERP</span>
             <span>/</span>
-            <span className="text-slate-900">CRM Engine</span>
+            <span className="text-foreground">CRM Engine</span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Calendar className="w-8 h-8 text-[#2B579A]" />
             Follow-Up Scheduler & Alerts
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Schedule next calls, customer discussion events, or system-integrated automated reminders. Enable automatic escalation for overdue items.
           </p>
         </div>
       </div>
 
       {loading ? (
-        <div className="p-12 text-slate-500 text-sm font-medium">Loading schedules...</div>
+        <div className="p-12 text-muted-foreground text-sm font-medium">Loading schedules...</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Left Column: Form */}
           <div className="lg:col-span-1">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5">
-              <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
+            <div className="bg-accent border border-border rounded-2xl p-6 space-y-5">
+              <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Schedule Action
               </h3>
 
@@ -127,7 +127,7 @@ export default function FollowUps() {
                   <select
                     value={form.lead_id}
                     onChange={(e) => setForm({ ...form, lead_id: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     {leads.map((l) => (
                       <option key={l.id} value={l.id}>{l.name} • {l.company || "Direct"}</option>
@@ -143,7 +143,7 @@ export default function FollowUps() {
                       required
                       value={form.follow_up_date}
                       onChange={(e) => setForm({ ...form, follow_up_date: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-medium"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-medium"
                     />
                   </div>
                   <div>
@@ -153,7 +153,7 @@ export default function FollowUps() {
                       required
                       value={form.follow_up_time}
                       onChange={(e) => setForm({ ...form, follow_up_time: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-medium"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-medium"
                     />
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export default function FollowUps() {
                   <select
                     value={form.type}
                     onChange={(e) => setForm({ ...form, type: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     <option value="call">Phone Call (Direct Outbound)</option>
                     <option value="whatsapp">Business WhatsApp Sync</option>
@@ -183,19 +183,19 @@ export default function FollowUps() {
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     placeholder="Enter discussion agenda or checklist..."
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   />
                 </div>
 
                 {/* Alarm toggles */}
-                <div className="space-y-3 pt-3 border-t border-slate-200 text-sm font-semibold">
+                <div className="space-y-3 pt-3 border-t border-border text-sm font-semibold">
                   <div className="flex items-center justify-between">
                     <span className="text-slate-700 flex items-center gap-1.5"><Bell className="w-4 h-4 text-[#2B579A]" /> Notifications</span>
                     <input
                       type="checkbox"
                       checked={form.reminder_enabled}
                       onChange={(e) => setForm({ ...form, reminder_enabled: e.target.checked })}
-                      className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-slate-300 rounded"
+                      className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-border rounded"
                     />
                   </div>
                   <div className="flex items-center justify-between">
@@ -204,7 +204,7 @@ export default function FollowUps() {
                       type="checkbox"
                       checked={form.escalation_enabled}
                       onChange={(e) => setForm({ ...form, escalation_enabled: e.target.checked })}
-                      className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-slate-300 rounded"
+                      className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-border rounded"
                     />
                   </div>
                 </div>
@@ -222,32 +222,32 @@ export default function FollowUps() {
 
           {/* Right Column: Scheduled List */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-              <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
-                <h3 className="font-display text-sm font-bold text-slate-900 uppercase tracking-wider">Scheduled Activities & Follow-ups</h3>
-                <span className="text-xs font-semibold text-slate-500 font-mono">{followUps.length} entries scheduled</span>
+            <div className="bg-card border border-border rounded-2xl overflow-hidden">
+              <div className="bg-accent border-b border-border px-6 py-4 flex items-center justify-between">
+                <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider">Scheduled Activities & Follow-ups</h3>
+                <span className="text-xs font-semibold text-muted-foreground font-mono">{followUps.length} entries scheduled</span>
               </div>
 
               {followUps.length === 0 ? (
                 <div className="p-16 text-center space-y-3">
                   <Clock className="w-10 h-10 text-[#2B579A] mx-auto opacity-70" />
-                  <h3 className="font-display text-lg font-bold text-slate-900">All follow-ups complete</h3>
-                  <p className="text-sm text-slate-500 max-w-sm mx-auto">Nice job! There are no pending customer follow-ups currently scheduled.</p>
+                  <h3 className="font-display text-lg font-bold text-foreground">All follow-ups complete</h3>
+                  <p className="text-sm text-muted-foreground max-w-sm mx-auto">Nice job! There are no pending customer follow-ups currently scheduled.</p>
                 </div>
               ) : (
                 <div className="divide-y divide-slate-100">
                   {followUps.map((item) => (
-                    <div key={item.id} className="p-6 hover:bg-slate-50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div key={item.id} className="p-6 hover:bg-accent transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-2">
                         <div className="flex items-center gap-3">
                           {getFupBadge(item.status)}
                           <span className="text-xs font-bold text-[#2B579A] uppercase bg-[#EEF3FA] px-2.5 py-0.5 rounded-md border border-[#C9D8EC]">{item.type}</span>
-                          <span className="text-xs text-slate-500 font-semibold font-mono flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-slate-400" /> {item.follow_up_date} • {item.follow_up_time}
+                          <span className="text-xs text-muted-foreground font-semibold font-mono flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-muted-foreground" /> {item.follow_up_date} • {item.follow_up_time}
                           </span>
                         </div>
-                        <h4 className="font-display text-base font-bold text-slate-900">Agenda: {item.notes}</h4>
-                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                        <h4 className="font-display text-base font-bold text-foreground">Agenda: {item.notes}</h4>
+                        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
                           <User className="w-3.5 h-3.5" />
                           <span>Owner Account: {item.created_by || "Admin"}</span>
                           {item.reminder_enabled && <span className="text-emerald-600 flex items-center gap-1">• <Bell className="w-3 h-3" /> SMS + Mail alert active</span>}

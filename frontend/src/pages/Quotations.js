@@ -8,13 +8,13 @@ import QuotationActions from "@/components/quotations/QuotationActions";
 
 const STATUS = ["draft", "under_review", "sent", "viewed", "accepted", "rejected", "expired"];
 const statusStyle = {
-  draft: "bg-slate-100 text-slate-700 border-slate-200",
+  draft: "bg-accent text-slate-700 border-border",
   under_review: "bg-amber-50 text-amber-700 border-amber-200",
   sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
   viewed: "bg-indigo-50 text-indigo-700 border-indigo-200",
   accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
   rejected: "bg-rose-50 text-rose-700 border-rose-200",
-  expired: "bg-slate-200 text-slate-600 border-slate-300",
+  expired: "bg-slate-200 text-muted-foreground border-border",
 };
 
 export default function Quotations() {
@@ -107,15 +107,15 @@ export default function Quotations() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="quotations-page">
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="quotations-page">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Commercial Proposals</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Receipt className="w-8 h-8 text-[#2B579A]" /> Commercial Quotations
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            {quotes.length} active quotes · Total Value: <span className="text-slate-900 font-extrabold font-display">₹{totalVal.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</span>
+          <p className="text-sm text-muted-foreground mt-1">
+            {quotes.length} active quotes · Total Value: <span className="text-foreground font-extrabold font-display">₹{totalVal.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</span>
           </p>
         </div>
 
@@ -134,15 +134,15 @@ export default function Quotations() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
           </div>
-          <button onClick={() => setMsg("")} className="hover:text-slate-900 text-slate-500">Dismiss</button>
+          <button onClick={() => setMsg("")} className="hover:text-foreground text-muted-foreground">Dismiss</button>
         </div>
       )}
 
       {/* Main Quotations Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+      <div className="bg-card border border-border rounded-xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-700">
-            <thead className="bg-slate-100/80 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 font-bold">
+            <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Quote Ref #</th>
                 <th className="px-6 py-4 font-bold">Client / Lead</th>
@@ -155,23 +155,23 @@ export default function Quotations() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {quotes.length === 0 && (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 font-medium">No quotations generated yet. Click "Build Quotation" to create one.</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground font-medium">No quotations generated yet. Click "Build Quotation" to create one.</td></tr>
               )}
               {quotes.map((q) => (
-                <tr key={q.id} className="hover:bg-slate-50 transition-colors group" data-testid={`quote-row-${q.id}`}>
-                  <td className="px-6 py-4 font-bold text-slate-900 font-mono">{q.quote_no}</td>
+                <tr key={q.id} className="hover:bg-accent transition-colors group" data-testid={`quote-row-${q.id}`}>
+                  <td className="px-6 py-4 font-bold text-foreground font-mono">{q.quote_no}</td>
                   <td className="px-6 py-4">
-                    <Link to={`/leads/${q.lead_id}`} className="text-slate-900 hover:text-[#2B579A] font-bold transition-colors">
+                    <Link to={`/leads/${q.lead_id}`} className="text-foreground hover:text-[#2B579A] font-bold transition-colors">
                       {leadName(q.lead_id)}
                     </Link>
                   </td>
                   <td className="px-6 py-4 text-xs font-bold text-[#234A7E]">
                     {q.template_type || "Corporate"}
                   </td>
-                  <td className="px-6 py-4 text-xs text-slate-600 font-mono">
+                  <td className="px-6 py-4 text-xs text-muted-foreground font-mono">
                     {(q.items || []).length} lines
                   </td>
-                  <td className="px-6 py-4 text-right font-display font-extrabold text-slate-900">
+                  <td className="px-6 py-4 text-right font-display font-extrabold text-foreground">
                     ₹{Number(q.total || 0).toLocaleString("en-IN")}
                   </td>
                   <td className="px-6 py-4">
@@ -179,9 +179,9 @@ export default function Quotations() {
                       value={q.status}
                       onChange={(e) => changeStatus(q.id, e.target.value)}
                       data-testid={`quote-status-${q.id}`}
-                      className={`text-xs font-bold border rounded-lg px-2.5 py-1 capitalize bg-white ${statusStyle[q.status] || statusStyle.draft}`}
+                      className={`text-xs font-bold border rounded-lg px-2.5 py-1 capitalize bg-card ${statusStyle[q.status] || statusStyle.draft}`}
                     >
-                      {STATUS.map((s) => <option key={s} value={s} className="bg-white text-slate-900">{s.replace("_", " ")}</option>)}
+                      {STATUS.map((s) => <option key={s} value={s} className="bg-card text-foreground">{s.replace("_", " ")}</option>)}
                     </select>
                   </td>
                   <td className="px-6 py-4 text-right">
@@ -237,7 +237,7 @@ export default function Quotations() {
                       {/* SUPER ADMIN EDIT & DELETE ACTIONS */}
                       <Link
                         to={`/quotations/new?edit=${q.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2 py-1 rounded-lg transition-all"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all"
                         title="Super Admin Edit Quotation"
                       >
                         <Pencil className="w-3 h-3 text-slate-700" /> Edit
@@ -263,11 +263,11 @@ export default function Quotations() {
         {/* PHASE 5: Duplicate / Share / Approval ladder */}
         <div className="space-y-3">
           {quotes.map((q) => (
-            <div key={q.id} className="bg-white rounded-xl border border-slate-200 p-3"
+            <div key={q.id} className="bg-card rounded-xl border border-border p-3"
               data-testid={`quote-actionbar-${q.id}`}>
               <div className="flex items-center gap-2 mb-2">
                 <span className="font-mono text-xs font-bold text-slate-700">{q.quote_no}</span>
-                <span className="text-[11px] text-slate-500 truncate">Duplicate, share and approve this quotation</span>
+                <span className="text-[11px] text-muted-foreground truncate">Duplicate, share and approve this quotation</span>
               </div>
               <QuotationActions
                 quote={q}

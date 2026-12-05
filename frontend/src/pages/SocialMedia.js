@@ -138,15 +138,15 @@ export default function SocialMedia() {
   const publishedCount = items.filter((i) => i.status === "published").length;
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="social-media-page">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="social-media-page">
       {/* Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Digital Marketing & PR</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Share2 className="w-8 h-8 text-[#2B579A]" /> Social Media Command Center
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Manage concert launches, manufacturer brand announcements, and Meta Facebook & Instagram campaigns.
           </p>
         </div>
@@ -163,14 +163,14 @@ export default function SocialMedia() {
       </header>
 
       {/* Meta Facebook Connection Banner */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-accent border border-border rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shrink-0 shadow-md shadow-blue-500/20">
             <Facebook className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-display text-base font-bold text-slate-900">Meta Business Suite & Facebook Dashboard</h3>
+              <h3 className="font-display text-base font-bold text-foreground">Meta Business Suite & Facebook Dashboard</h3>
               {metaStatus.connected ? (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" /> Connected
@@ -181,7 +181,7 @@ export default function SocialMedia() {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {metaStatus.connected
                 ? `Active Account: ${metaStatus.account_name || "Hitech Audio Official"} (${metaStatus.connected_page})`
                 : "Connect your Facebook Page & Instagram Business account to sync posts and live engagement metrics."}
@@ -213,32 +213,32 @@ export default function SocialMedia() {
 
       {/* Analytics KPI Ribbon */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Total Posts</span>
             <Share2 className="w-4 h-4 text-[#2B579A]" />
           </div>
-          <div className="font-display text-3xl font-black text-slate-900">{items.length}</div>
+          <div className="font-display text-3xl font-black text-foreground">{items.length}</div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Scheduled</span>
             <Clock className="w-4 h-4 text-amber-600" />
           </div>
           <div className="font-display text-3xl font-black text-amber-600">{scheduledCount}</div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Published</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="font-display text-3xl font-black text-emerald-600">{publishedCount}</div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Total Impressions</span>
             <Eye className="w-4 h-4 text-indigo-600" />
           </div>
@@ -247,14 +247,14 @@ export default function SocialMedia() {
       </div>
 
       {/* Platform Filter Tabs & Search */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-accent border border-border rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex gap-2 overflow-x-auto no-scrollbar w-full md:w-auto">
           <button
             onClick={() => setPlatformFilter("all")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
               platformFilter === "all"
-                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
-                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                ? "bg-[#0F172A] text-white border-slate-900 shadow-xs"
+                : "bg-card text-slate-700 border-border hover:bg-accent"
             }`}
           >
             All Channels
@@ -266,7 +266,7 @@ export default function SocialMedia() {
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border capitalize ${
                 platformFilter === p
                   ? "bg-[#2B579A] text-white border-[#2B579A] shadow-xs"
-                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+                  : "bg-card text-slate-700 border-border hover:bg-accent"
               }`}
             >
               {p}
@@ -275,26 +275,26 @@ export default function SocialMedia() {
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search social posts..."
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 font-medium placeholder:text-slate-400 focus:outline-none focus:border-[#2B579A]"
+            className="w-full bg-card border border-border rounded-xl pl-9 pr-4 py-2 text-xs text-foreground font-medium placeholder:text-muted-foreground focus:outline-none focus:border-[#2B579A]"
           />
         </div>
       </div>
 
       {/* Create Post Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Compose Social Campaign Post
               </h3>
-              <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={submit} className="space-y-4">
@@ -304,7 +304,7 @@ export default function SocialMedia() {
                   <select
                     value={form.platform}
                     onChange={(e) => update("platform", e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 capitalize focus:outline-none focus:border-[#2B579A]"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground capitalize focus:outline-none focus:border-[#2B579A]"
                   >
                     {PLATFORMS.map((p) => <option key={p} value={p}>{p}</option>)}
                   </select>
@@ -315,7 +315,7 @@ export default function SocialMedia() {
                   <select
                     value={form.status}
                     onChange={(e) => update("status", e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 capitalize focus:outline-none focus:border-[#2B579A]"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground capitalize focus:outline-none focus:border-[#2B579A]"
                   >
                     {SOCIAL_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
@@ -330,7 +330,7 @@ export default function SocialMedia() {
                   value={form.title}
                   onChange={(e) => update("title", e.target.value)}
                   placeholder="e.g. L-Acoustics K2 Touring System Product Launch"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]"
+                  className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export default function SocialMedia() {
                   value={form.content}
                   onChange={(e) => update("content", e.target.value)}
                   placeholder="Write post copy, hashtags (#hitechavl #soundvision)..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]"
+                  className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]"
                 />
               </div>
 
@@ -352,7 +352,7 @@ export default function SocialMedia() {
                     type="datetime-local"
                     value={form.scheduled_at}
                     onChange={(e) => update("scheduled_at", e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]"
+                    className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground font-medium focus:outline-none focus:border-[#2B579A]"
                   />
                 </div>
 
@@ -363,13 +363,13 @@ export default function SocialMedia() {
                     value={form.media_url}
                     onChange={(e) => update("media_url", e.target.value)}
                     placeholder="https://..."
-                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]"
+                    className="w-full bg-card border border-border rounded-xl px-3 py-2 text-xs text-foreground font-medium focus:outline-none focus:border-[#2B579A]"
                   />
                 </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Post</button>
               </div>
             </form>
@@ -378,10 +378,10 @@ export default function SocialMedia() {
       )}
 
       {/* Main Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-700">
-            <thead className="bg-slate-100/80 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 font-bold">
+            <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Headline / Campaign Title</th>
                 <th className="px-6 py-4 font-bold">Channel</th>
@@ -394,15 +394,15 @@ export default function SocialMedia() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 text-sm font-medium">Loading social campaign data...</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-sm font-medium">Loading social campaign data...</td></tr>
               ) : filteredItems.length === 0 ? (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 text-sm font-medium">No social media posts found. Click "Create Social Post" to start a campaign.</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-sm font-medium">No social media posts found. Click "Create Social Post" to start a campaign.</td></tr>
               ) : (
                 filteredItems.map((s) => (
-                  <tr key={s.id} className="hover:bg-slate-50 transition-colors group">
+                  <tr key={s.id} className="hover:bg-accent transition-colors group">
                     <td className="px-6 py-4">
-                      <div className="font-bold text-slate-900">{s.title}</div>
-                      {s.content && <div className="text-xs text-slate-500 truncate max-w-md mt-0.5">{s.content}</div>}
+                      <div className="font-bold text-foreground">{s.title}</div>
+                      {s.content && <div className="text-xs text-muted-foreground truncate max-w-md mt-0.5">{s.content}</div>}
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-[#EEF3FA] text-[#234A7E] border border-[#C9D8EC]">
@@ -410,20 +410,20 @@ export default function SocialMedia() {
                       </span>
                     </td>
                     <td className="px-6 py-4"><StatusBadge status={s.status} /></td>
-                    <td className="px-6 py-4 text-xs font-mono text-slate-600">
+                    <td className="px-6 py-4 text-xs font-mono text-muted-foreground">
                       {s.scheduled_at ? new Date(s.scheduled_at).toLocaleString() : "Immediate"}
                     </td>
-                    <td className="px-6 py-4 text-right font-display font-bold text-slate-900">
+                    <td className="px-6 py-4 text-right font-display font-bold text-foreground">
                       {Number(s.views || 0).toLocaleString()}
                     </td>
-                    <td className="px-6 py-4 text-right font-display font-bold text-slate-900">
+                    <td className="px-6 py-4 text-right font-display font-bold text-foreground">
                       {Number(s.engagement || 0).toLocaleString()}
                     </td>
                     <td className="px-6 py-4 text-right">
                       {isAdmin && (
                         <button
                           onClick={() => deletePost(s.id)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          className="p-1.5 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                           title="Delete post"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -443,7 +443,7 @@ export default function SocialMedia() {
 
 function StatusBadge({ status }) {
   const map = {
-    draft: "bg-slate-100 text-slate-700 border-slate-200",
+    draft: "bg-accent text-slate-700 border-border",
     scheduled: "bg-amber-50 text-amber-700 border-amber-200",
     published: "bg-emerald-50 text-emerald-700 border-emerald-200",
   };

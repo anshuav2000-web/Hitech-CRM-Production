@@ -2,7 +2,7 @@ import { memo } from "react";
 
 export const EventProductionBackground = memo(function EventProductionBackground() {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-white">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none bg-card">
       {/* 1. Technical Grid Lines on Clean White */}
       <div
         className="absolute inset-0 opacity-[0.03]"

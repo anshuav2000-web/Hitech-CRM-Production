@@ -111,8 +111,8 @@ export default function Integrations() {
     <div className="p-8 max-w-[1200px] mx-auto" data-testid="integrations-page">
       <header className="mb-8">
         <div className="label-eyebrow mb-2">Integrations</div>
-        <h1 className="font-display text-4xl font-bold tracking-tighter text-slate-900">Connect {SITE}</h1>
-        <p className="text-sm text-slate-600 mt-2 max-w-2xl">
+        <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Connect {SITE}</h1>
+        <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
           Three ways to pipe leads from your website straight into this CRM. Every submission auto-assigns
           to a sales rep and shows up under <span className="font-semibold">Source: Website</span>.
         </p>
@@ -135,14 +135,14 @@ export default function Integrations() {
         subtitle={`Add a "Get a Quote" button anywhere on ${SITE} that opens this hosted form in a new tab.`}
         icon={Globe2}
       >
-        <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+        <div className="flex items-center gap-3 bg-accent border border-border rounded-md p-3 mb-3">
           <code className="flex-1 text-sm text-slate-800 font-mono break-all">{PUBLIC_URL}</code>
           <CopyBtn value={PUBLIC_URL} testid="copy-public-url" />
           <a
             href={PUBLIC_URL}
             target="_blank"
             rel="noreferrer"
-            className="text-slate-700 hover:text-slate-900 p-1.5"
+            className="text-slate-700 hover:text-foreground p-1.5"
             title="Open in new tab"
             data-testid="open-public-url"
           >
@@ -182,7 +182,7 @@ export default function Integrations() {
         subtitle="POST to this endpoint with JSON. No auth required. Use this from any backend, automation tool, or chatbot."
         icon={Code2}
       >
-        <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-md p-3 mb-3">
+        <div className="flex items-center gap-3 bg-accent border border-border rounded-md p-3 mb-3">
           <span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-1 rounded-sm">POST</span>
           <code className="flex-1 text-sm text-slate-800 font-mono break-all">{API_URL}</code>
           <CopyBtn value={API_URL} testid="copy-api-url" />
@@ -198,21 +198,21 @@ export default function Integrations() {
             ["interested_in", "Optional"],
             ["notes", "Optional"],
           ].map(([f, r]) => (
-            <div key={f} className="border border-slate-200 rounded-md px-3 py-2">
-              <div className="font-mono text-slate-900 font-semibold">{f}</div>
-              <div className="text-slate-500">{r}</div>
+            <div key={f} className="border border-border rounded-md px-3 py-2">
+              <div className="font-mono text-foreground font-semibold">{f}</div>
+              <div className="text-muted-foreground">{r}</div>
             </div>
           ))}
         </div>
       </Section>
 
-      <div className="bg-slate-900 text-white rounded-md p-6 mt-6">
+      <div className="bg-[#0F172A] text-white rounded-md p-6 mt-6">
         <div className="label-eyebrow !text-white/70 mb-2">Heads up</div>
         <p className="text-sm text-white/90 leading-relaxed">
           All five methods land in <span className="font-semibold">/leads</span> under{" "}
           <span className="font-semibold">Source: Website</span> and trigger auto-assignment to a sales rep.
           The originating page URL is captured automatically (visible on each lead as{" "}
-          <span className="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">source_url</span>).
+          <span className="font-mono text-xs bg-card/10 px-1.5 py-0.5 rounded">source_url</span>).
           Once {SITE} is live with the embed, leads flow in automatically — no further setup needed.
         </p>
       </div>
@@ -224,15 +224,15 @@ export default function Integrations() {
 
 function Section({ num, title, subtitle, icon: Icon, children }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-md p-6 mb-4">
+    <div className="bg-card border border-border rounded-md p-6 mb-4">
       <div className="flex items-start gap-4 mb-5">
         <div className="font-display text-3xl font-black tracking-tighter text-slate-300">{num}</div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <Icon className="w-4 h-4 text-slate-500" />
-            <h2 className="font-display text-xl font-bold text-slate-900">{title}</h2>
+            <Icon className="w-4 h-4 text-muted-foreground" />
+            <h2 className="font-display text-xl font-bold text-foreground">{title}</h2>
           </div>
-          <p className="text-sm text-slate-600">{subtitle}</p>
+          <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
       </div>
       {children}
@@ -273,7 +273,7 @@ function CopyBtn({ value, dark = false, testid }) {
       onClick={copy}
       data-testid={testid}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-        dark ? "bg-slate-800 text-white hover:bg-slate-700" : "bg-slate-900 text-white hover:bg-slate-800"
+        dark ? "bg-slate-800 text-white hover:bg-slate-700" : "bg-[#0F172A] text-white hover:bg-slate-800"
       }`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -320,17 +320,17 @@ function LiveTest() {
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-md p-6 mt-4" data-testid="live-test-panel">
+    <div className="bg-card border border-border rounded-md p-6 mt-4" data-testid="live-test-panel">
       <div className="flex items-start gap-4 mb-5">
         <div className="font-display text-3xl font-black tracking-tighter text-slate-300">06</div>
         <div className="flex-1">
           <div className="flex items-center gap-2 mb-1">
-            <Send className="w-4 h-4 text-slate-500" />
-            <h2 className="font-display text-xl font-bold text-slate-900">Test the connection</h2>
+            <Send className="w-4 h-4 text-muted-foreground" />
+            <h2 className="font-display text-xl font-bold text-foreground">Test the connection</h2>
           </div>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-muted-foreground">
             Fires a sample submission against{" "}
-            <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">/api/public/leads</code>{" "}
+            <code className="font-mono text-xs bg-accent px-1.5 py-0.5 rounded">/api/public/leads</code>{" "}
             so you can confirm the pipeline before pasting the embed into {SITE}.
           </p>
         </div>
@@ -339,28 +339,28 @@ function LiveTest() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
         <input
           data-testid="live-test-name"
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+          className="w-full border border-border rounded-md px-3 py-2 text-sm"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Name"
         />
         <input
           data-testid="live-test-email"
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+          className="w-full border border-border rounded-md px-3 py-2 text-sm"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email (optional)"
         />
         <input
           data-testid="live-test-phone"
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+          className="w-full border border-border rounded-md px-3 py-2 text-sm"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Phone"
         />
         <input
           data-testid="live-test-interested"
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm"
+          className="w-full border border-border rounded-md px-3 py-2 text-sm"
           value={interested}
           onChange={(e) => setInterested(e.target.value)}
           placeholder="Interested in"

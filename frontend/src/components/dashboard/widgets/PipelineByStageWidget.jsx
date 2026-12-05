@@ -23,7 +23,7 @@ export default function PipelineByStageWidget({ stats }) {
       <div className="flex items-center justify-between mb-6">
         <div>
           <div className="label-eyebrow mb-1">Pipeline Overview</div>
-          <div className="font-display text-xl font-bold text-slate-900">Leads By Stage</div>
+          <div className="font-display text-xl font-bold text-foreground">Leads By Stage</div>
         </div>
         <Link
           to="/pipeline"

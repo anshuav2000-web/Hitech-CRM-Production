@@ -21,7 +21,7 @@ export default function LeadsInflowWidget({ stats }) {
       <div className="flex items-center justify-between mb-6">
         <div>
           <div className="label-eyebrow mb-1">Acoustic Signal Trend</div>
-          <div className="font-display text-xl font-bold text-slate-900">Lead Inflow (Last 14 Days)</div>
+          <div className="font-display text-xl font-bold text-foreground">Lead Inflow (Last 14 Days)</div>
         </div>
         <Link
           to="/leads"

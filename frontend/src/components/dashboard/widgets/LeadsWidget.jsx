@@ -1,15 +1,15 @@
 import { TrendingUp, Users, Trophy, Target } from "lucide-react";
 import { useConfig } from "@/context/ConfigContext";
 
-function Kpi({ label, value, icon: Icon, accent = "text-slate-900", testid }) {
+function Kpi({ label, value, icon: Icon, accent = "text-foreground", testid }) {
   return (
     <div
-      className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between"
+      className="bg-card border border-border rounded-xl p-5 shadow-xs flex flex-col justify-between"
       data-testid={testid}
     >
       <div className="flex items-center justify-between mb-3">
         <div className="label-eyebrow">{label}</div>
-        <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600">
+        <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-muted-foreground">
           <Icon className="w-4 h-4" />
         </div>
       </div>

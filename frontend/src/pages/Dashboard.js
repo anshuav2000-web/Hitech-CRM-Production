@@ -36,14 +36,14 @@ function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" })
     <div className={`${c.bg} ${c.border} ${c.border} rounded-xl p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#9FB4D8]/60 glass-card`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">{label}</p>
-          <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-slate-900 dark:text-white">{value}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground dark:text-muted-foreground mb-1.5">{label}</p>
+          <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-foreground dark:text-white">{value}</p>
           {trend !== undefined && (
             <div className="flex items-center gap-1 mt-2">
               <span className={`text-xs font-bold ${trend >= 0 ? c.trend : 'text-rose-600'}`}>
                 {trend >= 0 ? '▲' : '▼'} {Math.abs(trend)}%
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">{trendLabel}</span>
+              <span className="text-xs text-muted-foreground dark:text-muted-foreground">{trendLabel}</span>
             </div>
           )}
         </div>
@@ -58,7 +58,7 @@ function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" })
 function QuickActionButton({ label, icon: Icon, onClick, color = "sky", testid }) {
   const colorMap = {
     sky: "bg-[#2B579A] hover:bg-[#2B579A] text-white",
-    slate: "bg-white border border-slate-200 hover:bg-slate-50 text-slate-900",
+    slate: "bg-card border border-border hover:bg-accent text-foreground",
     indigo: "bg-indigo-600 hover:bg-indigo-500 text-white",
     emerald: "bg-emerald-600 hover:bg-emerald-500 text-white",
   };
@@ -92,8 +92,8 @@ export default function Dashboard() {
     if (loadError) {
       return (
         <div className="p-12 text-center" data-testid="dashboard-error">
-          <div className="text-sm font-bold text-slate-900 dark:text-white mb-2">Could not load your dashboard</div>
-          <div className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+          <div className="text-sm font-bold text-foreground dark:text-white mb-2">Could not load your dashboard</div>
+          <div className="text-xs text-muted-foreground dark:text-muted-foreground mb-4">
             The backend did not respond. Check that the API is running, then reload.
           </div>
           <button
@@ -107,7 +107,7 @@ export default function Dashboard() {
       );
     }
     return (
-      <div className="p-12 text-slate-500 dark:text-slate-400 text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
+      <div className="p-12 text-muted-foreground dark:text-muted-foreground text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
         <div className="w-5 h-5 border-2 border-[#2B579A] border-t-transparent rounded-full animate-spin" />
         <span>Loading Console Workspace…</span>
       </div>
@@ -129,7 +129,7 @@ export default function Dashboard() {
 
   return (
     <div
-      className="p-6 lg:p-8 max-w-[1700px] mx-auto space-y-8 min-h-screen text-slate-900 dark:text-slate-100"
+      className="p-6 lg:p-8 max-w-[1700px] mx-auto space-y-8 min-h-screen text-foreground dark:text-slate-100"
       data-testid="dashboard-page"
       style={{ background: "hsl(var(--background))" }}
     >
@@ -151,10 +151,10 @@ export default function Dashboard() {
               })}
             </span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground dark:text-white">
             Good {greet()}, {user?.name?.split(" ")[0]}.
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
+          <p className="text-sm text-muted-foreground dark:text-muted-foreground mt-1 max-w-xl">
             Real-time pipeline overview, active quotes, project performance, and operations.
           </p>
         </div>

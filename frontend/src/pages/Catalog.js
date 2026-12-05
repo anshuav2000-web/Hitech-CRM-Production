@@ -129,15 +129,15 @@ export default function Catalog() {
   };
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="catalog-page">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="catalog-page">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Product Information Management</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Package className="w-8 h-8 text-[#2B579A]" /> Brands & Products Catalog
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Official manufacturer product catalog, downloads, datasheets, and technical specifications for audio, lighting & control gear.
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function Catalog() {
               </button>
               <button
                 onClick={() => setShowBrandModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 border border-slate-300 hover:bg-slate-200 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-slate-800 bg-accent border border-border hover:bg-slate-200 transition-all cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add Brand
               </button>
@@ -177,7 +177,7 @@ export default function Catalog() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>Catalog Synchronization Complete: {syncLogs.length} data streams updated.</span>
           </div>
-          <button onClick={() => setSyncLogs([])} className="text-slate-500 hover:text-slate-900"><X className="w-4 h-4" /></button>
+          <button onClick={() => setSyncLogs([])} className="text-muted-foreground hover:text-foreground"><X className="w-4 h-4" /></button>
         </div>
       )}
 
@@ -194,7 +194,7 @@ export default function Catalog() {
             className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
               categoryFilter === cat
                 ? "bg-[#2B579A] text-white border-[#2B579A] shadow-xs"
-                : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
+                : "bg-accent text-slate-700 border-border hover:bg-slate-200"
             }`}
           >
             {cat}
@@ -203,7 +203,7 @@ export default function Catalog() {
       </div>
 
       {/* Brand Selector Ribbon */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar py-2 border-y border-slate-200">
+      <div className="flex gap-2 overflow-x-auto no-scrollbar py-2 border-y border-border">
         {filteredBrands.map((b) => {
           const isSelected = activeBrand === b.name;
           const count = products.filter((p) => p.brand === b.name).length;
@@ -213,15 +213,15 @@ export default function Catalog() {
               onClick={() => setActiveBrand(b.name)}
               className={`whitespace-nowrap px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border ${
                 isSelected
-                  ? "bg-slate-900 text-white border-slate-900 shadow-md"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                  ? "bg-[#0F172A] text-white border-slate-900 shadow-md"
+                  : "bg-card text-slate-700 border-border hover:border-border hover:bg-accent"
               }`}
             >
               {b.logo_url && (
                 <img src={b.logo_url} alt={b.name} className={`h-4 w-auto object-contain ${isSelected ? "brightness-0 invert" : ""}`} />
               )}
               <span>{b.name}</span>
-              <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${isSelected ? "bg-[#EEF3FA]0 text-white" : "bg-slate-100 text-slate-600"}`}>
+              <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${isSelected ? "bg-[#EEF3FA]0 text-white" : "bg-accent text-muted-foreground"}`}>
                 {count}
               </span>
             </button>
@@ -231,13 +231,13 @@ export default function Catalog() {
 
       {/* Active Brand Information Banner */}
       {activeBrandObj && (
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 relative overflow-hidden">
+        <div className="bg-accent border border-border rounded-2xl p-6 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-3">
-                <h2 className="font-display text-2xl font-black text-slate-900">{activeBrandObj.name}</h2>
+                <h2 className="font-display text-2xl font-black text-foreground">{activeBrandObj.name}</h2>
                 {activeBrandObj.country && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-800 border border-slate-300">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-800 border border-border">
                     {activeBrandObj.country}
                   </span>
                 )}
@@ -247,7 +247,7 @@ export default function Catalog() {
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-600 max-w-3xl font-medium">{activeBrandObj.description}</p>
+              <p className="text-xs text-muted-foreground max-w-3xl font-medium">{activeBrandObj.description}</p>
             </div>
 
             {activeBrandObj.official_website && (
@@ -255,7 +255,7 @@ export default function Catalog() {
                 href={activeBrandObj.official_website}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#234A7E] bg-white border border-[#C9D8EC] hover:bg-[#EEF3FA] transition-all shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#234A7E] bg-card border border-[#C9D8EC] hover:bg-[#EEF3FA] transition-all shrink-0 shadow-xs"
               >
                 <Globe className="w-3.5 h-3.5" /> Official Website <ExternalLink className="w-3 h-3" />
               </a>
@@ -267,24 +267,24 @@ export default function Catalog() {
       {/* Product Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${activeBrand} catalog...`}
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B579A] font-medium"
+            className="w-full bg-card border border-border rounded-xl pl-9 pr-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#2B579A] font-medium"
           />
         </div>
-        <div className="text-xs text-slate-600 font-semibold">
-          Showing <span className="text-slate-900 font-extrabold">{displayedProducts.length}</span> products for {activeBrand}
+        <div className="text-xs text-muted-foreground font-semibold">
+          Showing <span className="text-foreground font-extrabold">{displayedProducts.length}</span> products for {activeBrand}
         </div>
       </div>
 
       {/* Product Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {displayedProducts.length === 0 ? (
-          <div className="col-span-full bg-white border border-slate-200 rounded-xl p-12 text-center text-slate-500 text-sm font-medium">
+          <div className="col-span-full bg-card border border-border rounded-xl p-12 text-center text-muted-foreground text-sm font-medium">
             No products match the search query for {activeBrand}.
           </div>
         ) : (
@@ -292,7 +292,7 @@ export default function Catalog() {
             <div
               key={p.id}
               onClick={() => setSelectedProduct(p)}
-              className="bg-white border border-slate-200 rounded-xl p-5 hover:border-[#6E9FCC] hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="bg-card border border-border rounded-xl p-5 hover:border-[#6E9FCC] hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -300,15 +300,15 @@ export default function Catalog() {
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#234A7E] block mb-0.5">
                       {p.category || "Audio/Lighting"}
                     </span>
-                    <h3 className="font-display text-lg font-bold text-slate-900 group-hover:text-[#234A7E] transition-colors">
+                    <h3 className="font-display text-lg font-bold text-foreground group-hover:text-[#234A7E] transition-colors">
                       {p.name}
                     </h3>
-                    {p.model && <p className="text-xs text-slate-500 font-mono">Model: {p.model}</p>}
+                    {p.model && <p className="text-xs text-muted-foreground font-mono">Model: {p.model}</p>}
                   </div>
                   {isAdmin && (
                     <button
                       onClick={(e) => { e.stopPropagation(); removeProduct(p.id); }}
-                      className="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+                      className="text-muted-foreground hover:text-rose-600 p-1.5 rounded-lg hover:bg-accent transition-colors"
                       title="Delete product"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -316,14 +316,14 @@ export default function Catalog() {
                   )}
                 </div>
 
-                <p className="text-xs text-slate-600 line-clamp-2 font-medium">
+                <p className="text-xs text-muted-foreground line-clamp-2 font-medium">
                   {p.short_description || p.long_description || p.description || "Official manufacturer specifications."}
                 </p>
 
                 {p.features && p.features.length > 0 && (
                   <div className="space-y-1 pt-1">
                     {p.features.slice(0, 2).map((f, i) => (
-                      <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-600 font-medium">
+                      <div key={i} className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-medium">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#2B579A]" />
                         <span className="truncate">{f}</span>
                       </div>
@@ -334,8 +334,8 @@ export default function Catalog() {
 
               <div className="pt-4 border-t border-slate-100 mt-4 flex items-center justify-between">
                 <div>
-                  <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">List Price (INR)</div>
-                  <div className="font-display text-base font-extrabold text-slate-900">
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">List Price (INR)</div>
+                  <div className="font-display text-base font-extrabold text-foreground">
                     ₹{Number(p.unit_price || p.msrp || 0).toLocaleString("en-IN")}
                   </div>
                 </div>
@@ -350,31 +350,31 @@ export default function Catalog() {
 
       {/* Product Detail Modal */}
       {selectedProduct && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl p-6 space-y-6 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-3xl p-6 space-y-6 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-[#234A7E]">{selectedProduct.brand} · {selectedProduct.category}</span>
-                <h2 className="font-display text-2xl font-black text-slate-900">{selectedProduct.name}</h2>
-                <p className="text-xs text-slate-500 font-mono">SKU: {selectedProduct.sku || "N/A"} | Model: {selectedProduct.model || "N/A"}</p>
+                <h2 className="font-display text-2xl font-black text-foreground">{selectedProduct.name}</h2>
+                <p className="text-xs text-muted-foreground font-mono">SKU: {selectedProduct.sku || "N/A"} | Model: {selectedProduct.model || "N/A"}</p>
               </div>
-              <button onClick={() => setSelectedProduct(null)} className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100"><X className="w-5 h-5" /></button>
+              <button onClick={() => setSelectedProduct(null)} className="p-2 rounded-xl text-muted-foreground hover:text-slate-800 hover:bg-accent"><X className="w-5 h-5" /></button>
             </div>
 
             <div className="space-y-4 text-sm text-slate-700 font-medium">
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Description</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{selectedProduct.long_description || selectedProduct.short_description || selectedProduct.description}</p>
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">Description</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">{selectedProduct.long_description || selectedProduct.short_description || selectedProduct.description}</p>
               </div>
 
               {selectedProduct.technical_specifications && Object.keys(selectedProduct.technical_specifications).length > 0 && (
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#234A7E] mb-2">Technical Specifications</h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-accent p-4 rounded-xl border border-border text-xs">
                     {Object.entries(selectedProduct.technical_specifications).map(([k, v]) => (
-                      <div key={k} className="border-b border-slate-200 pb-1.5 last:border-0">
-                        <span className="text-slate-500 font-bold block">{k}:</span>
-                        <span className="text-slate-900 font-bold">{String(v)}</span>
+                      <div key={k} className="border-b border-border pb-1.5 last:border-0">
+                        <span className="text-muted-foreground font-bold block">{k}:</span>
+                        <span className="text-foreground font-bold">{String(v)}</span>
                       </div>
                     ))}
                   </div>
@@ -391,11 +391,11 @@ export default function Catalog() {
                         href={d.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#9FB4D8] transition-all text-xs"
+                        className="flex items-center justify-between p-3 rounded-xl bg-accent border border-border hover:border-[#9FB4D8] transition-all text-xs"
                       >
                         <div className="flex items-center gap-2">
                           <FileText className="w-4 h-4 text-[#2B579A]" />
-                          <span className="font-bold text-slate-900">{d.title}</span>
+                          <span className="font-bold text-foreground">{d.title}</span>
                           <span className="uppercase text-[9px] px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">{d.type}</span>
                         </div>
                         <span className="text-[#234A7E] font-bold flex items-center gap-1">Download <Download className="w-3.5 h-3.5" /></span>
@@ -408,10 +408,10 @@ export default function Catalog() {
 
             <div className="flex items-center justify-between pt-4 border-t border-slate-100">
               <div>
-                <span className="text-[10px] uppercase text-slate-500 font-bold block">List Price (INR)</span>
-                <span className="font-display text-2xl font-black text-slate-900">₹{Number(selectedProduct.unit_price || 0).toLocaleString("en-IN")}</span>
+                <span className="text-[10px] uppercase text-muted-foreground font-bold block">List Price (INR)</span>
+                <span className="font-display text-2xl font-black text-foreground">₹{Number(selectedProduct.unit_price || 0).toLocaleString("en-IN")}</span>
               </div>
-              <button onClick={() => setSelectedProduct(null)} className="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Close</button>
+              <button onClick={() => setSelectedProduct(null)} className="px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-slate-800">Close</button>
             </div>
           </div>
         </div>
@@ -419,23 +419,23 @@ export default function Catalog() {
 
       {/* Add Brand Modal */}
       {showBrandModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
-            <h3 className="font-display text-xl font-bold text-slate-900">Add New Manufacturer Brand</h3>
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
+            <h3 className="font-display text-xl font-bold text-foreground">Add New Manufacturer Brand</h3>
             {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl">{err}</div>}
             <form onSubmit={submitBrand} className="space-y-3">
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Brand Name *</label>
-                <input required type="text" value={bf.name} onChange={(e) => setBf({ ...bf, name: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                <input required type="text" value={bf.name} onChange={(e) => setBf({ ...bf, name: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Country</label>
-                  <input type="text" value={bf.country} onChange={(e) => setBf({ ...bf, country: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                  <input type="text" value={bf.country} onChange={(e) => setBf({ ...bf, country: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Category</label>
-                  <select value={bf.brand_category} onChange={(e) => setBf({ ...bf, brand_category: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium">
+                  <select value={bf.brand_category} onChange={(e) => setBf({ ...bf, brand_category: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium">
                     {brandCategories.filter((c) => c !== "All Categories").map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
@@ -444,14 +444,14 @@ export default function Catalog() {
               </div>
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Official Website</label>
-                <input type="url" value={bf.official_website} onChange={(e) => setBf({ ...bf, official_website: e.target.value })} placeholder="https://..." className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                <input type="url" value={bf.official_website} onChange={(e) => setBf({ ...bf, official_website: e.target.value })} placeholder="https://..." className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
               </div>
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Description</label>
-                <textarea rows={2} value={bf.description} onChange={(e) => setBf({ ...bf, description: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                <textarea rows={2} value={bf.description} onChange={(e) => setBf({ ...bf, description: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowBrandModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowBrandModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Brand</button>
               </div>
             </form>
@@ -461,41 +461,41 @@ export default function Catalog() {
 
       {/* Add Product Modal */}
       {showProdModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
-            <h3 className="font-display text-xl font-bold text-slate-900">Add Product to {activeBrand}</h3>
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
+            <h3 className="font-display text-xl font-bold text-foreground">Add Product to {activeBrand}</h3>
             {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl">{err}</div>}
             <form onSubmit={submitProduct} className="space-y-3">
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Product Name *</label>
-                <input required type="text" value={pf.name} onChange={(e) => setPf({ ...pf, name: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                <input required type="text" value={pf.name} onChange={(e) => setPf({ ...pf, name: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Model</label>
-                  <input type="text" value={pf.model} onChange={(e) => setPf({ ...pf, model: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                  <input type="text" value={pf.model} onChange={(e) => setPf({ ...pf, model: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">SKU</label>
-                  <input type="text" value={pf.sku} onChange={(e) => setPf({ ...pf, sku: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                  <input type="text" value={pf.sku} onChange={(e) => setPf({ ...pf, sku: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Category</label>
-                  <input type="text" value={pf.category} onChange={(e) => setPf({ ...pf, category: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                  <input type="text" value={pf.category} onChange={(e) => setPf({ ...pf, category: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Unit Price (INR) *</label>
-                  <input required type="number" value={pf.unit_price} onChange={(e) => setPf({ ...pf, unit_price: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                  <input required type="number" value={pf.unit_price} onChange={(e) => setPf({ ...pf, unit_price: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Short Description</label>
-                <textarea rows={2} value={pf.short_description} onChange={(e) => setPf({ ...pf, short_description: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
+                <textarea rows={2} value={pf.short_description} onChange={(e) => setPf({ ...pf, short_description: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium" />
               </div>
               <div className="flex justify-end gap-2 pt-2">
-                <button type="button" onClick={() => setShowProdModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowProdModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Product</button>
               </div>
             </form>

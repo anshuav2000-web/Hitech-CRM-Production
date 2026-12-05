@@ -80,11 +80,9 @@ function getExpanded() {
 function setExpanded(expanded) {
   try { localStorage.setItem(EXPANDED_KEY, JSON.stringify(expanded)); } catch {}
 }
-
 function getInitialMode() {
   try { return localStorage.getItem(SIDEBAR_MODE_KEY) || "full"; } catch { return "full"; }
 }
-
 function getInitialExpanded() {
   const saved = getExpanded();
   const defaults = {
@@ -204,16 +202,16 @@ export default function AppSidebar({ onMobileClose }) {
   }, [cycleMode, search]);
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white text-slate-900">
+    <div className="flex flex-col h-full bg-card text-foreground">
       {/* Logo Header */}
-      <div className="flex items-center gap-3 h-16 px-4 border-b border-slate-200 shrink-0 bg-slate-50/50">
+      <div className="flex items-center gap-3 h-16 px-4 border-b border-border shrink-0 bg-card/80 backdrop-blur">
         <Link to="/" onClick={() => handleNavigate({ id: "dashboard", label: "Dashboard", to: "/" })} className="shrink-0">
           <HitechLogo className="h-8" />
         </Link>
         {isFull && (
           <button
             onClick={cycleMode}
-            className="ml-auto p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors"
+            className="ml-auto p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             title="Collapse sidebar (Ctrl+B)"
             aria-label="Collapse sidebar"
           >
@@ -223,7 +221,7 @@ export default function AppSidebar({ onMobileClose }) {
         {isMini && (
           <button
             onClick={cycleMode}
-            className="absolute -right-3 top-5 z-50 p-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:text-slate-900 hover:bg-slate-100 shadow-md transition-colors"
+            className="absolute -right-3 top-5 z-50 p-1.5 rounded-xl bg-card border border-border text-foreground hover:bg-accent shadow-md transition-colors"
             title="Expand sidebar (Ctrl+B)"
             aria-label="Expand sidebar"
           >
@@ -239,22 +237,22 @@ export default function AppSidebar({ onMobileClose }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="px-3 py-2 border-b border-slate-200 bg-slate-50/30"
+            className="px-3 py-2 border-b border-border bg-accent/50"
           >
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               <input
                 ref={searchInputRef}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search menu..."
-                className="w-full bg-slate-100 border border-slate-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#2B579A] focus:bg-white transition-all font-medium"
+                className="w-full bg-background border border-border rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary focus:bg-card transition-all font-medium"
                 aria-label="Search navigation"
               />
               {search && (
                 <button
                   onClick={() => { setSearch(""); searchInputRef.current?.focus(); }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 hover:text-slate-800 px-1 font-bold"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-muted-foreground hover:text-foreground px-1 font-bold"
                   aria-label="Clear search"
                 >
                   ESC
@@ -342,11 +340,11 @@ export default function AppSidebar({ onMobileClose }) {
       </nav>
 
       {/* Bottom User Area */}
-      <div className="border-t border-slate-200 p-2 shrink-0 space-y-1 bg-slate-50/50">
+      <div className="border-t border-border p-2 shrink-0 space-y-1 bg-card/80 backdrop-blur">
         {isCollapsed && (
           <button
             onClick={cycleMode}
-            className="w-full flex items-center justify-center py-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors"
+            className="w-full flex items-center justify-center py-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
             title="Expand sidebar (Ctrl+B)"
             aria-label="Expand sidebar"
           >
@@ -355,19 +353,19 @@ export default function AppSidebar({ onMobileClose }) {
         )}
 
         <div className={`flex items-center gap-2.5 px-2 py-1.5 ${isCollapsed ? 'justify-center' : ''}`}>
-          <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-display font-black text-xs shrink-0 shadow-xs">
+          <div className="w-8 h-8 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-display font-black text-xs shrink-0 shadow-sm">
             {user?.name?.[0]?.toUpperCase() || "A"}
           </div>
           {isFull && (
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-bold text-slate-900 truncate">{user?.name}</div>
-              <div className="text-[10px] uppercase font-semibold tracking-wider text-[#2B579A]">{user?.role}</div>
+              <div className="text-xs font-bold text-foreground truncate">{user?.name}</div>
+              <div className="text-[10px] uppercase font-semibold tracking-wider text-primary">{user?.role}</div>
             </div>
           )}
           {isFull && (
             <button
               onClick={handleLogout}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
+              className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent transition-colors shrink-0"
               title="Logout"
               aria-label="Logout"
             >
@@ -383,7 +381,7 @@ export default function AppSidebar({ onMobileClose }) {
     <motion.aside
       animate={{ width: isMini ? 72 : isFull ? 260 : 72 }}
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="hidden lg:flex flex-col h-screen border-r border-slate-200 bg-white relative z-30 select-none shadow-xs"
+      className="hidden lg:flex flex-col h-screen border-r border-border bg-card relative z-30 select-none shadow-xs"
       aria-label="Sidebar navigation"
     >
       {sidebarContent}
@@ -415,27 +413,27 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
       {/* Section Header */}
       <button
         onClick={onToggle}
-        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-all duration-200 group ${isMini ? "justify-center" : ""}`}
+        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all duration-200 group ${isMini ? "justify-center" : ""}`}
         title={isMini ? section.label : undefined}
         aria-expanded={isExpanded}
         aria-controls={`${section.id}-content`}
       >
-        <span className="shrink-0 text-[#2B579A] group-hover:text-[#234A7E] transition-colors">
+        <span className="shrink-0 text-primary group-hover:text-primary transition-colors">
           <LucideIcon name={section.icon} className="w-4 h-4" />
         </span>
         {isFull && (
           <>
-            <span className="text-xs font-bold tracking-tight flex-1 text-left text-slate-800 group-hover:text-slate-900">{section.label}</span>
+            <span className="text-xs font-bold tracking-tight flex-1 text-left text-foreground group-hover:text-foreground">{section.label}</span>
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}
             >
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
             </motion.div>
           </>
         )}
         {isMini && activeChildCount > 0 && (
-          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-[#2B579A]" aria-label={`${activeChildCount} active items`} />
+          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-primary" aria-label={`${activeChildCount} active items`} />
         )}
       </button>
 
@@ -448,7 +446,7 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden pl-3 pr-1 py-1 space-y-0.5 bg-slate-50/80 rounded-xl my-1 border-l-2 border-[#2B579A]/40"
+            className="overflow-hidden pl-3 pr-1 py-1 space-y-0.5 bg-accent/40 rounded-xl my-1 border-l-2 border-primary/30"
             role="region"
             aria-label={`${section.label} items`}
           >
@@ -487,8 +485,8 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
             return [
               "flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 relative",
               active
-                ? "bg-[#EEF3FA] text-[#234A7E] border-l-[3px] border-[#2B579A] shadow-xs font-bold"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100",
+                ? "bg-[#EEF3FA] text-[#2B579A] border-l-[3px] border-primary shadow-xs font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent",
               isMini ? "justify-center" : "",
             ].join(" ");
           }}
@@ -500,9 +498,9 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
             return (
               <>
                 <span className="shrink-0 relative">
-                  <Icon className={`w-4 h-4 ${active ? "text-[#2B579A]" : "text-slate-400 group-hover/item:text-slate-700"}`} />
+                  <Icon className={`w-4 h-4 ${active ? "text-[#2B579A]" : "text-muted-foreground group-hover/item:text-foreground"}`} />
                   {item.badge && !isMini && (
-                    <span className="absolute -top-1 -right-1 px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-[#2B579A] text-white">
+                    <span className="absolute -top-1 -right-1 px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-primary text-white">
                       {item.badge}
                     </span>
                   )}
@@ -517,11 +515,11 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
       ) : (
         <button
           onClick={onClick}
-          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${isMini ? "justify-center" : ""} text-slate-600 hover:text-slate-900 hover:bg-slate-100`}
+          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${isMini ? "justify-center" : ""} text-muted-foreground hover:text-foreground hover:bg-accent`}
           title={isMini ? item.label : undefined}
         >
           <span className="shrink-0 relative">
-            <Icon className="w-4 h-4 text-slate-400 group-hover/item:text-slate-700" />
+            <Icon className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground" />
           </span>
           {isFull && <span className="truncate">{item.label}</span>}
         </button>
@@ -531,7 +529,7 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
       {isFull && (
         <button
           onClick={onToggleFavorite}
-          className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md opacity-0 group-hover/item:opacity-100 transition-all ${isFavorite ? "text-amber-500 opacity-100" : "text-slate-400 hover:text-amber-500"}`}
+          className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md opacity-0 group-hover/item:opacity-100 transition-all ${isFavorite ? "text-amber-500 opacity-100" : "text-muted-foreground hover:text-amber-500"}`}
           title={isFavorite ? "Remove from favorites" : "Add to favorites"}
           aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
         >
@@ -541,9 +539,9 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
 
       {/* Mini Mode Tooltip */}
       {isMini && (
-        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-3 py-1.5 bg-slate-900 text-white border border-slate-800 rounded-xl text-xs whitespace-nowrap opacity-0 group-hover/item:opacity-100 transition-opacity duration-200 pointer-events-none z-50 shadow-xl">
+        <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 px-3 py-1.5 bg-[#0F172A] text-white border border-slate-800 rounded-xl text-xs whitespace-nowrap opacity-0 group-hover/item:opacity-100 transition-opacity duration-200 pointer-events-none z-50 shadow-xl">
           <div className="font-bold">{item.label}</div>
-          {parentLabel && <div className="text-[10px] text-slate-400 font-medium">{parentLabel}</div>}
+          {parentLabel && <div className="text-[10px] text-muted-foreground font-medium">{parentLabel}</div>}
         </div>
       )}
     </div>
@@ -553,8 +551,8 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
 function FavoritesSection({ favorites, onNavigate, onToggleFavorite, currentPath }) {
   return (
     <div className="space-y-0.5 mb-2">
-      <div className="label-eyebrow px-3 mb-1 text-slate-400 flex items-center gap-1.5 text-[10px]">
-        <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+      <div className="label-eyebrow px-3 mb-1 text-muted-foreground flex items-center gap-1.5 text-[10px]">
+        <Star className="w-3 h-3 text-amber-500" />
         Favorites
       </div>
       {favorites.map((fav) => (
@@ -583,8 +581,8 @@ function FavoritesSection({ favorites, onNavigate, onToggleFavorite, currentPath
 
 function RecentSection({ recent, onNavigate, currentPath }) {
   return (
-    <div className="space-y-0.5 pt-2 border-t border-slate-200">
-      <div className="label-eyebrow px-3 mb-1 text-slate-400 flex items-center gap-1.5 text-[10px]">
+    <div className="space-y-0.5 pt-2 border-t border-border">
+      <div className="label-eyebrow px-3 mb-1 text-muted-foreground flex items-center gap-1.5 text-[10px]">
         <Clock className="w-3 h-3" />
         Recent Pages
       </div>
@@ -615,7 +613,7 @@ function RecentSection({ recent, onNavigate, currentPath }) {
 function SearchResults({ results, onNavigate, search, isMini, favorites, onToggleFavorite }) {
   if (results.length === 0) {
     return (
-      <div className="px-3 py-6 text-center text-xs text-slate-500">
+      <div className="px-3 py-6 text-center text-xs text-muted-foreground">
         No results for "{search}"
       </div>
     );

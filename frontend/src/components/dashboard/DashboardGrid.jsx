@@ -12,7 +12,7 @@ export default function DashboardGrid({ layout, hidden, saving, error, stats, su
   return (
     <div className="space-y-6" data-testid="dashboard-grid">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted-foreground">
           {saving ? "Saving layout…" : "Drag-free reordering keeps the board keyboard accessible."}
         </p>
         <div className="flex items-center gap-2">
@@ -35,7 +35,7 @@ export default function DashboardGrid({ layout, hidden, saving, error, stats, su
       ) : null}
 
       {layout.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-12 text-center text-sm text-slate-500">
+        <div className="bg-card border border-border rounded-xl p-12 text-center text-sm text-muted-foreground">
           Your dashboard is empty. Use “Add Widget” to build it.
         </div>
       ) : (

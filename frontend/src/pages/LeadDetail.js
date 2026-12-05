@@ -149,22 +149,22 @@ export default function LeadDetail() {
     }
   };
 
-  if (!lead) return <div className="p-10 text-sm text-slate-500">Loading…</div>;
+  if (!lead) return <div className="p-10 text-sm text-muted-foreground">Loading…</div>;
 
   const userName = (uid) => users.find((u) => u.id === uid)?.name || (uid ? uid.slice(0, 6) : "Unassigned");
 
   return (
     <div className="p-8 max-w-[1400px] mx-auto" data-testid="lead-detail-page">
-      <Link to="/leads" className="inline-flex items-center gap-1 text-sm text-slate-600 hover:text-slate-900 mb-4">
+      <Link to="/leads" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4">
         <ArrowLeft className="w-4 h-4" /> Back to leads
       </Link>
 
       {/* Header */}
-      <div className="bg-white border border-slate-200 rounded-md p-6 mb-4">
+      <div className="bg-card border border-border rounded-md p-6 mb-4">
         <div className="flex items-start justify-between gap-6">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="font-display text-3xl font-bold tracking-tighter text-slate-900" data-testid="lead-name">{lead.name}</h1>
+              <h1 className="font-display text-3xl font-bold tracking-tighter text-foreground" data-testid="lead-name">{lead.name}</h1>
               <StageBadge stage={lead.stage} />
               <SourceBadge source={lead.source} />
             </div>
@@ -196,7 +196,7 @@ export default function LeadDetail() {
                 data-testid="lead-stage-select"
                 value={lead.stage}
                 onChange={(e) => updateField({ stage: e.target.value })}
-                className="w-full border border-slate-200 rounded-md text-sm px-3 py-2 bg-white capitalize"
+                className="w-full border border-border rounded-md text-sm px-3 py-2 bg-card capitalize"
               >
                 {STAGES.map((s) => <option key={s} value={s}>{stageLabels[s] || s}</option>)}
               </select>
@@ -207,7 +207,7 @@ export default function LeadDetail() {
                 data-testid="lead-assign-select"
                 value={lead.assigned_to || ""}
                 onChange={(e) => updateField({ assigned_to: e.target.value || null })}
-                className="w-full border border-slate-200 rounded-md text-sm px-3 py-2 bg-white"
+                className="w-full border border-border rounded-md text-sm px-3 py-2 bg-card"
               >
                 <option value="">Unassigned</option>
                 {users.filter((u) => u.role !== "admin" || u.id === lead.assigned_to).map((u) => (
@@ -219,14 +219,14 @@ export default function LeadDetail() {
               onClick={runAi}
               disabled={aiLoading}
               data-testid="ai-summary-btn"
-              className="w-full inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#0F172A] text-white px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-800 transition-colors disabled:opacity-60"
             >
               <Sparkles className="w-4 h-4" /> {aiLoading ? "Thinking…" : "AI Next Action"}
             </button>
             <button
               onClick={() => setShowQuote(true)}
               data-testid="new-quote-btn"
-              className="w-full inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-900 px-4 py-2.5 rounded-md text-sm font-medium hover:bg-slate-50"
+              className="w-full inline-flex items-center justify-center gap-2 bg-card border border-border text-foreground px-4 py-2.5 rounded-md text-sm font-medium hover:bg-accent"
             >
               <Receipt className="w-4 h-4" /> New Quotation
             </button>
@@ -235,7 +235,7 @@ export default function LeadDetail() {
       </div>
 
       {aiOutput && (
-        <div className="bg-slate-900 text-white rounded-md p-5 mb-4 prose prose-invert prose-sm max-w-none" data-testid="ai-summary-output">
+        <div className="bg-[#0F172A] text-white rounded-md p-5 mb-4 prose prose-invert prose-sm max-w-none" data-testid="ai-summary-output">
           <div className="flex items-center gap-2 label-eyebrow !text-white/70 mb-2">
             <Sparkles className="w-3.5 h-3.5" /> AI Coach
           </div>
@@ -245,12 +245,12 @@ export default function LeadDetail() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Activity */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-md p-6">
+        <div className="lg:col-span-2 bg-card border border-border rounded-md p-6">
           <div className="label-eyebrow mb-1">Activity</div>
-          <h2 className="font-display text-lg font-bold text-slate-900 mb-5">Timeline</h2>
+          <h2 className="font-display text-lg font-bold text-foreground mb-5">Timeline</h2>
 
           <form onSubmit={addActivity} className="flex gap-2 mb-5">
-            <select value={newAct.type} onChange={(e) => setNewAct({ ...newAct, type: e.target.value })} className="border border-slate-200 rounded-md text-sm px-2 py-2 bg-white capitalize" data-testid="activity-type">
+            <select value={newAct.type} onChange={(e) => setNewAct({ ...newAct, type: e.target.value })} className="border border-border rounded-md text-sm px-2 py-2 bg-card capitalize" data-testid="activity-type">
               {ACT_TYPES.map((t) => <option key={t} value={t}>{t.replace("_", " ")}</option>)}
             </select>
             <input
@@ -258,22 +258,22 @@ export default function LeadDetail() {
               value={newAct.content}
               onChange={(e) => setNewAct({ ...newAct, content: e.target.value })}
               placeholder="What happened? (e.g., Called, asked for spec sheet)"
-              className="flex-1 px-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+              className="flex-1 px-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
             />
-            <button type="submit" data-testid="activity-add-btn" className="bg-slate-900 text-white px-3 rounded-md text-sm hover:bg-slate-800 inline-flex items-center gap-1">
+            <button type="submit" data-testid="activity-add-btn" className="bg-[#0F172A] text-white px-3 rounded-md text-sm hover:bg-slate-800 inline-flex items-center gap-1">
               <Plus className="w-4 h-4" /> Log
             </button>
           </form>
 
-          <div className="relative border-l border-slate-200 ml-2.5">
-            {activities.length === 0 && <div className="text-sm text-slate-500 ml-6 py-4">No activity yet.</div>}
+          <div className="relative border-l border-border ml-2.5">
+            {activities.length === 0 && <div className="text-sm text-muted-foreground ml-6 py-4">No activity yet.</div>}
             {activities.map((a) => (
               <div key={a.id} className="mb-5 ml-6 relative">
-                <div className="absolute -left-[1.85rem] mt-1.5 h-2.5 w-2.5 rounded-full bg-slate-900 ring-4 ring-white" />
+                <div className="absolute -left-[1.85rem] mt-1.5 h-2.5 w-2.5 rounded-full bg-[#0F172A] ring-4 ring-white" />
                 <div className="flex items-baseline gap-2">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">{a.type.replace("_", " ")}</span>
-                  <span className="text-xs text-slate-400">{new Date(a.created_at).toLocaleString()}</span>
-                  <span className="text-xs text-slate-500">· {userName(a.user_id)}</span>
+                  <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground">{a.type.replace("_", " ")}</span>
+                  <span className="text-xs text-muted-foreground">{new Date(a.created_at).toLocaleString()}</span>
+                  <span className="text-xs text-muted-foreground">· {userName(a.user_id)}</span>
                 </div>
                 <div className="text-sm text-slate-800 mt-1">{a.content}</div>
               </div>
@@ -285,9 +285,9 @@ export default function LeadDetail() {
         <div className="lg:col-span-2 space-y-6">
           
           {/* BANT Qualification Scorecard */}
-          <div className="bg-white border border-slate-200 rounded-md p-6 space-y-4">
+          <div className="bg-card border border-border rounded-md p-6 space-y-4">
             <div className="label-eyebrow">Enterprise Qualification</div>
-            <h2 className="font-display text-lg font-bold text-slate-900">BANT Scoring & Classification</h2>
+            <h2 className="font-display text-lg font-bold text-foreground">BANT Scoring & Classification</h2>
             
             <form onSubmit={submitQual} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -296,7 +296,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.budget}
                     onChange={(e) => setQualForm({ ...qualForm, budget: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="high">High</option>
                     <option value="medium">Medium</option>
@@ -309,7 +309,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.authority}
                     onChange={(e) => setQualForm({ ...qualForm, authority: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="decision_maker">Decision Maker</option>
                     <option value="influencer">Influencer</option>
@@ -322,7 +322,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.need}
                     onChange={(e) => setQualForm({ ...qualForm, need: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="urgent">Urgent</option>
                     <option value="high">High</option>
@@ -336,7 +336,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.timeline}
                     onChange={(e) => setQualForm({ ...qualForm, timeline: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="immediate">Immediate</option>
                     <option value="1_month">1 Month</option>
@@ -353,7 +353,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.product_fit}
                     onChange={(e) => setQualForm({ ...qualForm, product_fit: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="excellent">Excellent</option>
                     <option value="good">Good</option>
@@ -366,7 +366,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.business_size}
                     onChange={(e) => setQualForm({ ...qualForm, business_size: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="enterprise">Enterprise</option>
                     <option value="mid_market">Mid Market</option>
@@ -380,7 +380,7 @@ export default function LeadDetail() {
                   <select
                     value={qualForm.urgency}
                     onChange={(e) => setQualForm({ ...qualForm, urgency: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-2.5 py-1.5 bg-white font-medium"
+                    className="w-full border border-border rounded-md text-xs px-2.5 py-1.5 bg-card font-medium"
                   >
                     <option value="high">High</option>
                     <option value="medium">Medium</option>
@@ -393,7 +393,7 @@ export default function LeadDetail() {
                       type="checkbox"
                       checked={qualForm.decision_maker}
                       onChange={(e) => setQualForm({ ...qualForm, decision_maker: e.target.checked })}
-                      className="rounded border-slate-300 text-[#2B579A] focus:ring-[#2B579A]/20"
+                      className="rounded border-border text-[#2B579A] focus:ring-[#2B579A]/20"
                     />
                     Is Decision Maker
                   </label>
@@ -404,17 +404,17 @@ export default function LeadDetail() {
                 <div className="flex items-center gap-4 text-xs font-bold">
                   {qualification ? (
                     <>
-                      <span className="text-slate-500">Qualification Score: <span className="text-slate-900 font-mono text-sm font-extrabold">{qualification.score}/100</span></span>
-                      <span className="text-slate-500">Classification: <span className="text-[#234A7E] font-bold uppercase">{qualification.classification}</span></span>
+                      <span className="text-muted-foreground">Qualification Score: <span className="text-foreground font-mono text-sm font-extrabold">{qualification.score}/100</span></span>
+                      <span className="text-muted-foreground">Classification: <span className="text-[#234A7E] font-bold uppercase">{qualification.classification}</span></span>
                     </>
                   ) : (
-                    <span className="text-slate-400">No score computed yet. Click evaluate.</span>
+                    <span className="text-muted-foreground">No score computed yet. Click evaluate.</span>
                   )}
                 </div>
                 <button
                   type="submit"
                   disabled={savingQual}
-                  className="bg-slate-900 text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
+                  className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
                 >
                   {savingQual ? "Evaluating..." : "Evaluate & Save"}
                 </button>
@@ -423,9 +423,9 @@ export default function LeadDetail() {
           </div>
 
           {/* Requirement Discussion Module */}
-          <div className="bg-white border border-slate-200 rounded-md p-6 space-y-4">
+          <div className="bg-card border border-border rounded-md p-6 space-y-4">
             <div className="label-eyebrow">Technical Planning</div>
-            <h2 className="font-display text-lg font-bold text-slate-900">Requirement Discussions</h2>
+            <h2 className="font-display text-lg font-bold text-foreground">Requirement Discussions</h2>
             
             <form onSubmit={submitReq} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -436,7 +436,7 @@ export default function LeadDetail() {
                     value={reqForm.project_type || ""}
                     onChange={(e) => setReqForm({ ...reqForm, project_type: e.target.value })}
                     placeholder="e.g. Auditorium, Arena, Stadium, Hotel"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -446,7 +446,7 @@ export default function LeadDetail() {
                     value={reqForm.site_location || ""}
                     onChange={(e) => setReqForm({ ...reqForm, site_location: e.target.value })}
                     placeholder="e.g. Mumbai, Goa, Delhi"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -459,7 +459,7 @@ export default function LeadDetail() {
                     value={reqForm.quantities || ""}
                     onChange={(e) => setReqForm({ ...reqForm, quantities: e.target.value })}
                     placeholder="e.g. 12x Line Arrays, 4x Subwoofers"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -468,7 +468,7 @@ export default function LeadDetail() {
                     type="number"
                     value={reqForm.budget || ""}
                     onChange={(e) => setReqForm({ ...reqForm, budget: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function LeadDetail() {
                     value={reqForm.competitors || ""}
                     onChange={(e) => setReqForm({ ...reqForm, competitors: e.target.value })}
                     placeholder="e.g. SoundTech Pro"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -491,7 +491,7 @@ export default function LeadDetail() {
                     value={reqForm.timeline || ""}
                     onChange={(e) => setReqForm({ ...reqForm, timeline: e.target.value })}
                     placeholder="e.g. Immediate, Q3 Launch, Next month"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                    className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export default function LeadDetail() {
                   value={reqForm.special_requirements || ""}
                   onChange={(e) => setReqForm({ ...reqForm, special_requirements: e.target.value })}
                   placeholder="e.g. Must support 148 dB SPL peak, outdoor waterproof arrays..."
-                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                  className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                 />
               </div>
 
@@ -514,7 +514,7 @@ export default function LeadDetail() {
                   value={reqForm.technical_notes || ""}
                   onChange={(e) => setReqForm({ ...reqForm, technical_notes: e.target.value })}
                   placeholder="System notes for design engineers..."
-                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
+                  className="w-full border border-border rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                 />
               </div>
 
@@ -522,7 +522,7 @@ export default function LeadDetail() {
                 <button
                   type="submit"
                   disabled={savingReq}
-                  className="bg-slate-900 text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
+                  className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
                 >
                   {savingReq ? "Saving..." : "Save Discussions"}
                 </button>
@@ -533,19 +533,19 @@ export default function LeadDetail() {
         </div>
 
         {/* Quotations */}
-        <div className="bg-white border border-slate-200 rounded-md p-6">
+        <div className="bg-card border border-border rounded-md p-6">
           <div className="label-eyebrow mb-1">Deals</div>
-          <h2 className="font-display text-lg font-bold text-slate-900 mb-4">Quotations</h2>
-          {quotes.length === 0 && <div className="text-sm text-slate-500">No quotations yet.</div>}
+          <h2 className="font-display text-lg font-bold text-foreground mb-4">Quotations</h2>
+          {quotes.length === 0 && <div className="text-sm text-muted-foreground">No quotations yet.</div>}
           <div className="space-y-3">
             {quotes.map((q) => (
-              <div key={q.id} className="border border-slate-200 rounded-md p-3 hover:border-slate-300" data-testid={`quote-${q.id}`}>
+              <div key={q.id} className="border border-border rounded-md p-3 hover:border-border" data-testid={`quote-${q.id}`}>
                 <div className="flex items-center justify-between">
-                  <div className="text-sm font-semibold text-slate-900">{q.quote_no}</div>
-                  <div className="text-xs uppercase tracking-wider text-slate-500">{q.status}</div>
+                  <div className="text-sm font-semibold text-foreground">{q.quote_no}</div>
+                  <div className="text-xs uppercase tracking-wider text-muted-foreground">{q.status}</div>
                 </div>
-                <div className="font-display text-xl font-bold tracking-tight text-slate-900 mt-1">₹{Number(q.total).toLocaleString("en-IN")}</div>
-                <div className="text-xs text-slate-500">{q.items.length} line items · {new Date(q.created_at).toLocaleDateString()}</div>
+                <div className="font-display text-xl font-bold tracking-tight text-foreground mt-1">₹{Number(q.total).toLocaleString("en-IN")}</div>
+                <div className="text-xs text-muted-foreground">{q.items.length} line items · {new Date(q.created_at).toLocaleDateString()}</div>
               </div>
             ))}
           </div>
@@ -630,15 +630,15 @@ function QuotationModal({ leadId, onClose, onSaved }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="quote-modal">
-      <div className="bg-white rounded-md border border-slate-200 max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <div className="font-display text-xl font-bold text-slate-900">New Quotation</div>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-900" data-testid="quote-close">✕</button>
+    <div className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="quote-modal">
+      <div className="bg-card rounded-md border border-border max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+          <div className="font-display text-xl font-bold text-foreground">New Quotation</div>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground" data-testid="quote-close">✕</button>
         </div>
         <div className="p-6 space-y-3">
           {products.length > 0 && (
-            <div className="text-xs text-slate-500 -mb-1">Tip: pick a catalog item to auto-fill product, brand & price.</div>
+            <div className="text-xs text-muted-foreground -mb-1">Tip: pick a catalog item to auto-fill product, brand & price.</div>
           )}
           {items.map((it, i) => (
             <div key={i} className="space-y-2 pb-2 border-b border-slate-100 last:border-0">
@@ -652,57 +652,57 @@ function QuotationModal({ leadId, onClose, onSaved }) {
               <div className="grid grid-cols-12 gap-2 items-end">
               <div className="col-span-4">
                 <label className="label-eyebrow block mb-1">Product</label>
-                <input data-testid={`q-product-${i}`} className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" value={it.product} onChange={(e) => setItem(i, "product", e.target.value)} />
+                <input data-testid={`q-product-${i}`} className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.product} onChange={(e) => setItem(i, "product", e.target.value)} />
               </div>
               <div className="col-span-2">
                 <label className="label-eyebrow block mb-1">Brand</label>
-                <input className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" value={it.brand} onChange={(e) => setItem(i, "brand", e.target.value)} />
+                <input className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.brand} onChange={(e) => setItem(i, "brand", e.target.value)} />
               </div>
               <div className="col-span-1">
                 <label className="label-eyebrow block mb-1">Qty</label>
-                <input type="number" className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" value={it.qty} onChange={(e) => setItem(i, "qty", e.target.value)} />
+                <input type="number" className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.qty} onChange={(e) => setItem(i, "qty", e.target.value)} />
               </div>
               <div className="col-span-2">
                 <label className="label-eyebrow block mb-1">Unit ₹</label>
-                <input data-testid={`q-price-${i}`} type="number" className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" value={it.unit_price} onChange={(e) => setItem(i, "unit_price", e.target.value)} />
+                <input data-testid={`q-price-${i}`} type="number" className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.unit_price} onChange={(e) => setItem(i, "unit_price", e.target.value)} />
               </div>
               <div className="col-span-2">
                 <label className="label-eyebrow block mb-1">GST %</label>
-                <input type="number" className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" value={it.tax_pct} onChange={(e) => setItem(i, "tax_pct", e.target.value)} />
+                <input type="number" className="w-full border border-border rounded-md text-sm px-2 py-1.5" value={it.tax_pct} onChange={(e) => setItem(i, "tax_pct", e.target.value)} />
               </div>
               <div className="col-span-1">
-                <button onClick={() => removeLine(i)} className="text-slate-400 hover:text-red-600 p-1.5">
+                <button onClick={() => removeLine(i)} className="text-muted-foreground hover:text-red-600 p-1.5">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
               </div>
             </div>
           ))}
-          <button onClick={addLine} className="text-sm text-slate-700 hover:text-slate-900 inline-flex items-center gap-1" data-testid="q-add-line">
+          <button onClick={addLine} className="text-sm text-slate-700 hover:text-foreground inline-flex items-center gap-1" data-testid="q-add-line">
             <Plus className="w-4 h-4" /> Add line
           </button>
 
           <div>
             <label className="label-eyebrow block mb-1 mt-3">Terms</label>
-            <textarea value={terms} onChange={(e) => setTerms(e.target.value)} rows={2} className="w-full border border-slate-200 rounded-md text-sm px-2 py-1.5" />
+            <textarea value={terms} onChange={(e) => setTerms(e.target.value)} rows={2} className="w-full border border-border rounded-md text-sm px-2 py-1.5" />
           </div>
 
-          <div className="border-t border-slate-200 pt-4 flex justify-end gap-8 text-sm">
-            <div className="space-y-1 text-slate-600">
-              <div>Subtotal</div><div>GST</div><div className="font-bold text-slate-900 text-base">Total</div>
+          <div className="border-t border-border pt-4 flex justify-end gap-8 text-sm">
+            <div className="space-y-1 text-muted-foreground">
+              <div>Subtotal</div><div>GST</div><div className="font-bold text-foreground text-base">Total</div>
             </div>
             <div className="space-y-1 text-right">
               <div>₹{subtotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</div>
               <div>₹{tax.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</div>
-              <div className="font-display font-bold text-slate-900 text-base">₹{total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</div>
+              <div className="font-display font-bold text-foreground text-base">₹{total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</div>
             </div>
           </div>
 
           {err && <div className="text-sm text-red-700 bg-red-50 border border-red-200 px-3 py-2 rounded-md">{err}</div>}
 
           <div className="flex justify-end gap-2 pt-2">
-            <button onClick={onClose} className="px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 rounded-md">Cancel</button>
-            <button onClick={submit} disabled={saving} data-testid="q-submit" className="bg-slate-900 text-white px-4 py-2 rounded-md text-sm hover:bg-slate-800 disabled:opacity-60">
+            <button onClick={onClose} className="px-4 py-2 text-sm text-slate-700 hover:bg-accent rounded-md">Cancel</button>
+            <button onClick={submit} disabled={saving} data-testid="q-submit" className="bg-[#0F172A] text-white px-4 py-2 rounded-md text-sm hover:bg-slate-800 disabled:opacity-60">
               {saving ? "Saving…" : "Create quotation"}
             </button>
           </div>
@@ -742,10 +742,10 @@ function CatalogPicker({ products, onPick, testid }) {
         onFocus={() => setOpen(true)}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         placeholder={`Search catalog (${products.length} products)…`}
-        className="w-full border border-slate-200 rounded-md text-sm px-3 py-1.5 bg-slate-50 focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+        className="w-full border border-border rounded-md text-sm px-3 py-1.5 bg-accent focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
       />
       {open && filtered.length > 0 && (
-        <div className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-md shadow-lg max-h-72 overflow-y-auto" data-testid={`${testid}-list`}>
+        <div className="absolute z-20 left-0 right-0 mt-1 bg-card border border-border rounded-md shadow-lg max-h-72 overflow-y-auto" data-testid={`${testid}-list`}>
           {filtered.map((p) => {
             const label = `${p.brand} · ${p.name}${p.model ? ` (${p.model})` : ""}`;
             return (
@@ -758,20 +758,20 @@ function CatalogPicker({ products, onPick, testid }) {
                   setQ("");
                   setOpen(false);
                 }}
-                className="w-full text-left px-3 py-2 hover:bg-slate-50 border-b border-slate-100 last:border-0 text-sm flex items-center justify-between gap-3"
+                className="w-full text-left px-3 py-2 hover:bg-accent border-b border-slate-100 last:border-0 text-sm flex items-center justify-between gap-3"
               >
                 <span className="truncate text-slate-800">{label}</span>
-                <span className="shrink-0 font-semibold text-slate-900">₹{Number(p.unit_price).toLocaleString("en-IN")}</span>
+                <span className="shrink-0 font-semibold text-foreground">₹{Number(p.unit_price).toLocaleString("en-IN")}</span>
               </button>
             );
           })}
           {q.trim() && products.length > 50 && filtered.length === 50 && (
-            <div className="px-3 py-2 text-xs text-slate-500 bg-slate-50 border-t border-slate-100">Showing first 50 matches — refine your search…</div>
+            <div className="px-3 py-2 text-xs text-muted-foreground bg-accent border-t border-slate-100">Showing first 50 matches — refine your search…</div>
           )}
         </div>
       )}
       {open && filtered.length === 0 && (
-        <div className="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-md shadow-lg px-3 py-3 text-sm text-slate-500">
+        <div className="absolute z-20 left-0 right-0 mt-1 bg-card border border-border rounded-md shadow-lg px-3 py-3 text-sm text-muted-foreground">
           No matches for "{q}"
         </div>
       )}

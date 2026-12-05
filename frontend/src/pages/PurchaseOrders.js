@@ -127,34 +127,34 @@ export default function PurchaseOrders() {
   const { subtotal, tax, total } = calculateTotals();
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-white text-slate-900 min-h-screen">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-card text-foreground min-h-screen">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise Procurement</span>
             <span>/</span>
-            <span className="text-slate-900">Supply Chain</span>
+            <span className="text-foreground">Supply Chain</span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Wallet className="w-8 h-8 text-[#2B579A]" />
             Supplier Purchase Orders (PO)
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Compile authorized supplier purchase orders, select regional distributors, set delivery schedules, and manage manager-level sign-offs.
           </p>
         </div>
       </div>
 
       {loading ? (
-        <div className="p-12 text-slate-500 text-sm font-medium">Loading PO dashboard...</div>
+        <div className="p-12 text-muted-foreground text-sm font-medium">Loading PO dashboard...</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Left Column: Form Builder */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
-              <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+            <div className="bg-accent border border-border rounded-2xl p-6 space-y-6">
+              <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Issue Supplier PO
               </h3>
 
@@ -166,7 +166,7 @@ export default function PurchaseOrders() {
                     required
                     value={poNo}
                     onChange={(e) => setPoNo(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                   />
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export default function PurchaseOrders() {
                   <select
                     value={selectedSupplierId}
                     onChange={(e) => setSelectedSupplierId(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-semibold"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-semibold"
                   >
                     {suppliers.map((s) => (
                       <option key={s.id} value={s.id}>{s.company || s.name} • {s.city}</option>
@@ -198,22 +198,22 @@ export default function PurchaseOrders() {
 
                 <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
                   {items.map((item, idx) => (
-                    <div key={idx} className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 relative group">
+                    <div key={idx} className="bg-card border border-border rounded-xl p-4 space-y-3 relative group">
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="absolute right-4 top-4 text-slate-400 hover:text-rose-600 cursor-pointer transition-colors"
+                        className="absolute right-4 top-4 text-muted-foreground hover:text-rose-600 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pr-6">
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Select Product Model *</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Select Product Model *</label>
                           <select
                             value={item.product_name}
                             onChange={(e) => handleProductSelect(idx, e.target.value)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                           >
                             <option value="">-- Choose from Catalog --</option>
                             {products.map((p) => (
@@ -223,25 +223,25 @@ export default function PurchaseOrders() {
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                           <div className="col-span-1">
-                            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Qty</label>
+                            <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Qty</label>
                             <input
                               type="number"
                               required
                               min="1"
                               value={item.qty}
                               onChange={(e) => handleItemChange(idx, "qty", parseInt(e.target.value) || 1)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
+                              className="w-full bg-card border border-border rounded-lg px-2.5 py-1 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                             />
                           </div>
                           <div className="col-span-2">
-                            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Rate (INR)</label>
+                            <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Rate (INR)</label>
                             <input
                               type="number"
                               required
                               min="0"
                               value={item.unit_price}
                               onChange={(e) => handleItemChange(idx, "unit_price", parseFloat(e.target.value) || 0)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
+                              className="w-full bg-card border border-border rounded-lg px-2.5 py-1 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                             />
                           </div>
                         </div>
@@ -258,7 +258,7 @@ export default function PurchaseOrders() {
                     type="text"
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   />
                 </div>
                 <div>
@@ -268,7 +268,7 @@ export default function PurchaseOrders() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g., Shipping logistics instructions..."
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   />
                 </div>
               </div>
@@ -287,15 +287,15 @@ export default function PurchaseOrders() {
 
           {/* Right Column: Values & History */}
           <div className="space-y-6">
-            <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
+            <div className="bg-[#0F172A] text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
               <h3 className="font-display text-sm font-bold text-[#6E9FCC] uppercase tracking-wider">Purchase Order Totals</h3>
               
               <div className="space-y-4">
-                <div className="flex justify-between items-center text-sm font-medium text-slate-400">
+                <div className="flex justify-between items-center text-sm font-medium text-muted-foreground">
                   <span>Pre-tax Amount:</span>
                   <span className="font-mono text-white text-base">₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm font-medium text-slate-400">
+                <div className="flex justify-between items-center text-sm font-medium text-muted-foreground">
                   <span>Customs / Standard GST (18%):</span>
                   <span className="font-mono text-white text-base">₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
@@ -307,18 +307,18 @@ export default function PurchaseOrders() {
             </div>
 
             {/* Issued History */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-              <h3 className="font-display text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
                 <FileText className="w-4 h-4 text-[#2B579A]" /> Issued Purchase Orders (POs)
               </h3>
               <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
                 {purchaseOrders.map((po) => (
                   <div key={po.id} className="py-3.5 space-y-1.5 text-xs font-semibold">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-900 font-bold">{po.po_no}</span>
+                      <span className="text-foreground font-bold">{po.po_no}</span>
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize">{po.status}</span>
                     </div>
-                    <div className="flex justify-between text-slate-500 font-mono">
+                    <div className="flex justify-between text-muted-foreground font-mono">
                       <span>{po.supplier_name}</span>
                       <span>₹{po.total?.toLocaleString("en-IN")}</span>
                     </div>

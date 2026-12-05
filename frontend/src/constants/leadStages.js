@@ -62,7 +62,7 @@ const ACCENT_BY_COLOR = {
 
 /** Pill tint pairs used by badges across the app. */
 const TINT_BY_COLOR = {
-  slate: "bg-slate-50 text-slate-700 border-slate-200",
+  slate: "bg-accent text-slate-700 border-border",
   sky: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
   blue: "bg-blue-50 text-blue-700 border-blue-200",
   emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",

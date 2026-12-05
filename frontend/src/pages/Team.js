@@ -193,15 +193,15 @@ export default function Team() {
   }, [users, deptFilter, search]);
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="team-page">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="team-page">
       {/* Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Corporate Staff Directory & ACL</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <ShieldCheck className="w-8 h-8 text-[#2B579A]" /> Employee Directory & Roles
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             {users.length} staff members across departments · Extension directory, emails, brand ACLs & onboarding
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function Team() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowRoleModal(true)}
-            className="inline-flex items-center gap-2 bg-slate-100 border border-slate-300 text-slate-800 px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-200 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-accent border border-border text-slate-800 px-4 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-200 transition-all cursor-pointer"
           >
             <Shield className="w-4 h-4 text-[#2B579A]" /> Create Custom Role
           </button>
@@ -229,16 +229,16 @@ export default function Team() {
             <Check className="w-4 h-4 text-emerald-600" />
             <span>{msg}</span>
           </div>
-          <button onClick={() => setMsg("")} className="hover:text-slate-900 text-slate-500">Dismiss</button>
+          <button onClick={() => setMsg("")} className="hover:text-foreground text-muted-foreground">Dismiss</button>
         </div>
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex gap-2 border-b border-slate-200 pb-1">
+      <div className="flex gap-2 border-b border-border pb-1">
         <button
           onClick={() => setActiveTab("users")}
           className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-            activeTab === "users" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"
+            activeTab === "users" ? "bg-[#0F172A] text-white shadow-sm" : "text-muted-foreground hover:bg-accent"
           }`}
         >
           Employee Directory ({users.length})
@@ -246,7 +246,7 @@ export default function Team() {
         <button
           onClick={() => setActiveTab("roles")}
           className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
-            activeTab === "roles" ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"
+            activeTab === "roles" ? "bg-[#0F172A] text-white shadow-sm" : "text-muted-foreground hover:bg-accent"
           }`}
         >
           Role Management Matrix ({roles.length})
@@ -264,7 +264,7 @@ export default function Team() {
                 className={`whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
                   deptFilter === dept
                     ? "bg-[#2B579A] text-white border-[#2B579A] shadow-xs"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    : "bg-accent text-slate-700 border-border hover:bg-accent"
                 }`}
               >
                 {dept}
@@ -272,18 +272,18 @@ export default function Team() {
             ))}
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-4">
+          <div className="bg-accent border border-border rounded-xl p-3 flex items-center justify-between gap-4">
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search staff by name, email, extension, dept, phone..."
-                className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
+                className="w-full bg-card border border-border rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-[#2B579A]"
               />
             </div>
-            <span className="text-xs text-slate-500 font-bold">Showing {filteredUsers.length} staff members</span>
+            <span className="text-xs text-muted-foreground font-bold">Showing {filteredUsers.length} staff members</span>
           </div>
         </div>
       )}
@@ -297,18 +297,18 @@ export default function Team() {
           </div>
           <div className="space-y-2">
             {requests.map((r) => (
-              <div key={r.id} className="bg-white border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-4 shadow-2xs">
+              <div key={r.id} className="bg-card border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-4 shadow-2xs">
                 <div className="text-xs">
-                  <span className="font-bold text-slate-900">{r.user_name}</span>
-                  <span className="text-slate-500"> requests catalog access to </span>
+                  <span className="font-bold text-foreground">{r.user_name}</span>
+                  <span className="text-muted-foreground"> requests catalog access to </span>
                   <span className="font-bold text-[#234A7E]">{r.brand}</span>
-                  {r.reason && <span className="text-slate-500 italic ml-2">"{r.reason}"</span>}
+                  {r.reason && <span className="text-muted-foreground italic ml-2">"{r.reason}"</span>}
                 </div>
                 <div className="flex gap-2">
                   <button onClick={() => actionRequest(r.id, "approve")} className="px-3 py-1 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500">
                     Approve
                   </button>
-                  <button onClick={() => actionRequest(r.id, "deny")} className="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">
+                  <button onClick={() => actionRequest(r.id, "deny")} className="px-3 py-1 rounded-lg text-xs font-bold text-muted-foreground bg-accent hover:bg-slate-200">
                     Deny
                   </button>
                 </div>
@@ -320,10 +320,10 @@ export default function Team() {
 
       {/* Tab 1: Staff Directory View */}
       {activeTab === "users" && (
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-700">
-              <thead className="bg-slate-100/80 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 font-bold">
+              <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
                 <tr>
                   <th className="px-6 py-4 font-bold">Staff Member & Email</th>
                   <th className="px-6 py-4 font-bold">Ext #</th>
@@ -336,14 +336,14 @@ export default function Team() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredUsers.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50 transition-colors group" data-testid={`user-row-${u.id}`}>
-                    <td className="px-6 py-4 font-bold text-slate-900">
+                  <tr key={u.id} className="hover:bg-accent transition-colors group" data-testid={`user-row-${u.id}`}>
+                    <td className="px-6 py-4 font-bold text-foreground">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center font-display font-black text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-[#0F172A] text-white flex items-center justify-center font-display font-black text-xs shrink-0">
                           {u.name[0]?.toUpperCase()}
                         </div>
                         <div>
-                          <div className="font-bold text-slate-900">{u.name}</div>
+                          <div className="font-bold text-foreground">{u.name}</div>
                           <div className="text-xs text-[#234A7E] font-mono font-semibold">{u.email}</div>
                         </div>
                       </div>
@@ -354,18 +354,18 @@ export default function Team() {
                           <PhoneCall className="w-3 h-3 text-[#2B579A]" /> Ext {u.extension}
                         </span>
                       ) : (
-                        <span className="text-slate-400 text-xs">—</span>
+                        <span className="text-muted-foreground text-xs">—</span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-xs font-medium">
-                      <div className="font-bold text-slate-900">{u.department || "Operations"}</div>
-                      <div className="text-slate-500">{u.designation || "Staff"}</div>
+                      <div className="font-bold text-foreground">{u.department || "Operations"}</div>
+                      <div className="text-muted-foreground">{u.designation || "Staff"}</div>
                     </td>
                     <td className="px-6 py-4 text-xs font-mono font-medium text-slate-700">
                       {u.phone ? `+91 ${u.phone}` : "—"}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-slate-100 text-slate-800 border border-slate-200">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-accent text-slate-800 border border-border">
                         {u.role}
                       </span>
                     </td>
@@ -396,14 +396,14 @@ export default function Team() {
                         {/* Edit Employee Details */}
                         <button
                           onClick={() => openEditUser(u)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-accent border border-border hover:bg-slate-200 px-2 py-1 rounded-lg transition-all cursor-pointer"
                           title="Edit Employee Details & Brand Access"
                         >
                           <Pencil className="w-3 h-3 text-slate-700" /> Edit
                         </button>
 
                         {!["admin", "superadmin"].includes(u.role) && (
-                          <button onClick={() => removeUser(u.id)} className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg">
+                          <button onClick={() => removeUser(u.id)} className="p-1.5 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 rounded-lg">
                             <Trash2 className="w-4 h-4" />
                           </button>
                         )}
@@ -421,24 +421,24 @@ export default function Team() {
       {activeTab === "roles" && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {roles.map((r) => (
-            <div key={r.id || r.name} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+            <div key={r.id || r.name} className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase tracking-widest text-[#234A7E]">{r.name}</span>
                   {r.is_system ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">System Built-In</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent text-muted-foreground border border-border">System Built-In</span>
                   ) : (
-                    <button onClick={() => deleteCustomRole(r.id)} className="text-slate-400 hover:text-rose-600 p-1">
+                    <button onClick={() => deleteCustomRole(r.id)} className="text-muted-foreground hover:text-rose-600 p-1">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
                 </div>
-                <h3 className="font-display text-lg font-bold text-slate-900">{r.display_name}</h3>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">{r.description || "System role definition."}</p>
+                <h3 className="font-display text-lg font-bold text-foreground">{r.display_name}</h3>
+                <p className="text-xs text-muted-foreground font-medium leading-relaxed">{r.description || "System role definition."}</p>
               </div>
 
               <div className="pt-3 border-t border-slate-100">
-                <div className="text-[10px] uppercase font-bold text-slate-400 mb-2">Module Access Permissions:</div>
+                <div className="text-[10px] uppercase font-bold text-muted-foreground mb-2">Module Access Permissions:</div>
                 <div className="flex flex-wrap gap-1.5">
                   {(r.permissions || []).map((perm, i) => (
                     <span key={i} className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#EEF3FA] text-[#1E4074] border border-[#C9D8EC] capitalize">
@@ -454,13 +454,13 @@ export default function Team() {
 
       {/* Add / Edit Employee Modal */}
       {showUserModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl p-6 space-y-4 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-2xl p-6 space-y-4 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-display text-xl font-bold text-slate-900">
+              <h3 className="font-display text-xl font-bold text-foreground">
                 {editingUser ? "Edit Employee Details & Brand Access" : "Add New Staff Member"}
               </h3>
-              <button onClick={() => setShowUserModal(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowUserModal(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
 
             {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-bold">{err}</div>}
@@ -469,39 +469,39 @@ export default function Team() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Full Name *</label>
-                  <input required type="text" value={userForm.name} onChange={(e) => setUserForm({ ...userForm, name: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                  <input required type="text" value={userForm.name} onChange={(e) => setUserForm({ ...userForm, name: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Email Address (@hitechavl.com) *</label>
-                  <input required type="email" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A] font-mono" />
+                  <input required type="email" value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A] font-mono" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Mobile Phone</label>
-                  <input type="text" value={userForm.phone} onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })} placeholder="e.g. 9871059125" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]" />
+                  <input type="text" value={userForm.phone} onChange={(e) => setUserForm({ ...userForm, phone: e.target.value })} placeholder="e.g. 9871059125" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Extension No.</label>
-                  <input type="text" value={userForm.extension} onChange={(e) => setUserForm({ ...userForm, extension: e.target.value })} placeholder="e.g. 301" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono" />
+                  <input type="text" value={userForm.extension} onChange={(e) => setUserForm({ ...userForm, extension: e.target.value })} placeholder="e.g. 301" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-[#2B579A] font-mono" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Designation</label>
-                  <input type="text" value={userForm.designation} onChange={(e) => setUserForm({ ...userForm, designation: e.target.value })} placeholder="e.g. Senior Sales Manager" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]" />
+                  <input type="text" value={userForm.designation} onChange={(e) => setUserForm({ ...userForm, designation: e.target.value })} placeholder="e.g. Senior Sales Manager" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Department</label>
-                  <select value={userForm.department} onChange={(e) => setUserForm({ ...userForm, department: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
+                  <select value={userForm.department} onChange={(e) => setUserForm({ ...userForm, department: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A]">
                     {DEPARTMENTS.filter((d) => d !== "All Departments").map((d) => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Assigned System Role</label>
-                  <select value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
+                  <select value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A]">
                     {roles.map((r) => <option key={r.name} value={r.name}>{r.display_name || r.name}</option>)}
                   </select>
                 </div>
@@ -516,7 +516,7 @@ export default function Team() {
                   value={userForm.password}
                   onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
                   placeholder={editingUser ? "••••••••" : "Hitech@F12"}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]"
+                  className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]"
                 />
               </div>
 
@@ -532,11 +532,11 @@ export default function Team() {
                     Select All Brands
                   </button>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 max-h-48 overflow-y-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-accent p-3 rounded-xl border border-border max-h-48 overflow-y-auto">
                   {brands.map((b) => {
                     const checked = (userForm.allowed_brands || []).includes(b.name);
                     return (
-                      <label key={b.id || b.name} className="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer select-none p-1 rounded hover:bg-white">
+                      <label key={b.id || b.name} className="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer select-none p-1 rounded hover:bg-card">
                         <input
                           type="checkbox"
                           checked={checked}
@@ -551,7 +551,7 @@ export default function Team() {
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowUserModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowUserModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">
                   {editingUser ? "Update Employee" : "Create Employee"}
                 </button>
@@ -563,13 +563,13 @@ export default function Team() {
 
       {/* Add Custom Role Modal */}
       {showRoleModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-xl p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Create Custom User Role
               </h3>
-              <button onClick={() => setShowRoleModal(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowRoleModal(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
             {err && <div className="p-3 text-xs bg-rose-50 border border-rose-200 text-rose-700 rounded-xl">{err}</div>}
 
@@ -577,26 +577,26 @@ export default function Team() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Role Key (ID) *</label>
-                  <input required type="text" value={roleForm.name} onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })} placeholder="e.g. engineering" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono" />
+                  <input required type="text" value={roleForm.name} onChange={(e) => setRoleForm({ ...roleForm, name: e.target.value })} placeholder="e.g. engineering" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A] font-mono" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Display Title *</label>
-                  <input required type="text" value={roleForm.display_name} onChange={(e) => setRoleForm({ ...roleForm, display_name: e.target.value })} placeholder="e.g. Systems Engineer" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]" />
+                  <input required type="text" value={roleForm.display_name} onChange={(e) => setRoleForm({ ...roleForm, display_name: e.target.value })} placeholder="e.g. Systems Engineer" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Role Description</label>
-                <textarea rows={2} value={roleForm.description} onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })} placeholder="Describe access responsibilities..." className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]" />
+                <textarea rows={2} value={roleForm.description} onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })} placeholder="Describe access responsibilities..." className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-medium text-foreground focus:outline-none focus:border-[#2B579A]" />
               </div>
 
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-2">Module Access Permissions</label>
-                <div className="grid grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-2 gap-2 bg-accent p-3 rounded-xl border border-border">
                   {MODULE_PERMISSIONS.map((mp) => {
                     const checked = (roleForm.permissions || []).includes(mp.id);
                     return (
-                      <label key={mp.id} className="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer select-none p-1.5 hover:bg-white rounded-lg">
+                      <label key={mp.id} className="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer select-none p-1.5 hover:bg-card rounded-lg">
                         <input
                           type="checkbox"
                           checked={checked}
@@ -611,7 +611,7 @@ export default function Team() {
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowRoleModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowRoleModal(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Custom Role</button>
               </div>
             </form>

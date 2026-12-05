@@ -71,21 +71,21 @@ export default function Pipeline() {
 
   return (
     <div
-      className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-white min-h-screen text-slate-900"
+      className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-card min-h-screen text-foreground"
       data-testid="pipeline-page"
     >
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Sales Workspace</span>
             <span>/</span>
-            <span className="text-slate-900">Lead Progression</span>
+            <span className="text-foreground">Lead Progression</span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <KanbanSquare className="w-8 h-8 text-[#2B579A]" />
             Enterprise Pipeline Board
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Drag and drop leads to advance them across the {stages.length} stages of the HiTech AVL Sales
             Workflow. Stages, labels and groups come from Settings → CRM Lists.
           </p>
@@ -101,7 +101,7 @@ export default function Pipeline() {
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeGroup === g
                 ? "bg-[#2B579A] text-white shadow-md shadow-[#2B579A]/20"
-                : "bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100"
+                : "bg-accent border border-border text-muted-foreground hover:bg-accent"
             }`}
           >
             {g} Pipeline
@@ -118,14 +118,14 @@ export default function Pipeline() {
               data-testid={`pipeline-column-${s.key}`}
               onDragOver={(e) => e.preventDefault()}
               onDrop={() => onDrop(s.key)}
-              className="w-80 flex-shrink-0 bg-slate-50/60 border border-slate-200 rounded-2xl flex flex-col max-h-[calc(100vh-220px)] shadow-xs"
+              className="w-80 flex-shrink-0 bg-accent/60 border border-border rounded-2xl flex flex-col max-h-[calc(100vh-220px)] shadow-xs"
             >
               <div className="px-4.5 py-4.5 flex items-center justify-between border-b border-slate-100">
                 <div className="flex items-center gap-2">
                   <div className={`w-2.5 h-2.5 rounded-full ${s.accent} shadow-sm`} />
-                  <span className="font-bold text-xs uppercase tracking-wider text-slate-900">{s.label}</span>
+                  <span className="font-bold text-xs uppercase tracking-wider text-foreground">{s.label}</span>
                 </div>
-                <span className="text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 font-mono">
+                <span className="text-[10px] font-bold text-muted-foreground bg-card px-2 py-0.5 rounded-full border border-border font-mono">
                   {stageLeads.length}
                 </span>
               </div>
@@ -137,17 +137,17 @@ export default function Pipeline() {
                     draggable
                     onDragStart={() => setDraggingId(l.id)}
                     data-testid={`kanban-card-${l.id}`}
-                    className="bg-white border border-slate-200 rounded-xl p-4 hover:border-[#2B579A] hover:shadow-md cursor-grab active:cursor-grabbing transition-all space-y-2.5"
+                    className="bg-card border border-border rounded-xl p-4 hover:border-[#2B579A] hover:shadow-md cursor-grab active:cursor-grabbing transition-all space-y-2.5"
                   >
                     <Link to={`/leads/${l.id}`} className="block" data-testid={`kanban-link-${l.id}`}>
                       <div>
-                        <h4 className="font-display font-extrabold text-sm text-slate-900">{l.name}</h4>
-                        {l.company && <p className="text-xs text-slate-500 font-semibold">{l.company}</p>}
+                        <h4 className="font-display font-extrabold text-sm text-foreground">{l.name}</h4>
+                        {l.company && <p className="text-xs text-muted-foreground font-semibold">{l.company}</p>}
                       </div>
-                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider border-t border-slate-100 pt-2.5 text-slate-400">
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider border-t border-slate-100 pt-2.5 text-muted-foreground">
                         <span className="capitalize">{l.source?.replace(/_/g, " ")}</span>
                         {l.budget && (
-                          <span className="font-mono text-slate-900 font-extrabold">
+                          <span className="font-mono text-foreground font-extrabold">
                             ₹{Number(l.budget).toLocaleString("en-IN")}
                           </span>
                         )}
@@ -160,7 +160,7 @@ export default function Pipeline() {
                           type="button"
                           onClick={() => moveWithKeyboard(l, -1)}
                           aria-label={`Move ${l.name} to previous stage`}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-[#6E9FCC] hover:text-[#234A7E]"
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-border text-muted-foreground hover:border-[#6E9FCC] hover:text-[#234A7E]"
                         >
                           ◀
                         </button>
@@ -168,7 +168,7 @@ export default function Pipeline() {
                           type="button"
                           onClick={() => moveWithKeyboard(l, 1)}
                           aria-label={`Move ${l.name} to next stage`}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-[#6E9FCC] hover:text-[#234A7E]"
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-border text-muted-foreground hover:border-[#6E9FCC] hover:text-[#234A7E]"
                         >
                           ▶
                         </button>
@@ -177,7 +177,7 @@ export default function Pipeline() {
                         type="button"
                         onClick={() => setTimelineFor(l)}
                         aria-label={`Show stage history for ${l.name}`}
-                        className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-[#2B579A]"
+                        className="inline-flex items-center gap-1 text-[10px] font-bold text-muted-foreground hover:text-[#2B579A]"
                       >
                         <History className="w-3 h-3" /> History
                       </button>
@@ -185,7 +185,7 @@ export default function Pipeline() {
                   </div>
                 ))}
                 {stageLeads.length === 0 && (
-                  <div className="text-xs text-slate-400 text-center py-12 font-medium">Drop leads here</div>
+                  <div className="text-xs text-muted-foreground text-center py-12 font-medium">Drop leads here</div>
                 )}
               </div>
             </div>

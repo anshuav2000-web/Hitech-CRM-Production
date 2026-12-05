@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
 import { FolderKanban, CheckSquare, ShoppingCart, Bell, ArrowUpRight, FileText } from "lucide-react";
 
-const card = "bg-white border border-slate-200 rounded-xl p-5 shadow-xs card-hover";
-const empty = "text-sm text-slate-500 py-8 text-center";
+const card = "bg-card border border-border rounded-xl p-5 shadow-xs card-hover";
+const empty = "text-sm text-muted-foreground py-8 text-center";
 
 function Row({ primary, secondary, to }) {
   const inner = (
     <div className="flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0">
       <div className="min-w-0">
-        <div className="text-xs font-bold text-slate-900 truncate">{primary}</div>
-        {secondary ? <div className="text-[11px] text-slate-500 truncate">{secondary}</div> : null}
+        <div className="text-xs font-bold text-foreground truncate">{primary}</div>
+        {secondary ? <div className="text-[11px] text-muted-foreground truncate">{secondary}</div> : null}
       </div>
-      {to ? <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" /> : null}
+      {to ? <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" /> : null}
     </div>
   );
-  return to ? <Link to={to} className="block hover:bg-slate-50 rounded-lg px-1">{inner}</Link> : inner;
+  return to ? <Link to={to} className="block hover:bg-accent rounded-lg px-1">{inner}</Link> : inner;
 }
 
 const projectName = (p) => p.project_name || p.name || p.customer_name || p.id;
@@ -30,10 +30,10 @@ export function ProjectsWidget({ data }) {
           </div>
           <div>
             <div className="label-eyebrow">Delivery</div>
-            <div className="font-display text-lg font-bold text-slate-900">Projects ({data.count})</div>
+            <div className="font-display text-lg font-bold text-foreground">Projects ({data.count})</div>
           </div>
         </div>
-        <Link to="/projects" className="text-xs text-slate-500 hover:text-slate-900 font-semibold">Open</Link>
+        <Link to="/projects" className="text-xs text-muted-foreground hover:text-foreground font-semibold">Open</Link>
       </div>
       {data.recent.length === 0 ? (
         <div className={empty}>No projects yet.</div>
@@ -59,10 +59,10 @@ export function TasksWidget({ data }) {
           </div>
           <div>
             <div className="label-eyebrow">Workload</div>
-            <div className="font-display text-lg font-bold text-slate-900">Tasks ({data.open} open)</div>
+            <div className="font-display text-lg font-bold text-foreground">Tasks ({data.open} open)</div>
           </div>
         </div>
-        <Link to="/tasks" className="text-xs text-slate-500 hover:text-slate-900 font-semibold">Open</Link>
+        <Link to="/tasks" className="text-xs text-muted-foreground hover:text-foreground font-semibold">Open</Link>
       </div>
       {data.recent.length === 0 ? (
         <div className={empty}>No tasks yet.</div>
@@ -88,17 +88,17 @@ export function PurchaseOrdersWidget({ data }) {
           </div>
           <div>
             <div className="label-eyebrow">Procurement</div>
-            <div className="font-display text-lg font-bold text-slate-900">Purchase Orders ({data.count})</div>
+            <div className="font-display text-lg font-bold text-foreground">Purchase Orders ({data.count})</div>
           </div>
         </div>
-        <Link to="/purchase-orders" className="text-xs text-slate-500 hover:text-slate-900 font-semibold">Open</Link>
+        <Link to="/purchase-orders" className="text-xs text-muted-foreground hover:text-foreground font-semibold">Open</Link>
       </div>
       <div className="grid grid-cols-2 gap-3 mb-3">
-        <div className="border border-slate-200 rounded-xl p-3 bg-slate-50">
+        <div className="border border-border rounded-xl p-3 bg-accent">
           <div className="label-eyebrow">Supplier</div>
-          <div className="font-display text-xl font-black text-slate-900 mt-1">₹{Number(data.supplier_value || 0).toLocaleString("en-IN")}</div>
+          <div className="font-display text-xl font-black text-foreground mt-1">₹{Number(data.supplier_value || 0).toLocaleString("en-IN")}</div>
         </div>
-        <div className="border border-slate-200 rounded-xl p-3 bg-slate-50">
+        <div className="border border-border rounded-xl p-3 bg-accent">
           <div className="label-eyebrow">Customer</div>
           <div className="font-display text-xl font-black text-[#234A7E] mt-1">₹{Number(data.customer_value || 0).toLocaleString("en-IN")}</div>
         </div>
@@ -131,7 +131,7 @@ export function NotificationsWidget({ data }) {
           </div>
           <div>
             <div className="label-eyebrow">Inbox</div>
-            <div className="font-display text-lg font-bold text-slate-900">
+            <div className="font-display text-lg font-bold text-foreground">
               Notifications ({data.unread} unread)
             </div>
           </div>
@@ -164,7 +164,7 @@ export function SalesSummaryWidget({ stats }) {
         </div>
         <div>
           <div className="label-eyebrow">Commercials</div>
-          <div className="font-display text-lg font-bold text-slate-900">Sales Summary</div>
+          <div className="font-display text-lg font-bold text-foreground">Sales Summary</div>
         </div>
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -177,9 +177,9 @@ export function SalesSummaryWidget({ stats }) {
   );
 }
 
-function Tile({ label, value, accent = "text-slate-900" }) {
+function Tile({ label, value, accent = "text-foreground" }) {
   return (
-    <div className="border border-slate-200 rounded-xl p-3 bg-slate-50">
+    <div className="border border-border rounded-xl p-3 bg-accent">
       <div className="label-eyebrow">{label}</div>
       <div className={`font-display text-lg font-black mt-1 truncate ${accent}`}>{value}</div>
     </div>

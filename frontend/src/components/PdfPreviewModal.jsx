@@ -51,17 +51,17 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-in">
+    <div className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="bg-card border border-border rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-scale-in">
         {/* Header bar */}
-        <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b border-border bg-accent flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#D9E4F2] border border-[#C9D8EC] flex items-center justify-center text-[#234A7E]">
               <FileText className="w-5 h-5" />
             </div>
             <div>
               <div className="text-[10px] font-bold uppercase tracking-widest text-[#234A7E]">PDF Preview Mode</div>
-              <h3 className="font-display text-lg font-black text-slate-900">{title || quoteNo || "Document Preview"}</h3>
+              <h3 className="font-display text-lg font-black text-foreground">{title || quoteNo || "Document Preview"}</h3>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-900 hover:bg-slate-200 transition-colors ml-2"
+              className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-slate-200 transition-colors ml-2"
             >
               <X className="w-5 h-5" />
             </button>
@@ -97,25 +97,25 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
         {msg && (
           <div className="px-6 py-2 bg-emerald-50 border-b border-emerald-200 text-xs font-bold text-emerald-800 flex justify-between items-center">
             <span>{msg}</span>
-            <button onClick={() => setMsg("")} className="text-slate-400 hover:text-slate-800">Dismiss</button>
+            <button onClick={() => setMsg("")} className="text-muted-foreground hover:text-slate-800">Dismiss</button>
           </div>
         )}
 
         {/* PDF Viewer Body */}
-        <div className="flex-1 bg-slate-100 p-4 overflow-hidden flex items-center justify-center relative">
+        <div className="flex-1 bg-accent p-4 overflow-hidden flex items-center justify-center relative">
           {loading ? (
-            <div className="flex flex-col items-center gap-3 text-slate-600 font-bold text-sm">
+            <div className="flex flex-col items-center gap-3 text-muted-foreground font-bold text-sm">
               <div className="w-8 h-8 border-3 border-[#2B579A] border-t-transparent rounded-full animate-spin" />
               <span>Rendering Document Preview…</span>
             </div>
           ) : pdfUrl ? (
             <iframe
               src={pdfUrl}
-              className="w-full h-full rounded-xl border border-slate-200 bg-white shadow-md"
+              className="w-full h-full rounded-xl border border-border bg-card shadow-md"
               title="PDF Preview"
             />
           ) : (
-            <div className="text-slate-500 text-sm font-medium">Failed to load PDF preview.</div>
+            <div className="text-muted-foreground text-sm font-medium">Failed to load PDF preview.</div>
           )}
         </div>
       </div>

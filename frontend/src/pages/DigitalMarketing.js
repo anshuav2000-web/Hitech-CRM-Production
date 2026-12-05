@@ -116,15 +116,15 @@ export default function DigitalMarketing() {
   const totalConversions = items.reduce((s, i) => s + Number(i.conversions || 0), 0);
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="marketing-page">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-card text-foreground min-h-screen" data-testid="marketing-page">
       {/* Header */}
-      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="label-eyebrow mb-2">Growth & Customer Acquisition</div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Megaphone className="w-8 h-8 text-[#2B579A]" /> Digital Marketing & Meta Ad Campaigns
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             Track concert launch campaigns, SEO funnels, and Meta Facebook & Instagram lead ad performance.
           </p>
         </div>
@@ -141,14 +141,14 @@ export default function DigitalMarketing() {
       </header>
 
       {/* Meta Facebook Account Integration Banner */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-accent border border-border rounded-2xl p-5 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shrink-0 shadow-md shadow-blue-500/20">
             <Facebook className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-display text-base font-bold text-slate-900">Meta Ads Manager Connection</h3>
+              <h3 className="font-display text-base font-bold text-foreground">Meta Ads Manager Connection</h3>
               {metaStatus.connected ? (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping" /> Connected
@@ -159,7 +159,7 @@ export default function DigitalMarketing() {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {metaStatus.connected
                 ? `Active Meta Ad Account: ${metaStatus.ad_account_name || "Hitech Pro Audio Ads Account"} (ID: ${metaStatus.account_id})`
                 : "Connect your Facebook & Instagram Ad Account to auto-import live lead gen campaigns and ROAS metrics."}
@@ -200,18 +200,18 @@ export default function DigitalMarketing() {
 
       {/* Campaign Performance KPI Ribbon */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Total Ad Budget</span>
             <DollarSign className="w-4 h-4 text-[#2B579A]" />
           </div>
-          <div className="font-display text-2xl lg:text-3xl font-black text-slate-900">
+          <div className="font-display text-2xl lg:text-3xl font-black text-foreground">
             ₹{totalBudget.toLocaleString("en-IN")}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Amount Spent</span>
             <TrendingUp className="w-4 h-4 text-indigo-600" />
           </div>
@@ -220,8 +220,8 @@ export default function DigitalMarketing() {
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Inbound Leads</span>
             <Users className="w-4 h-4 text-emerald-600" />
           </div>
@@ -230,8 +230,8 @@ export default function DigitalMarketing() {
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+        <div className="bg-card border border-border rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
             <span>Conversions</span>
             <Target className="w-4 h-4 text-amber-600" />
           </div>
@@ -242,47 +242,47 @@ export default function DigitalMarketing() {
       </div>
 
       {/* Search & Filter */}
-      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-accent border border-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search campaigns..."
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B579A]"
+            className="w-full bg-card border border-border rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#2B579A]"
           />
         </div>
-        <span className="text-xs text-slate-500 font-bold">Showing {filteredItems.length} active campaigns</span>
+        <span className="text-xs text-muted-foreground font-bold">Showing {filteredItems.length} active campaigns</span>
       </div>
 
       {/* Modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-card border border-border rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="font-display text-xl font-bold text-foreground flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Launch Marketing Campaign
               </h3>
-              <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
+              <button onClick={() => setShowForm(false)} className="text-muted-foreground hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={submit} className="space-y-3">
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Campaign Name *</label>
-                <input required type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Meta Ads: L-Acoustics K3 Touring Campaign" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                <input required type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Meta Ads: L-Acoustics K3 Touring Campaign" className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Type</label>
-                  <select value={form.type} onChange={(e) => update("type", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
+                  <select value={form.type} onChange={(e) => update("type", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A]">
                     {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Status</label>
-                  <select value={form.status} onChange={(e) => update("status", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
+                  <select value={form.status} onChange={(e) => update("status", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-xs font-bold text-foreground focus:outline-none focus:border-[#2B579A]">
                     {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
@@ -291,27 +291,27 @@ export default function DigitalMarketing() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Budget (INR)</label>
-                  <input type="number" value={form.budget} onChange={(e) => update("budget", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                  <input type="number" value={form.budget} onChange={(e) => update("budget", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Amount Spent (INR)</label>
-                  <input type="number" value={form.spent} onChange={(e) => update("spent", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                  <input type="number" value={form.spent} onChange={(e) => update("spent", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Leads Generated</label>
-                  <input type="number" value={form.leads} onChange={(e) => update("leads", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                  <input type="number" value={form.leads} onChange={(e) => update("leads", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Conversions</label>
-                  <input type="number" value={form.conversions} onChange={(e) => update("conversions", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
+                  <input type="number" value={form.conversions} onChange={(e) => update("conversions", e.target.value)} className="w-full bg-card border border-border rounded-xl px-4 py-2 text-sm text-foreground font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
+                <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-muted-foreground hover:text-foreground">Cancel</button>
                 <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Campaign</button>
               </div>
             </form>
@@ -320,10 +320,10 @@ export default function DigitalMarketing() {
       )}
 
       {/* Main Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-card border border-border rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-slate-700">
-            <thead className="bg-slate-100/80 text-xs uppercase tracking-wider text-slate-500 border-b border-slate-200 font-bold">
+            <thead className="bg-accent/80 text-xs uppercase tracking-wider text-muted-foreground border-b border-border font-bold">
               <tr>
                 <th className="px-6 py-4 font-bold">Campaign Name</th>
                 <th className="px-6 py-4 font-bold">Type</th>
@@ -336,20 +336,20 @@ export default function DigitalMarketing() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 text-sm font-medium">Loading campaign data...</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-sm font-medium">Loading campaign data...</td></tr>
               ) : filteredItems.length === 0 ? (
-                <tr><td colSpan={7} className="px-6 py-12 text-center text-slate-500 text-sm font-medium">No marketing campaigns found. Click "Create Campaign" or "Connect Meta Ads" to import.</td></tr>
+                <tr><td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-sm font-medium">No marketing campaigns found. Click "Create Campaign" or "Connect Meta Ads" to import.</td></tr>
               ) : (
                 filteredItems.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50 transition-colors group">
-                    <td className="px-6 py-4 font-bold text-slate-900">{m.name}</td>
+                  <tr key={m.id} className="hover:bg-accent transition-colors group">
+                    <td className="px-6 py-4 font-bold text-foreground">{m.name}</td>
                     <td className="px-6 py-4">
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-[#EEF3FA] text-[#234A7E] border border-[#C9D8EC]">
                         {m.type || "ads"}
                       </span>
                     </td>
                     <td className="px-6 py-4"><StatusBadge status={m.status} /></td>
-                    <td className="px-6 py-4 text-right font-display font-extrabold text-slate-900">
+                    <td className="px-6 py-4 text-right font-display font-extrabold text-foreground">
                       {m.budget ? `₹${Number(m.budget).toLocaleString("en-IN")}` : "—"}
                     </td>
                     <td className="px-6 py-4 text-right font-display font-bold text-indigo-700">
@@ -358,7 +358,7 @@ export default function DigitalMarketing() {
                     <td className="px-6 py-4 text-right font-bold text-emerald-600">
                       {m.leads || 0}
                     </td>
-                    <td className="px-6 py-4 text-right font-bold text-slate-900">
+                    <td className="px-6 py-4 text-right font-bold text-foreground">
                       {m.conversions || 0}
                     </td>
                   </tr>
@@ -374,7 +374,7 @@ export default function DigitalMarketing() {
 
 function StatusBadge({ status }) {
   const map = {
-    draft: "bg-slate-100 text-slate-700 border-slate-200",
+    draft: "bg-accent text-slate-700 border-border",
     active: "bg-emerald-50 text-emerald-700 border-emerald-200",
     paused: "bg-amber-50 text-amber-700 border-amber-200",
     completed: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",

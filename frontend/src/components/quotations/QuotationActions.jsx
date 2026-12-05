@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 
 const btn = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all";
 const primary = `${btn} text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-sm`;
-const ghost = `${btn} text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200`;
+const ghost = `${btn} text-slate-700 bg-accent border border-border hover:bg-slate-200`;
 const danger = `${btn} text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100`;
 
 /**
@@ -156,13 +156,13 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
       </div>
 
       {shareOpen ? (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2" data-testid="share-panel">
+        <div className="rounded-xl border border-border bg-accent p-3 space-y-2" data-testid="share-panel">
           <input
             type="text"
             value={recipient}
             onChange={(e) => setRecipient(e.target.value)}
             placeholder="Email or WhatsApp number (optional)"
-            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs"
+            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs"
             data-testid="share-recipient"
           />
           <div className="flex flex-wrap gap-1.5">
@@ -180,7 +180,7 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
             </button>
           </div>
           {shareResult?.public_url ? (
-            <div className="flex items-center gap-2 text-[11px] text-slate-600" data-testid="share-result">
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground" data-testid="share-result">
               <span className="truncate font-mono">{shareResult.public_url}</span>
               <button type="button" className="text-[#2B579A] font-bold shrink-0" onClick={copyLink}>
                 copy

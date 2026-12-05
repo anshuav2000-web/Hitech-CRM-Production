@@ -52,8 +52,8 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC]">
-      <aside className="w-64 bg-white border-r border-slate-200 flex flex-col" data-testid="sidebar">
-        <div className="px-5 py-6 border-b border-slate-200">
+      <aside className="w-64 bg-card border-r border-border flex flex-col" data-testid="sidebar">
+        <div className="px-5 py-6 border-b border-border">
           <Link to="/" className="block">
             <HitechLogo className="h-9" />
           </Link>
@@ -69,7 +69,7 @@ export default function Layout() {
                     key={to} to={to} end={to === "/"} data-testid={testid}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
-                        isActive ? "bg-slate-900 text-white shadow-sm" : "text-slate-700 hover:bg-slate-100 hover:translate-x-0.5"
+                        isActive ? "bg-[#0F172A] text-white shadow-sm" : "text-slate-700 hover:bg-accent hover:translate-x-0.5"
                       }`
                     }
                   >
@@ -89,7 +89,7 @@ export default function Layout() {
                     key={to} to={to} data-testid={testid}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
-                        isActive ? "bg-slate-900 text-white shadow-sm" : "text-slate-700 hover:bg-slate-100 hover:translate-x-0.5"
+                        isActive ? "bg-[#0F172A] text-white shadow-sm" : "text-slate-700 hover:bg-accent hover:translate-x-0.5"
                       }`
                     }
                   >
@@ -102,16 +102,16 @@ export default function Layout() {
           )}
         </nav>
 
-        <div className="border-t border-slate-200 p-3">
+        <div className="border-t border-border p-3">
           <div className="flex items-center gap-3 px-2 py-2">
             <div className="w-9 h-9 rounded-md text-white flex items-center justify-center font-display font-bold text-sm" style={{ background: "#DC2626" }}>
               {user?.name?.[0]?.toUpperCase() || "?"}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold text-slate-900 truncate" data-testid="current-user-name">{user?.name}</div>
-              <div className="text-[11px] text-slate-500 uppercase tracking-wider">{user?.role}</div>
+              <div className="text-sm font-semibold text-foreground truncate" data-testid="current-user-name">{user?.name}</div>
+              <div className="text-[11px] text-muted-foreground uppercase tracking-wider">{user?.role}</div>
             </div>
-            <button onClick={handleLogout} data-testid="logout-btn" className="p-2 hover:bg-slate-100 rounded-md text-slate-600 hover:text-slate-900 transition-colors" title="Logout">
+            <button onClick={handleLogout} data-testid="logout-btn" className="p-2 hover:bg-accent rounded-md text-muted-foreground hover:text-foreground transition-colors" title="Logout">
               <LogOut className="w-4 h-4" />
             </button>
           </div>

@@ -124,34 +124,34 @@ export default function BoqGenerator() {
   const { subtotal, tax, total } = calculateTotals();
 
   return (
-    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-white text-slate-900 min-h-screen">
+    <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-8 bg-card text-foreground min-h-screen">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise Proposals</span>
             <span>/</span>
-            <span className="text-slate-900">Commercial Workflow</span>
+            <span className="text-foreground">Commercial Workflow</span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground flex items-center gap-3">
             <Receipt className="w-8 h-8 text-[#2B579A]" />
             BOQ Generator & Version Controller
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
             Design itemized commercial bills, configure products, custom margins, dynamic tax calculations, and manage revision history.
           </p>
         </div>
       </div>
 
       {loading ? (
-        <div className="p-12 text-slate-500 text-sm font-medium">Loading BOQ layout workspace...</div>
+        <div className="p-12 text-muted-foreground text-sm font-medium">Loading BOQ layout workspace...</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Left Column: Generator Form */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
-              <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
+            <div className="bg-accent border border-border rounded-2xl p-6 space-y-6">
+              <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2 border-b border-border pb-3">
                 <Sparkles className="w-5 h-5 text-[#2B579A]" /> Create Bill of Quantities (BOQ)
               </h3>
 
@@ -161,7 +161,7 @@ export default function BoqGenerator() {
                   <select
                     value={selectedLeadId}
                     onChange={(e) => setSelectedLeadId(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     {leads.map((l) => (
                       <option key={l.id} value={l.id}>{l.name} • {l.company || "Direct"}</option>
@@ -185,11 +185,11 @@ export default function BoqGenerator() {
 
                 <div className="space-y-3.5 max-h-96 overflow-y-auto pr-1">
                   {items.map((item, idx) => (
-                    <div key={idx} className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 relative group">
+                    <div key={idx} className="bg-card border border-border rounded-xl p-4 space-y-3 relative group">
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="absolute right-4 top-4 text-slate-400 hover:text-rose-600 cursor-pointer transition-colors"
+                        className="absolute right-4 top-4 text-muted-foreground hover:text-rose-600 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -197,11 +197,11 @@ export default function BoqGenerator() {
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pr-6">
                         {/* Select Catalog Product or Custom text */}
                         <div className="md:col-span-2">
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Select Product Model *</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Select Product Model *</label>
                           <select
                             value={item.product_name}
                             onChange={(e) => handleProductSelect(idx, e.target.value)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                           >
                             <option value="">-- Choose from Catalog --</option>
                             {products.map((p) => (
@@ -210,70 +210,70 @@ export default function BoqGenerator() {
                           </select>
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Brand Name</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Brand Name</label>
                           <input
                             type="text"
                             value={item.brand}
                             onChange={(e) => handleItemChange(idx, "brand", e.target.value)}
                             placeholder="Brand"
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                           />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Qty</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Qty</label>
                           <input
                             type="number"
                             required
                             min="1"
                             value={item.qty}
                             onChange={(e) => handleItemChange(idx, "qty", parseInt(e.target.value) || 1)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Unit Rate (INR)</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Unit Rate (INR)</label>
                           <input
                             type="number"
                             required
                             min="0"
                             value={item.unit_price}
                             onChange={(e) => handleItemChange(idx, "unit_price", parseFloat(e.target.value) || 0)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Disc (%)</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Disc (%)</label>
                           <input
                             type="number"
                             min="0"
                             max="100"
                             value={item.discount_pct}
                             onChange={(e) => handleItemChange(idx, "discount_pct", parseFloat(e.target.value) || 0)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">Fixed Disc</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">Fixed Disc</label>
                           <input
                             type="number"
                             min="0"
                             value={item.fixed_discount}
                             onChange={(e) => handleItemChange(idx, "fixed_discount", parseFloat(e.target.value) || 0)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">GST Tax (%)</label>
+                          <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block mb-1">GST Tax (%)</label>
                           <input
                             type="number"
                             min="0"
                             max="100"
                             value={item.tax_pct}
                             onChange={(e) => handleItemChange(idx, "tax_pct", parseFloat(e.target.value) || 18)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono"
+                            className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-mono"
                           />
                         </div>
                       </div>
@@ -288,7 +288,7 @@ export default function BoqGenerator() {
                   rows={2}
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
+                  className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-[#2B579A] font-medium"
                 />
               </div>
 
@@ -306,15 +306,15 @@ export default function BoqGenerator() {
 
           {/* Right Column: Totals & History */}
           <div className="space-y-6">
-            <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
+            <div className="bg-[#0F172A] text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
               <h3 className="font-display text-sm font-bold text-[#6E9FCC] uppercase tracking-wider">BOQ Invoice Calculations</h3>
               
               <div className="space-y-4">
-                <div className="flex justify-between items-center text-sm font-medium text-slate-400">
+                <div className="flex justify-between items-center text-sm font-medium text-muted-foreground">
                   <span>Gross Subtotal:</span>
                   <span className="font-mono text-white text-base">₹{subtotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm font-medium text-slate-400">
+                <div className="flex justify-between items-center text-sm font-medium text-muted-foreground">
                   <span>SGST + CGST (GST):</span>
                   <span className="font-mono text-white text-base">₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                 </div>
@@ -326,18 +326,18 @@ export default function BoqGenerator() {
             </div>
 
             {/* Version Revision History */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-              <h3 className="font-display text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <div className="bg-card border border-border rounded-2xl p-6 space-y-4">
+              <h3 className="font-display text-sm font-bold text-foreground uppercase tracking-wider flex items-center gap-2">
                 <History className="w-4 h-4 text-[#2B579A]" /> Compiled BOQ Versions
               </h3>
               <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
                 {boqs.map((boq) => (
                   <div key={boq.id} className="py-3.5 space-y-1.5 text-xs font-semibold">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-900 font-bold">BOQ Version v{boq.version}</span>
+                      <span className="text-foreground font-bold">BOQ Version v{boq.version}</span>
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 capitalize">{boq.status}</span>
                     </div>
-                    <div className="flex justify-between text-slate-500 font-mono">
+                    <div className="flex justify-between text-muted-foreground font-mono">
                       <span>Total Value: ₹{boq.total?.toLocaleString("en-IN")}</span>
                       <span>{new Date(boq.created_at).toLocaleDateString("en-IN")}</span>
                     </div>

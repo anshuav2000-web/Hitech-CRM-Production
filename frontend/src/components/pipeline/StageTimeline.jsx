@@ -39,26 +39,26 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#0F172A]/40 backdrop-blur-sm flex items-start justify-center p-6 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`Stage history for ${leadName}`}
     >
       <div
-        className="bg-white border border-slate-200 rounded-xl shadow-2xl w-full max-w-lg mt-16"
+        className="bg-card border border-border rounded-xl shadow-2xl w-full max-w-lg mt-16"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <div>
             <div className="label-eyebrow mb-1">Timeline</div>
-            <div className="font-display text-lg font-bold text-slate-900">{leadName}</div>
+            <div className="font-display text-lg font-bold text-foreground">{leadName}</div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-7 h-7 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center"
+            className="w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -68,9 +68,9 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
           {error ? (
             <div className="text-sm text-rose-600 py-6 text-center">Could not load stage history.</div>
           ) : !data ? (
-            <div className="text-sm text-slate-500 py-6 text-center">Loading…</div>
+            <div className="text-sm text-muted-foreground py-6 text-center">Loading…</div>
           ) : history.length === 0 ? (
-            <div className="text-sm text-slate-500 py-6 text-center">No stage changes recorded yet.</div>
+            <div className="text-sm text-muted-foreground py-6 text-center">No stage changes recorded yet.</div>
           ) : (
             <ol className="space-y-3" data-testid="stage-timeline">
               {history.map((h, i) => (
@@ -80,18 +80,18 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
                     {i < history.length - 1 && <div className="w-px flex-1 min-h-[24px] bg-slate-200 mt-1" />}
                   </div>
                   <div className="flex-1 pb-1">
-                    <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+                    <div className="flex items-center gap-2 text-xs font-bold text-foreground">
                       {h.from_stage ? (
                         <>
-                          <span className="text-slate-500">{stageLabels[h.from_stage] || h.from_stage}</span>
-                          <ArrowRight className="w-3 h-3 text-slate-400" />
+                          <span className="text-muted-foreground">{stageLabels[h.from_stage] || h.from_stage}</span>
+                          <ArrowRight className="w-3 h-3 text-muted-foreground" />
                         </>
                       ) : (
-                        <span className="text-slate-500">Created in</span>
+                        <span className="text-muted-foreground">Created in</span>
                       )}
                       <span>{stageLabels[h.to_stage] || h.to_stage}</span>
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
+                    <div className="text-[11px] text-muted-foreground mt-0.5">
                       {h.changed_by_name || "System"} · {sinceLabel(h.changed_at)}
                     </div>
                   </div>

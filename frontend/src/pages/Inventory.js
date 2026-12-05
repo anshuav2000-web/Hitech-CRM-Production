@@ -36,8 +36,8 @@ export default function Inventory() {
     <div className="p-8 max-w-[1500px] mx-auto" data-testid="inventory-page">
       <header className="mb-6">
         <div className="label-eyebrow mb-2">Operations</div>
-        <h1 className="font-display text-4xl font-bold tracking-tighter text-slate-900">Inventory</h1>
-        <p className="text-sm text-slate-600 mt-1">Live stock by product + serial number drilldown.</p>
+        <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Inventory</h1>
+        <p className="text-sm text-muted-foreground mt-1">Live stock by product + serial number drilldown.</p>
       </header>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
@@ -47,22 +47,22 @@ export default function Inventory() {
         <Card label="Sold" value={totals.sold} color="#64748B" testid="inv-sold" />
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-md p-4 mb-4 relative">
-        <Search className="w-4 h-4 text-slate-400 absolute left-7 top-1/2 -translate-y-1/2" />
+      <div className="bg-card border border-border rounded-md p-4 mb-4 relative">
+        <Search className="w-4 h-4 text-muted-foreground absolute left-7 top-1/2 -translate-y-1/2" />
         <input
           data-testid="inv-search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by brand, name, model…"
-          className="w-full pl-9 pr-3 py-2 border border-slate-200 rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
+          className="w-full pl-9 pr-3 py-2 border border-border rounded-md text-sm focus:ring-2 focus:ring-slate-900/10 focus:border-slate-900 outline-none"
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-md overflow-hidden">
+        <div className="lg:col-span-2 bg-card border border-border rounded-md overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-xs uppercase tracking-wider text-slate-500 bg-slate-50/50 border-b border-slate-200">
+              <tr className="text-xs uppercase tracking-wider text-muted-foreground bg-accent/50 border-b border-border">
                 <th className="text-left px-5 py-3 font-medium">Product</th>
                 <th className="text-right px-3 py-3 font-medium">Stock</th>
                 <th className="text-right px-3 py-3 font-medium">Transit</th>
@@ -71,12 +71,12 @@ export default function Inventory() {
               </tr>
             </thead>
             <tbody>
-              {filtered.length === 0 && <tr><td colSpan={5} className="px-6 py-14 text-center text-slate-500">No products with stock yet.</td></tr>}
+              {filtered.length === 0 && <tr><td colSpan={5} className="px-6 py-14 text-center text-muted-foreground">No products with stock yet.</td></tr>}
               {filtered.map((p) => (
-                <tr key={p.id} onClick={() => setActiveProduct(p)} className={`border-b border-slate-100 cursor-pointer transition-colors ${activeProduct?.id === p.id ? "bg-red-50/40" : "hover:bg-slate-50/50"}`} data-testid={`inv-row-${p.id}`}>
+                <tr key={p.id} onClick={() => setActiveProduct(p)} className={`border-b border-slate-100 cursor-pointer transition-colors ${activeProduct?.id === p.id ? "bg-red-50/40" : "hover:bg-accent/50"}`} data-testid={`inv-row-${p.id}`}>
                   <td className="px-5 py-3">
-                    <div className="text-sm font-semibold text-slate-900">{p.name}</div>
-                    <div className="text-xs text-slate-500">{p.brand} · {p.model || "—"}</div>
+                    <div className="text-sm font-semibold text-foreground">{p.name}</div>
+                    <div className="text-xs text-muted-foreground">{p.brand} · {p.model || "—"}</div>
                   </td>
                   <td className="px-3 py-3 text-right font-semibold" style={{ color: p.in_stock > 0 ? "#16A34A" : "#94A3B8" }}>{p.in_stock}</td>
                   <td className="px-3 py-3 text-right text-slate-700">{p.in_transit}</td>
@@ -88,23 +88,23 @@ export default function Inventory() {
           </table>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-md p-5 self-start lg:sticky lg:top-4">
+        <div className="bg-card border border-border rounded-md p-5 self-start lg:sticky lg:top-4">
           <div className="flex items-center gap-2 mb-3">
-            <Package className="w-4 h-4 text-slate-500" />
+            <Package className="w-4 h-4 text-muted-foreground" />
             <div>
               <div className="label-eyebrow">Serial Numbers</div>
-              <div className="font-display text-base font-bold text-slate-900 truncate">{activeProduct?.name || "Pick a product"}</div>
+              <div className="font-display text-base font-bold text-foreground truncate">{activeProduct?.name || "Pick a product"}</div>
             </div>
           </div>
-          {!activeProduct && <div className="text-sm text-slate-500 py-8 text-center border-2 border-dashed border-slate-200 rounded-md">Click any product on the left to inspect serial numbers.</div>}
+          {!activeProduct && <div className="text-sm text-muted-foreground py-8 text-center border-2 border-dashed border-border rounded-md">Click any product on the left to inspect serial numbers.</div>}
           {activeProduct && (
             <div className="max-h-[480px] overflow-y-auto space-y-1.5" data-testid="inv-serials">
-              {units.length === 0 && <div className="text-sm text-slate-500 py-4 text-center">No units yet.</div>}
+              {units.length === 0 && <div className="text-sm text-muted-foreground py-4 text-center">No units yet.</div>}
               {units.map((u) => (
-                <div key={u.id} className="border border-slate-200 rounded-md p-2.5 flex items-center justify-between gap-2">
+                <div key={u.id} className="border border-border rounded-md p-2.5 flex items-center justify-between gap-2">
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-mono text-slate-900">{u.serial_no}</div>
-                    <div className="text-[10px] text-slate-500 truncate">{u.location || "—"}</div>
+                    <div className="text-xs font-mono text-foreground">{u.serial_no}</div>
+                    <div className="text-[10px] text-muted-foreground truncate">{u.location || "—"}</div>
                   </div>
                   <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-sm border" style={{ color: STATUS_COLORS[u.status], borderColor: STATUS_COLORS[u.status] + "55", background: STATUS_COLORS[u.status] + "11" }}>
                     {u.status.replace("_", " ")}
@@ -121,12 +121,12 @@ export default function Inventory() {
 
 function Card({ label, value, color, testid }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-md p-4 hover:border-slate-300 transition-all" data-testid={testid}>
+    <div className="bg-card border border-border rounded-md p-4 hover:border-border transition-all" data-testid={testid}>
       <div className="flex items-start justify-between mb-2">
         <div className="label-eyebrow">{label}</div>
         <div className="w-2 h-2 rounded-full" style={{ background: color }} />
       </div>
-      <div className="font-display text-3xl font-black tracking-tighter text-slate-900">{value}</div>
+      <div className="font-display text-3xl font-black tracking-tighter text-foreground">{value}</div>
     </div>
   );
 }

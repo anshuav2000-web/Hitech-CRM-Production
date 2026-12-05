@@ -52,7 +52,7 @@ const ADMIN_ROLES = ["admin", "superadmin", "management"];
 
 function Protected({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
-  if (loading) return <div className="p-10 text-sm text-slate-500">Loading…</div>;
+  if (loading) return <div className="p-10 text-sm text-muted-foreground">Loading…</div>;
   if (!user) return <Navigate to="/login" replace />;
   // Mirrors the backend's is_admin_role(). Previously only role === "admin"
   // passed, so superadmin and management were locked out of admin-only routes
