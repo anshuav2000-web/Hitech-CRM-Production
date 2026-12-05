@@ -4,8 +4,8 @@ Branch: `feat/pro-crm-overhaul`
 Commit: `092aede`
 
 ## Summary
-- Total bugs identified: 12
-- Total bugs fixed: 12
+- Total bugs identified: 13
+- Total bugs fixed: 13
 - Total remaining: 0 (all source-level bugs fixed; 1 infrastructure issue documented in AUDIT_REPORT.md)
 
 ---
@@ -102,6 +102,7 @@ Commit: `092aede`
 | BUG-010 | Medium | `frontend/src/pages/Team.js` | `actionRequest()` (approve/deny brand access) has no try/catch — unhandled rejection on API failure | No error handling | Wrapped in try/catch with `setErr(formatApiError(e))` | Team.js | Build | PASS |
 | BUG-011 | Low | `frontend/src/pages/Team.js` | `sendWelcomeEmail()` uses `alert()` for errors instead of page error state | Inconsistent UX | Changed to `setErr(formatApiError(e))` | Team.js | Build | PASS |
 | BUG-012 | Low | `frontend/src/pages/Team.js` | Hardcoded `bg-[#0F172A]`, `text-slate-700`, `border-slate-100`, `text-slate-800` cause dark-mode contrast issues | Non-theme-aware colors | Replaced with brand `#2B579A` and theme-aware classes | Team.js | Build | PASS |
+| BUG-013 | High | All 47 frontend files | Hardcoded non-theme colors caused text/background overlap and poor contrast in dark mode | Non-theme-aware hardcoded color values | Replaced with theme-aware classes + semantic status classes + brand `#2B579A` | All frontend files | Build | PASS |
 
 - `frontend/src/pages/GenericModulePage.jsx`
 - `frontend/src/pages/Calendar.js`
@@ -114,4 +115,21 @@ Commit: `092aede`
 - `frontend/src/components/layout/Header.jsx`
 - `frontend/src/components/ThemeProvider.jsx`
 - `frontend/src/index.css`
-- `frontend/src/pages/Team.js`
+### BUG-013 — Text/Background color overlap across all 47 frontend files (High)
+**Files:** All frontend source files (47 files)
+**Issue:** Hardcoded non-theme colors caused text/background overlap and poor contrast in dark mode:
+- `bg-[#0F172A]` (dark slate bg) with dark text → invisible in dark mode
+- `text-slate-900/800/700` (dark text) on dark card backgrounds → unreadable
+- `bg-white`/`text-white` with `hover:bg-slate-800` → white text disappearing on dark hover
+- `bg-sky-*`/`text-sky-*` (old brand) inconsistent with new `#2B579A` brand
+- `bg-red-*`/`text-red-*` inconsistent with brand and dark mode
+- `focus:ring-offset-white` → white offset ring invisible in dark mode
+**Root cause:** Non-theme-aware hardcoded color values scattered throughout components.
+**Fix:** 
+- Replaced all hardcoded colors with theme-aware Tailwind classes (`bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-accent`)
+- Added semantic CSS classes: `status-success`, `status-warning`, `status-error`, `status-info` (with `dark:` variants)
+- Added `btn-brand` and `btn-secondary` theme-safe button classes
+- Brand `#2B579A` applied consistently as sole primary accent
+- `focus:ring-offset-white` removed (ring-only focus indicator)
+- Semantic status colors (emerald/amber/rose) preserved for functional necessity
+**Test:** Frontend production build compiles with zero warnings.

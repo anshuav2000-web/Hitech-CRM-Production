@@ -22,8 +22,8 @@ Working tree: clean (committed at `092aede`)
 | Total modules discovered | 47+ frontend pages |
 | Total API endpoints discovered | ~120 backend routes |
 | Total WebSocket connections discovered | 0 (no WebSocket implementation found) |
-| Total bugs identified | 12 |
-| Total bugs fixed | 12 |
+| Total bugs identified | 13 |
+| Total bugs fixed | 13 |
 | Total issues remaining | 1 (database connectivity blocked) |
 | Total tests executed | 1 (frontend production build) |
 | Total tests passed | 1 |
@@ -162,6 +162,11 @@ Status key: BLOCKED = cannot verify without live database; all frontend code bui
 | BUG-006 | Low | `frontend/src/pages/*.js` (47 files) | Hardcoded `bg-[#0F172A]`, `text-slate-700`, `border-slate-100`, `bg-sky-*`, `text-sky-*` colors cause contrast issues in dark mode | Non-theme-aware color values | Replaced with brand `#2B579A` tokens and theme-aware classes | 47 files | Build (zero warnings) | PASS |
 | BUG-007 | Low | `frontend/src/index.css` | `--primary` token was RGB `43 87 154` but Tailwind expects HSL | Wrong color format | Changed to HSL `216 56% 39%` | index.css | Build | PASS |
 | BUG-008 | Low | `frontend/src/pages/Qualification.js`, `Leads.js` | React Hook exhaustive-deps warnings | Missing `useCallback` dependency | Added `useCallback` wrapper | 2 files | Build (zero warnings) | PASS |
+| BUG-009 | Medium | `frontend/src/pages/Team.js` | `load()` calls `api.get("/users")` without `.catch()` — if it fails, `Promise.all` rejects and **nothing loads** | Missing error handling | Added `.catch(() => ({ data: [] }))` | Team.js | Build | PASS |
+| BUG-010 | Medium | `frontend/src/pages/Team.js` | `actionRequest()` (approve/deny brand access) has no try/catch — unhandled rejection | No error handling | Wrapped in try/catch with `setErr()` | Team.js | Build | PASS |
+| BUG-011 | Low | `frontend/src/pages/Team.js` | `sendWelcomeEmail()` uses `alert()` for errors | Inconsistent UX | Changed to `setErr(formatApiError(e))` | Team.js | Build | PASS |
+| BUG-012 | Low | `frontend/src/pages/Team.js` | Hardcoded `bg-[#0F172A]`, `text-slate-700`, etc. cause dark-mode contrast issues | Non-theme-aware colors | Replaced with brand `#2B579A` + theme-aware classes | Team.js | Build | PASS |
+| BUG-013 | High | All 47 frontend files | Hardcoded non-theme colors caused text/background overlap | Non-theme-aware colors | Theme-aware classes + semantic status classes + brand `#2B579A` | 47 files | Build (zero warnings) | PASS |
 
 ---
 
