@@ -19,6 +19,7 @@ Status values: PASS / FAIL / BLOCKED / NOT APPLICABLE. Untested connections are 
 - `frontend/src/components/layout/Header.jsx` — theme toggle + accessible user/profile menu.
 - `frontend/src/pages/Dashboard.js` — premium glass KPI cards, dark-mode text, sticky header.
 - `frontend/src/pages/Login.js` — premium glassmorphism login with dark mode.
+- Design system migrated to sole primary brand `#2B579A` (tints: bg `#EEF3FA`/border `#C9D8EC`, darker `#234A7E`/active `#1E4074`); semantic status colors (emerald/amber/rose) preserved.
 
 ## Repository
 - Branch: `feat/pro-crm-overhaul` (backup: `backup/before-crm-upgrade`)

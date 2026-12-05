@@ -548,6 +548,7 @@ Database: NOT modified; no migrations executed; no production records touched.
 - Completed: dark mode design tokens + ThemeProvider persistence + header theme toggle.
 - Completed: premium Dashboard (glass KPI cards, sticky header, dark text).
 - Completed: premium Login page (glassmorphism, dark mode).
+- Completed: brand color migration — `#2B579A` as sole primary accent across design tokens, buttons, sidebar active states, links, focus rings, charts, badges, KPI cards, and all 47 source files; semantic status colors preserved.
 - Pending: remaining page-by-page premium UI (Leads, Quotations, Pipeline, Kanban, forms).
 - Pending: active SSH tunnel/working DATABASE_URL to runtime-test backend/API.
 - Pending: Playwright E2E tests, lint/type-check/build, Coolify deployment.
