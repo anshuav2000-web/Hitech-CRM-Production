@@ -22,8 +22,8 @@ Working tree: clean (committed at `092aede`)
 | Total modules discovered | 47+ frontend pages |
 | Total API endpoints discovered | ~120 backend routes |
 | Total WebSocket connections discovered | 0 (no WebSocket implementation found) |
-| Total bugs identified | 8 |
-| Total bugs fixed | 8 |
+| Total bugs identified | 12 |
+| Total bugs fixed | 12 |
 | Total issues remaining | 1 (database connectivity blocked) |
 | Total tests executed | 1 (frontend production build) |
 | Total tests passed | 1 |

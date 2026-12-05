@@ -4,8 +4,8 @@ Branch: `feat/pro-crm-overhaul`
 Commit: `092aede`
 
 ## Summary
-- Total bugs identified: 8
-- Total bugs fixed: 8
+- Total bugs identified: 12
+- Total bugs fixed: 12
 - Total remaining: 0 (all source-level bugs fixed; 1 infrastructure issue documented in AUDIT_REPORT.md)
 
 ---
@@ -68,9 +68,41 @@ Commit: `092aede`
 **Fix:** Wrapped callback definitions in `useCallback` with correct dependency arrays.
 **Test:** Frontend production build compiles with zero warnings.
 
+### BUG-009 — Team.js /users load has no error handling (Medium)
+**File:** `frontend/src/pages/Team.js:63-73`
+**Issue:** `load()` calls `api.get("/users")` without `.catch()`. If the users API fails, `Promise.all` rejects and the `.then` never runs — **users, roles, and requests all stay empty**, so the /team page shows nothing.
+**Root cause:** Missing error handling on the first `Promise.all` item (the other two calls had `.catch()`).
+**Fix:** Added `.catch(() => ({ data: [] }))` to the `/users` API call.
+**Test:** Frontend production build compiles successfully.
+
+### BUG-010 — Team.js actionRequest has no try/catch (Medium)
+**File:** `frontend/src/pages/Team.js:167-170`
+**Issue:** `actionRequest()` (approve/deny brand access) calls `api.patch()` without try/catch — an API failure causes an unhandled promise rejection.
+**Root cause:** No error handling on brand access request action.
+**Fix:** Wrapped in try/catch with `setErr(formatApiError(e))` so the error shows in the page's error banner.
+**Test:** Frontend production build compiles successfully.
+
+### BUG-011 — Team.js sendWelcomeEmail uses alert() (Low)
+**File:** `frontend/src/pages/Team.js:122-129`
+**Issue:** `sendWelcomeEmail()` uses `alert()` for errors instead of the page's `setErr` state, producing inconsistent UX and a browser dialog.
+**Root cause:** Inconsistent error display pattern.
+**Fix:** Changed to `setErr(formatApiError(e))` matching the rest of the page.
+**Test:** Frontend production build compiles successfully.
+
+### BUG-012 — Team.js hardcoded non-theme colors (Low)
+**File:** `frontend/src/pages/Team.js`
+**Issue:** Hardcoded `bg-[#0F172A]`, `text-slate-700`, `border-slate-100`, `text-slate-800` cause contrast/overlap issues in dark mode and inconsistent branding.
+**Root cause:** Non-theme-aware color values.
+**Fix:** Replaced with brand `#2B579A` tokens and theme-aware classes (`bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`).
+**Test:** Frontend production build compiles with zero warnings.
+
 ---
 
-## Files Changed in Bug Fixes
+| BUG-009 | Medium | `frontend/src/pages/Team.js` | `load()` calls `api.get("/users")` without `.catch()` — if it fails, `Promise.all` rejects and **nothing loads** (users, roles, requests all stay empty) | Missing error handling on first Promise.all item | Added `.catch(() => ({ data: [] }))` to `/users` call | Team.js | Build | PASS |
+| BUG-010 | Medium | `frontend/src/pages/Team.js` | `actionRequest()` (approve/deny brand access) has no try/catch — unhandled rejection on API failure | No error handling | Wrapped in try/catch with `setErr(formatApiError(e))` | Team.js | Build | PASS |
+| BUG-011 | Low | `frontend/src/pages/Team.js` | `sendWelcomeEmail()` uses `alert()` for errors instead of page error state | Inconsistent UX | Changed to `setErr(formatApiError(e))` | Team.js | Build | PASS |
+| BUG-012 | Low | `frontend/src/pages/Team.js` | Hardcoded `bg-[#0F172A]`, `text-slate-700`, `border-slate-100`, `text-slate-800` cause dark-mode contrast issues | Non-theme-aware colors | Replaced with brand `#2B579A` and theme-aware classes | Team.js | Build | PASS |
+
 - `frontend/src/pages/GenericModulePage.jsx`
 - `frontend/src/pages/Calendar.js`
 - `frontend/src/pages/CustomerPortal.js`
@@ -82,3 +114,4 @@ Commit: `092aede`
 - `frontend/src/components/layout/Header.jsx`
 - `frontend/src/components/ThemeProvider.jsx`
 - `frontend/src/index.css`
+- `frontend/src/pages/Team.js`
