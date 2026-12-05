@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import DashboardGrid from "@/components/dashboard/DashboardGrid";
 import { useDashboardLayout } from "@/components/dashboard/hooks/useDashboardLayout";
-import { Plus, Users, Target, Trophy, TrendingUp, ArrowUpRight } from "lucide-react";
+import { Plus, Users, Target, Trophy, TrendingUp, ArrowUpRight, Mail, Clock, Users as UsersIcon } from "lucide-react";
 import { StageBadge, SourceBadge } from "@/components/badges";
 
 function greet() {
@@ -24,30 +24,30 @@ function formatINR(value) {
 
 function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" }) {
   const colorMap = {
-    sky: { bg: "bg-sky-50", border: "border-sky-100", iconBg: "bg-sky-100", iconColor: "text-sky-600", text: "text-sky-700", trend: "text-emerald-600" },
-    indigo: { bg: "bg-indigo-50", border: "border-indigo-100", iconBg: "bg-indigo-100", iconColor: "text-indigo-600", text: "text-indigo-700", trend: "text-emerald-600" },
-    emerald: { bg: "bg-emerald-50", border: "border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-emerald-700", trend: "text-emerald-600" },
-    amber: { bg: "bg-amber-50", border: "border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-emerald-600" },
-    rose: { bg: "bg-rose-50", border: "border-rose-100", iconBg: "bg-rose-100", iconColor: "text-rose-600", text: "text-rose-700", trend: "text-rose-600" },
+    sky: { bg: "bg-sky-50 border-sky-100", iconBg: "bg-sky-100", iconColor: "text-sky-600", text: "text-sky-700", trend: "text-emerald-600", border: "border" },
+    indigo: { bg: "bg-indigo-50 border-indigo-100", iconBg: "bg-indigo-100", iconColor: "text-indigo-600", text: "text-indigo-700", trend: "text-emerald-600", border: "border" },
+    emerald: { bg: "bg-emerald-50 border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-emerald-700", trend: "text-emerald-600", border: "border" },
+    amber: { bg: "bg-amber-50 border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-rose-600", border: "border" },
+    rose: { bg: "bg-rose-50 border-rose-100", iconBg: "bg-rose-100", iconColor: "text-rose-600", text: "text-rose-700", trend: "text-rose-600", border: "border" },
   };
   const c = colorMap[color] || colorMap.sky;
 
   return (
-    <div className={`${c.bg} ${c.border} border rounded-xl p-5 shadow-xs transition-all duration-200 hover:shadow-sm hover:border-sky-200`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className={`${c.bg} ${c.border} ${c.border} rounded-xl p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-sky-300/60 glass-card`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">{label}</p>
-          <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-slate-900">{value}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">{label}</p>
+          <p className="font-display text-2xl lg:text-3xl font-black tracking-tight text-slate-900 dark:text-white">{value}</p>
           {trend !== undefined && (
             <div className="flex items-center gap-1 mt-2">
               <span className={`text-xs font-bold ${trend >= 0 ? c.trend : 'text-rose-600'}`}>
                 {trend >= 0 ? '▲' : '▼'} {Math.abs(trend)}%
               </span>
-              <span className="text-xs text-slate-500">{trendLabel}</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">{trendLabel}</span>
             </div>
           )}
         </div>
-        <div className={`w-10 h-10 rounded-lg ${c.iconBg} flex items-center justify-center shrink-0`}>
+        <div className={`w-10 h-10 rounded-xl ${c.iconBg} flex items-center justify-center shrink-0 shadow-sm`}>
           <Icon className={`w-5 h-5 ${c.iconColor}`} />
         </div>
       </div>
@@ -67,7 +67,7 @@ function QuickActionButton({ label, icon: Icon, onClick, color = "sky", testid }
       type="button"
       onClick={onClick}
       data-testid={testid}
-      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all duration-200 ${colorMap[color] || colorMap.sky}`}
+      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shadow-sm transition-all duration-300 ${colorMap[color] || colorMap.sky}`}
     >
       <Icon className="w-4 h-4" />
       {label}
@@ -92,8 +92,8 @@ export default function Dashboard() {
     if (loadError) {
       return (
         <div className="p-12 text-center" data-testid="dashboard-error">
-          <div className="text-sm font-bold text-slate-900 mb-2">Could not load your dashboard</div>
-          <div className="text-xs text-slate-500 mb-4">
+          <div className="text-sm font-bold text-slate-900 dark:text-white mb-2">Could not load your dashboard</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400 mb-4">
             The backend did not respond. Check that the API is running, then reload.
           </div>
           <button
@@ -107,7 +107,7 @@ export default function Dashboard() {
       );
     }
     return (
-      <div className="p-12 text-slate-500 text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
+      <div className="p-12 text-slate-500 dark:text-slate-400 text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
         <div className="w-5 h-5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
         <span>Loading Console Workspace…</span>
       </div>
@@ -124,16 +124,20 @@ export default function Dashboard() {
   const inPipeline = Math.max(0, totalLeads - won - lost);
   const conversionRate = totalLeads > 0 ? ((won / totalLeads) * 100).toFixed(1) : "0";
 
+  const recentActivities = summary.recent_activities || [];
+  const topQuotes = summary.top_quotations || [];
+
   return (
     <div
-      className="p-6 lg:p-8 max-w-[1600px] mx-auto space-y-8 bg-white min-h-screen text-slate-900"
+      className="p-6 lg:p-8 max-w-[1700px] mx-auto space-y-8 min-h-screen text-slate-900 dark:text-slate-100"
       data-testid="dashboard-page"
+      style={{ background: "hsl(var(--background))" }}
     >
       {/* Header Section */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[hsl(var(--border))] pb-6 bg-[hsl(var(--card))] shadow-sm sticky top-16 z-10 rounded-xl border">
         <div>
-          <div className="flex items-center gap-3 text-xs text-sky-700 font-bold uppercase tracking-widest mb-2">
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200">
+          <div className="flex items-center gap-3 text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-widest mb-2">
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">
               <span className="w-1.5 h-1.5 rounded-full bg-sky-600 animate-ping" />
               Live System Workspace
             </span>
@@ -147,10 +151,10 @@ export default function Dashboard() {
               })}
             </span>
           </div>
-          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+          <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Good {greet()}, {user?.name?.split(" ")[0]}.
           </h1>
-          <p className="text-sm text-slate-600 mt-1 max-w-xl">
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
             Real-time pipeline overview, active quotes, project performance, and operations.
           </p>
         </div>
@@ -172,7 +176,7 @@ export default function Dashboard() {
           />
           <QuickActionButton
             label="Add Customer"
-            icon={Users}
+            icon={UsersIcon}
             onClick={() => window.location.href = "/customers"}
             color="slate"
             testid="dashboard-add-customer"
