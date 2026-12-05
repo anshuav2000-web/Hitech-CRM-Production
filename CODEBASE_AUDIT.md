@@ -5,8 +5,20 @@ Database: not reachable (no active tunnel). Backend runtime/API behavior therefo
 Status values: PASS / FAIL / BLOCKED / NOT APPLICABLE. Untested connections are BLOCKED, never PASS.
 
 ## Build verification (frontend)
-- `npm run build`: Compiled with warnings (2 exhaustive-deps warnings fixed in Leads.js, Qualification.js).
-- No TypeScript strict check configured for CRA; ESLint warnings only.
+- `npm run build`: Compiled successfully with zero warnings.
+
+## Pages repaired (premium UI)
+| Page | UI | API | Database | Buttons | Forms | Tests | Status |
+|---|---|---|---|---|---|---|---|
+| Login | PASS | BLOCKED | BLOCKED | PASS | PASS | BLOCKED | BLOCKED |
+| Dashboard | PASS | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED | BLOCKED |
+
+## Changes in this sprint
+- `frontend/src/components/ThemeProvider.jsx` — light/dark persistence + system preference.
+- `frontend/src/index.css` — dark-mode design tokens, theme-aware `.glass`/`.card`/`.input` classes.
+- `frontend/src/components/layout/Header.jsx` — theme toggle + accessible user/profile menu.
+- `frontend/src/pages/Dashboard.js` — premium glass KPI cards, dark-mode text, sticky header.
+- `frontend/src/pages/Login.js` — premium glassmorphism login with dark mode.
 
 ## Repository
 - Branch: `feat/pro-crm-overhaul` (backup: `backup/before-crm-upgrade`)

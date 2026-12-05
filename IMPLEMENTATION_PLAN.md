@@ -540,3 +540,15 @@ business seed data: 3 customers (Taj, Marriott, ITC), 3 projects, 3 tasks, 2 con
 - Pending: full page-by-page UI/UX overhaul, tests, lint/type-check/build, deployment.
 - Blocked: Supabase connectivity verification (tunnel to 127.0.0.1:15432 not active).
 Database: NOT modified; no migrations executed; no production records touched.
+
+## UI/UX repair sprint progress (feat/pro-crm-overhaul)
+- Completed: repo inspection; branches created; frontend production build passes zero warnings.
+- Completed: React Hook exhaustive-deps warnings fixed in Leads.js + Qualification.js.
+- Completed: CODEBASE_AUDIT.md + PROJECT_MAP.md + AUDIT.md docs.
+- Completed: dark mode design tokens + ThemeProvider persistence + header theme toggle.
+- Completed: premium Dashboard (glass KPI cards, sticky header, dark text).
+- Completed: premium Login page (glassmorphism, dark mode).
+- Pending: remaining page-by-page premium UI (Leads, Quotations, Pipeline, Kanban, forms).
+- Pending: active SSH tunnel/working DATABASE_URL to runtime-test backend/API.
+- Pending: Playwright E2E tests, lint/type-check/build, Coolify deployment.
+- Blocked: Supabase connectivity verification (tunnel to 127.0.0.1:15432 not active).
