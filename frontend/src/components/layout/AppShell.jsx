@@ -11,7 +11,7 @@ export default function AppShell() {
   const { resolvedTheme } = useTheme();
 
   return (
-    <div className="min-h-screen flex bg-background text-foreground relative selection:bg-sky-500/20 selection:text-sky-300 grain">
+    <div       className="min-h-screen flex bg-background text-foreground relative selection:bg-[#2B579A]/20 selection:text-[#2B579A] grain">
       <EventProductionBackground />
 
       <div className="hidden lg:block sticky top-0 h-screen z-20">

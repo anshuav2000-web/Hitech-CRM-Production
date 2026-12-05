@@ -14,7 +14,7 @@ export const FALLBACK_STAGES = [
   // Initiation
   { key: "new", label: "New Lead", accent: "bg-blue-500", group: "Initiation" },
   { key: "assigned", label: "Assigned", accent: "bg-indigo-500", group: "Initiation" },
-  { key: "contact_attempted", label: "Contact Attempted", accent: "bg-sky-500", group: "Initiation" },
+  { key: "contact_attempted", label: "Contact Attempted", accent: "bg-[#EEF3FA]0", group: "Initiation" },
   { key: "contacted", label: "Contacted", accent: "bg-emerald-500", group: "Initiation" },
   { key: "not_contacted", label: "Not Contacted", accent: "bg-slate-400", group: "Initiation" },
   { key: "call_back_later", label: "Call Back Later", accent: "bg-amber-400", group: "Initiation" },
@@ -26,7 +26,7 @@ export const FALLBACK_STAGES = [
   { key: "forward_to_design", label: "Forward to Design", accent: "bg-rose-500", group: "Qualification" },
   { key: "drawing", label: "CAD Drawing", accent: "bg-rose-600", group: "Qualification" },
   // Quotation Flow
-  { key: "boq_creation", label: "BOQ Creation", accent: "bg-sky-600", group: "Quotation Flow" },
+  { key: "boq_creation", label: "BOQ Creation", accent: "bg-[#2B579A]", group: "Quotation Flow" },
   { key: "send_boq_design", label: "Send BOQ & Design", accent: "bg-blue-600", group: "Quotation Flow" },
   { key: "boq_finalized", label: "BOQ Finalized", accent: "bg-indigo-600", group: "Quotation Flow" },
   { key: "convert_to_quotation", label: "Convert to Quotation", accent: "bg-purple-600", group: "Quotation Flow" },
@@ -55,7 +55,7 @@ export const FALLBACK_LOST_KEY = "lost_lead";
 
 /** Tailwind classes need to exist statically, so accents are looked up, not built. */
 const ACCENT_BY_COLOR = {
-  slate: "bg-slate-400", blue: "bg-blue-500", sky: "bg-sky-500", emerald: "bg-emerald-500",
+  slate: "bg-slate-400", blue: "bg-blue-500", sky: "bg-[#EEF3FA]0", emerald: "bg-emerald-500",
   teal: "bg-teal-500", amber: "bg-amber-400", orange: "bg-orange-500", rose: "bg-rose-500",
   purple: "bg-purple-500", indigo: "bg-indigo-500", red: "bg-red-600",
 };
@@ -63,7 +63,7 @@ const ACCENT_BY_COLOR = {
 /** Pill tint pairs used by badges across the app. */
 const TINT_BY_COLOR = {
   slate: "bg-slate-50 text-slate-700 border-slate-200",
-  sky: "bg-sky-50 text-sky-700 border-sky-200",
+  sky: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
   blue: "bg-blue-50 text-blue-700 border-blue-200",
   emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
   teal: "bg-teal-50 text-teal-700 border-teal-200",

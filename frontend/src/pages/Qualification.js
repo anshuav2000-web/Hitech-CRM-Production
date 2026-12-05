@@ -83,7 +83,7 @@ export default function Qualification() {
       case "warm":
         return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200"><Thermometer className="w-3.5 h-3.5" /> Warm Lead</span>;
       case "cold":
-        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200"><Snowflake className="w-3.5 h-3.5" /> Cold Lead</span>;
+        return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-[#EEF3FA] text-[#234A7E] border border-[#C9D8EC]"><Snowflake className="w-3.5 h-3.5" /> Cold Lead</span>;
       case "qualified":
         return <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><ShieldCheck className="w-3.5 h-3.5" /> Qualified</span>;
       default:
@@ -96,13 +96,13 @@ export default function Qualification() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-sky-700 font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise Sales Automation</span>
             <span>/</span>
             <span className="text-slate-900">Lead Qualification</span>
           </div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <ShieldCheck className="w-8 h-8 text-sky-600" />
+            <ShieldCheck className="w-8 h-8 text-[#2B579A]" />
             BANT Qualification Scorecard
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -124,7 +124,7 @@ export default function Qualification() {
                 <select
                   value={selectedLeadId}
                   onChange={handleLeadChange}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-semibold"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-semibold"
                 >
                   {leads.map((l) => (
                     <option key={l.id} value={l.id}>{l.name} • {l.company || "Direct Enquiry"}</option>
@@ -134,7 +134,7 @@ export default function Qualification() {
 
               <form onSubmit={handleQualifySubmit} className="space-y-6 border-t border-slate-200 pt-6">
                 <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Calculator className="w-5 h-5 text-sky-600" /> Calculate BANT Matrix
+                  <Calculator className="w-5 h-5 text-[#2B579A]" /> Calculate BANT Matrix
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -144,7 +144,7 @@ export default function Qualification() {
                     <select
                       value={bant.budget}
                       onChange={(e) => setBant({ ...bant, budget: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="high">High Allocation (Premium L-Acoustics/DiGiCo level)</option>
                       <option value="medium">Medium Allocation (RCF level)</option>
@@ -159,7 +159,7 @@ export default function Qualification() {
                     <select
                       value={bant.authority}
                       onChange={(e) => setBant({ ...bant, authority: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="decision_maker">Direct Decision Maker (Owner/Director/Purchasing Head)</option>
                       <option value="influencer">Technical Consultant / Sound Engineer (Highly influential)</option>
@@ -174,7 +174,7 @@ export default function Qualification() {
                     <select
                       value={bant.need}
                       onChange={(e) => setBant({ ...bant, need: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="urgent">Critical/Urgent (Major upcoming concert/arena launch)</option>
                       <option value="high">High (Club/Theatre installation upgrade)</option>
@@ -190,7 +190,7 @@ export default function Qualification() {
                     <select
                       value={bant.timeline}
                       onChange={(e) => setBant({ ...bant, timeline: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="immediate">Immediate (Within 2 weeks)</option>
                       <option value="1_month">Near Term (Within 1 Month)</option>
@@ -206,7 +206,7 @@ export default function Qualification() {
                     <select
                       value={bant.product_fit}
                       onChange={(e) => setBant({ ...bant, product_fit: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="excellent">Excellent Fit (Demanding premium European gear)</option>
                       <option value="good">Good Fit (Standard AV installations)</option>
@@ -221,7 +221,7 @@ export default function Qualification() {
                     <select
                       value={bant.business_size}
                       onChange={(e) => setBant({ ...bant, business_size: e.target.value })}
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                     >
                       <option value="enterprise">National Touring / Large-scale Rental OEM</option>
                       <option value="mid_market">Mid-market Club / Premium Auditorium</option>
@@ -238,7 +238,7 @@ export default function Qualification() {
                     id="decision_maker"
                     checked={bant.decision_maker}
                     onChange={(e) => setBant({ ...bant, decision_maker: e.target.checked })}
-                    className="w-4 h-4 text-sky-600 focus:ring-sky-500 border-slate-300 rounded"
+                    className="w-4 h-4 text-[#2B579A] focus:ring-[#2B579A]/20 border-slate-300 rounded"
                   />
                   <label htmlFor="decision_maker" className="text-sm font-semibold text-slate-700 cursor-pointer">
                     Confirm directly communicating with a verified budget owner / decision authority
@@ -249,7 +249,7 @@ export default function Qualification() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <Sparkles className="w-4 h-4 animate-spin-slow" /> {submitting ? "Calculating..." : "Compute score & classify"}
                   </button>
@@ -261,8 +261,8 @@ export default function Qualification() {
           {/* Right Column: Calculations & History */}
           <div className="space-y-6">
             <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
-              <h3 className="font-display text-lg font-bold flex items-center gap-2 text-sky-400">
-                <ShieldCheck className="w-5 h-5 text-sky-400" /> Lead Qualification Status
+              <h3 className="font-display text-lg font-bold flex items-center gap-2 text-[#6E9FCC]">
+                <ShieldCheck className="w-5 h-5 text-[#6E9FCC]" /> Lead Qualification Status
               </h3>
 
               {qualifications.length === 0 ? (
@@ -274,7 +274,7 @@ export default function Qualification() {
                   {/* Score circle */}
                   <div className="flex flex-col items-center justify-center p-4 border border-slate-800 rounded-2xl bg-slate-950">
                     <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">Qualification Score</span>
-                    <span className="text-5xl font-extrabold text-white mt-2 font-mono">{qualifications[0].score}<span className="text-sm text-sky-400">/100</span></span>
+                    <span className="text-5xl font-extrabold text-white mt-2 font-mono">{qualifications[0].score}<span className="text-sm text-[#6E9FCC]">/100</span></span>
                     <div className="mt-4">{getClassificationBadge(qualifications[0].classification)}</div>
                   </div>
 

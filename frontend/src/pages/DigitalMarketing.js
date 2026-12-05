@@ -122,7 +122,7 @@ export default function DigitalMarketing() {
         <div>
           <div className="label-eyebrow mb-2">Growth & Customer Acquisition</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Megaphone className="w-8 h-8 text-sky-600" /> Digital Marketing & Meta Ad Campaigns
+            <Megaphone className="w-8 h-8 text-[#2B579A]" /> Digital Marketing & Meta Ad Campaigns
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             Track concert launch campaigns, SEO funnels, and Meta Facebook & Instagram lead ad performance.
@@ -133,7 +133,7 @@ export default function DigitalMarketing() {
           <button
             onClick={() => setShowForm(true)}
             data-testid="marketing-add-btn"
-            className="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Create Campaign
           </button>
@@ -173,7 +173,7 @@ export default function DigitalMarketing() {
               <button
                 onClick={connectAndSyncMeta}
                 disabled={metaLoading}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#1E4074] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] transition-all cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${metaLoading ? "animate-spin" : ""}`} /> Sync Meta Ads
               </button>
@@ -203,7 +203,7 @@ export default function DigitalMarketing() {
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
             <span>Total Ad Budget</span>
-            <DollarSign className="w-4 h-4 text-sky-600" />
+            <DollarSign className="w-4 h-4 text-[#2B579A]" />
           </div>
           <div className="font-display text-2xl lg:text-3xl font-black text-slate-900">
             ₹{totalBudget.toLocaleString("en-IN")}
@@ -250,7 +250,7 @@ export default function DigitalMarketing() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search campaigns..."
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B579A]"
           />
         </div>
         <span className="text-xs text-slate-500 font-bold">Showing {filteredItems.length} active campaigns</span>
@@ -262,7 +262,7 @@ export default function DigitalMarketing() {
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-sky-600" /> Launch Marketing Campaign
+                <Sparkles className="w-5 h-5 text-[#2B579A]" /> Launch Marketing Campaign
               </h3>
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
@@ -270,19 +270,19 @@ export default function DigitalMarketing() {
             <form onSubmit={submit} className="space-y-3">
               <div>
                 <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Campaign Name *</label>
-                <input required type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Meta Ads: L-Acoustics K3 Touring Campaign" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-sky-500" />
+                <input required type="text" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="e.g. Meta Ads: L-Acoustics K3 Touring Campaign" className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Type</label>
-                  <select value={form.type} onChange={(e) => update("type", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500">
+                  <select value={form.type} onChange={(e) => update("type", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
                     {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Status</label>
-                  <select value={form.status} onChange={(e) => update("status", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500">
+                  <select value={form.status} onChange={(e) => update("status", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]">
                     {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
@@ -291,28 +291,28 @@ export default function DigitalMarketing() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Budget (INR)</label>
-                  <input type="number" value={form.budget} onChange={(e) => update("budget", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-sky-500" />
+                  <input type="number" value={form.budget} onChange={(e) => update("budget", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Amount Spent (INR)</label>
-                  <input type="number" value={form.spent} onChange={(e) => update("spent", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-sky-500" />
+                  <input type="number" value={form.spent} onChange={(e) => update("spent", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Leads Generated</label>
-                  <input type="number" value={form.leads} onChange={(e) => update("leads", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-sky-500" />
+                  <input type="number" value={form.leads} onChange={(e) => update("leads", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
                 <div>
                   <label className="text-xs font-bold uppercase text-slate-700 block mb-1">Conversions</label>
-                  <input type="number" value={form.conversions} onChange={(e) => update("conversions", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-sky-500" />
+                  <input type="number" value={form.conversions} onChange={(e) => update("conversions", e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 font-medium focus:outline-none focus:border-[#2B579A]" />
                 </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
                 <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
-                <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500">Save Campaign</button>
+                <button type="submit" className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]">Save Campaign</button>
               </div>
             </form>
           </div>
@@ -344,7 +344,7 @@ export default function DigitalMarketing() {
                   <tr key={m.id} className="hover:bg-slate-50 transition-colors group">
                     <td className="px-6 py-4 font-bold text-slate-900">{m.name}</td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-sky-50 text-sky-700 border border-sky-200">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-[#EEF3FA] text-[#234A7E] border border-[#C9D8EC]">
                         {m.type || "ads"}
                       </span>
                     </td>
@@ -377,7 +377,7 @@ function StatusBadge({ status }) {
     draft: "bg-slate-100 text-slate-700 border-slate-200",
     active: "bg-emerald-50 text-emerald-700 border-emerald-200",
     paused: "bg-amber-50 text-amber-700 border-amber-200",
-    completed: "bg-sky-50 text-sky-700 border-sky-200",
+    completed: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
   };
   return (
     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border capitalize ${map[status] || map.draft}`}>

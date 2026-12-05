@@ -76,7 +76,7 @@ export default function StageTimeline({ leadId, leadName, stageLabels, onClose }
               {history.map((h, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <div className="flex flex-col items-center shrink-0 pt-1">
-                    <div className="w-2.5 h-2.5 rounded-full bg-sky-600" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#2B579A]" />
                     {i < history.length - 1 && <div className="w-px flex-1 min-h-[24px] bg-slate-200 mt-1" />}
                   </div>
                   <div className="flex-1 pb-1">

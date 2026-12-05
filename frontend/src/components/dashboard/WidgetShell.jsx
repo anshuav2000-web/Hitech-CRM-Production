@@ -27,7 +27,7 @@ export default function WidgetShell({
     >
       <header className="flex items-center gap-2 px-5 py-3 border-b border-slate-100">
         {Icon ? (
-          <span className="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shrink-0">
+          <span className="w-7 h-7 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A] shrink-0">
             <Icon className="w-3.5 h-3.5" />
           </span>
         ) : null}
@@ -44,7 +44,7 @@ export default function WidgetShell({
               onClick={() => onResize(!large)}
               title={large ? "Collapse height" : "Expand height"}
               aria-label={large ? `Collapse ${title}` : `Expand ${title}`}
-              className="w-6 h-6 rounded-md text-slate-400 hover:text-sky-600 hover:bg-sky-50 flex items-center justify-center transition-colors focus-ring"
+              className="w-6 h-6 rounded-md text-slate-400 hover:text-[#2B579A] hover:bg-[#EEF3FA] flex items-center justify-center transition-colors focus-ring"
             >
               {large ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             </button>
@@ -77,7 +77,7 @@ export function ReorderButtons({ onMoveUp, onMoveDown, label }) {
         type="button"
         onClick={onMoveUp}
         aria-label={`Move ${label} up`}
-        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30 focus-ring"
+        className="w-5 h-5 text-[10px] font-bold hover:text-[#2B579A] disabled:opacity-30 focus-ring"
         disabled={!onMoveUp}
       >
         ▲
@@ -86,7 +86,7 @@ export function ReorderButtons({ onMoveUp, onMoveDown, label }) {
         type="button"
         onClick={onMoveDown}
         aria-label={`Move ${label} down`}
-        className="w-5 h-5 text-[10px] font-bold hover:text-sky-600 disabled:opacity-30 focus-ring"
+        className="w-5 h-5 text-[10px] font-bold hover:text-[#2B579A] disabled:opacity-30 focus-ring"
         disabled={!onMoveDown}
       >
         ▼

@@ -27,7 +27,7 @@ export default function PipelineByStageWidget({ stats }) {
         </div>
         <Link
           to="/pipeline"
-          className="text-xs text-sky-600 hover:text-sky-700 font-bold flex items-center gap-1 transition-colors"
+          className="text-xs text-[#2B579A] hover:text-[#234A7E] font-bold flex items-center gap-1 transition-colors"
           data-testid="link-pipeline"
         >
           Open Board <ArrowUpRight className="w-3.5 h-3.5" />

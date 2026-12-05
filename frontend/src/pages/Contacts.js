@@ -50,7 +50,7 @@ export default function Contacts() {
       {notice && (
         <div
           data-testid="contacts-generated-email"
-          className="mb-4 rounded-md border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900"
+          className="mb-4 rounded-md border border-[#C9D8EC] bg-[#EEF3FA] px-4 py-3 text-sm text-[#1E4074]"
         >
           {notice}
         </div>

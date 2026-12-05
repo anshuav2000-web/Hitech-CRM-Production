@@ -25,7 +25,7 @@ export default function LeadsInflowWidget({ stats }) {
         </div>
         <Link
           to="/leads"
-          className="text-xs text-sky-600 hover:text-sky-700 flex items-center gap-1 font-bold transition-colors"
+          className="text-xs text-[#2B579A] hover:text-[#234A7E] flex items-center gap-1 font-bold transition-colors"
         >
           View All Leads <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>

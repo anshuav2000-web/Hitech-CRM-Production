@@ -63,13 +63,13 @@ export default function GenericModulePage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-sky-700 font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise ERP</span>
             <span>/</span>
             <span className="text-slate-900">{moduleName}</span>
           </div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <FolderKanban className="w-8 h-8 text-sky-600" />
+            <FolderKanban className="w-8 h-8 text-[#2B579A]" />
             {moduleName} Management
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -79,7 +79,7 @@ export default function GenericModulePage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add {moduleName.slice(0, -1) || moduleName}
           </button>
@@ -95,7 +95,7 @@ export default function GenericModulePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${moduleName.toLowerCase()}...`}
-            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-all font-medium"
+            className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#2B579A] transition-all font-medium"
           />
         </div>
         <span className="text-xs text-slate-500 font-semibold">Showing {filtered.length} records</span>
@@ -107,7 +107,7 @@ export default function GenericModulePage() {
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-sky-600" /> Create New {moduleName.slice(0, -1) || moduleName}
+                <Sparkles className="w-5 h-5 text-[#2B579A]" /> Create New {moduleName.slice(0, -1) || moduleName}
               </h3>
               <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
@@ -120,7 +120,7 @@ export default function GenericModulePage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="Enter title..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                 />
               </div>
               <div>
@@ -130,7 +130,7 @@ export default function GenericModulePage() {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Add notes or details..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -139,7 +139,7 @@ export default function GenericModulePage() {
                   <select
                     value={form.status}
                     onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     <option value="active">Active</option>
                     <option value="pending">Pending</option>
@@ -151,7 +151,7 @@ export default function GenericModulePage() {
                   <select
                     value={form.priority}
                     onChange={(e) => setForm({ ...form, priority: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -169,7 +169,7 @@ export default function GenericModulePage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500"
+                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A]"
                 >
                   Save Record
                 </button>
@@ -185,7 +185,7 @@ export default function GenericModulePage() {
           <div className="p-12 text-center text-slate-500 text-sm font-medium">Loading records...</div>
         ) : filtered.length === 0 ? (
           <div className="p-16 text-center space-y-3">
-            <AlertCircle className="w-10 h-10 text-sky-600 mx-auto opacity-70" />
+            <AlertCircle className="w-10 h-10 text-[#2B579A] mx-auto opacity-70" />
             <h3 className="font-display text-lg font-bold text-slate-900">No records found</h3>
             <p className="text-sm text-slate-500 max-w-sm mx-auto">Get started by creating your first record.</p>
           </div>
@@ -205,10 +205,10 @@ export default function GenericModulePage() {
                 {filtered.map((item, idx) => (
                   <tr key={item.id || idx} className="hover:bg-slate-50 transition-colors group">
                     <td className="px-6 py-4 font-bold text-slate-900 flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 font-bold text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#234A7E] font-bold text-xs shrink-0">
                         {(item.title || item.name || "R")[0].toUpperCase()}
                       </div>
-                      <span className="group-hover:text-sky-600 transition-colors">{item.title || item.name || "Untitled Record"}</span>
+                      <span className="group-hover:text-[#2B579A] transition-colors">{item.title || item.name || "Untitled Record"}</span>
                     </td>
                     <td className="px-6 py-4">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">

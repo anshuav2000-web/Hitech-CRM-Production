@@ -393,7 +393,7 @@ export default function LeadDetail() {
                       type="checkbox"
                       checked={qualForm.decision_maker}
                       onChange={(e) => setQualForm({ ...qualForm, decision_maker: e.target.checked })}
-                      className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                      className="rounded border-slate-300 text-[#2B579A] focus:ring-[#2B579A]/20"
                     />
                     Is Decision Maker
                   </label>
@@ -405,7 +405,7 @@ export default function LeadDetail() {
                   {qualification ? (
                     <>
                       <span className="text-slate-500">Qualification Score: <span className="text-slate-900 font-mono text-sm font-extrabold">{qualification.score}/100</span></span>
-                      <span className="text-slate-500">Classification: <span className="text-sky-700 font-bold uppercase">{qualification.classification}</span></span>
+                      <span className="text-slate-500">Classification: <span className="text-[#234A7E] font-bold uppercase">{qualification.classification}</span></span>
                     </>
                   ) : (
                     <span className="text-slate-400">No score computed yet. Click evaluate.</span>
@@ -436,7 +436,7 @@ export default function LeadDetail() {
                     value={reqForm.project_type || ""}
                     onChange={(e) => setReqForm({ ...reqForm, project_type: e.target.value })}
                     placeholder="e.g. Auditorium, Arena, Stadium, Hotel"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -446,7 +446,7 @@ export default function LeadDetail() {
                     value={reqForm.site_location || ""}
                     onChange={(e) => setReqForm({ ...reqForm, site_location: e.target.value })}
                     placeholder="e.g. Mumbai, Goa, Delhi"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -459,7 +459,7 @@ export default function LeadDetail() {
                     value={reqForm.quantities || ""}
                     onChange={(e) => setReqForm({ ...reqForm, quantities: e.target.value })}
                     placeholder="e.g. 12x Line Arrays, 4x Subwoofers"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -468,7 +468,7 @@ export default function LeadDetail() {
                     type="number"
                     value={reqForm.budget || ""}
                     onChange={(e) => setReqForm({ ...reqForm, budget: e.target.value })}
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function LeadDetail() {
                     value={reqForm.competitors || ""}
                     onChange={(e) => setReqForm({ ...reqForm, competitors: e.target.value })}
                     placeholder="e.g. SoundTech Pro"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
                 <div>
@@ -491,7 +491,7 @@ export default function LeadDetail() {
                     value={reqForm.timeline || ""}
                     onChange={(e) => setReqForm({ ...reqForm, timeline: e.target.value })}
                     placeholder="e.g. Immediate, Q3 Launch, Next month"
-                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                    className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                   />
                 </div>
               </div>
@@ -503,7 +503,7 @@ export default function LeadDetail() {
                   value={reqForm.special_requirements || ""}
                   onChange={(e) => setReqForm({ ...reqForm, special_requirements: e.target.value })}
                   placeholder="e.g. Must support 148 dB SPL peak, outdoor waterproof arrays..."
-                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                 />
               </div>
 
@@ -514,7 +514,7 @@ export default function LeadDetail() {
                   value={reqForm.technical_notes || ""}
                   onChange={(e) => setReqForm({ ...reqForm, technical_notes: e.target.value })}
                   placeholder="System notes for design engineers..."
-                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-sky-500 outline-none"
+                  className="w-full border border-slate-200 rounded-md text-xs px-3 py-2 focus:border-[#2B579A] outline-none"
                 />
               </div>
 

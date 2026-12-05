@@ -34,7 +34,7 @@ export default function LeadsWidget({ stats }) {
 
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4" data-testid="kpi-grid">
-      <Kpi label="Total Leads" value={stats.total ?? 0} icon={Users} accent="text-sky-700" testid="kpi-total" />
+      <Kpi label="Total Leads" value={stats.total ?? 0} icon={Users} accent="text-[#234A7E]" testid="kpi-total" />
       <Kpi label="In Pipeline" value={inPipeline} icon={Target} accent="text-indigo-700" testid="kpi-pipeline" />
       <Kpi label="Won Deals" value={won} icon={Trophy} accent="text-emerald-700" testid="kpi-won" />
       <Kpi label="Conversion" value={`${stats.conversion_rate ?? 0}%`} icon={TrendingUp} accent="text-amber-700" testid="kpi-conversion" />

@@ -56,11 +56,11 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
         {/* Header bar */}
         <div className="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-700">
+            <div className="w-9 h-9 rounded-xl bg-[#D9E4F2] border border-[#C9D8EC] flex items-center justify-center text-[#234A7E]">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-sky-700">PDF Preview Mode</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-[#234A7E]">PDF Preview Mode</div>
               <h3 className="font-display text-lg font-black text-slate-900">{title || quoteNo || "Document Preview"}</h3>
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
             <button
               onClick={handleDownload}
               disabled={!pdfUrl}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-sm transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" /> Download PDF
             </button>
@@ -105,7 +105,7 @@ export default function PdfPreviewModal({ title, quoteNo, pdfEndpoint, webhookEn
         <div className="flex-1 bg-slate-100 p-4 overflow-hidden flex items-center justify-center relative">
           {loading ? (
             <div className="flex flex-col items-center gap-3 text-slate-600 font-bold text-sm">
-              <div className="w-8 h-8 border-3 border-sky-600 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-3 border-[#2B579A] border-t-transparent rounded-full animate-spin" />
               <span>Rendering Document Preview…</span>
             </div>
           ) : pdfUrl ? (

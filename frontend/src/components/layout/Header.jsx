@@ -204,7 +204,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
                 ) : (
                   <button
                     onClick={() => goTo(b.path)}
-                    className="text-slate-600 hover:text-sky-600 font-medium transition-colors"
+                    className="text-slate-600 hover:text-[#2B579A] font-medium transition-colors"
                   >
                     {b.label}
                   </button>
@@ -218,7 +218,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
           {/* Global Search Trigger */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="hidden sm:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 hover:text-slate-900 hover:border-sky-300 hover:bg-sky-50/50 transition-all"
+            className="hidden sm:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-600 hover:text-slate-900 hover:border-[#9FB4D8] hover:bg-[#EEF3FA]/50 transition-all"
             aria-label="Search CRM (Ctrl+K)"
           >
             <Search className="w-3.5 h-3.5 text-slate-500" />
@@ -275,7 +275,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
               </div>
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-slate-900 leading-tight">{user?.name}</span>
-                <span className="text-[10px] uppercase font-semibold text-sky-600 leading-tight">{user?.role}</span>
+                <span className="text-[10px] uppercase font-semibold text-[#2B579A] leading-tight">{user?.role}</span>
               </div>
             </button>
 
@@ -338,7 +338,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
               className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
             >
               <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 bg-slate-50">
-                <Search className="w-4 h-4 text-sky-600 shrink-0" />
+                <Search className="w-4 h-4 text-[#2B579A] shrink-0" />
                 <input
                   ref={inputRef}
                   value={query}
@@ -367,7 +367,7 @@ export default function AppHeader({ onToggleSidebar, sidebarOpen }) {
                           onClick={() => goTo(p.to)}
                           className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                         >
-                          <Command className="w-3.5 h-3.5 text-sky-600" />
+                          <Command className="w-3.5 h-3.5 text-[#2B579A]" />
                           {p.label}
                         </button>
                       ))}

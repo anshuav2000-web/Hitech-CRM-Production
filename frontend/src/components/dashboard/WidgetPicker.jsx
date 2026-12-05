@@ -60,9 +60,9 @@ export default function WidgetPicker({ hidden, onAdd, onClose }) {
                           onAdd(w.id);
                           onClose();
                         }}
-                        className="flex items-center gap-3 text-left border border-slate-200 rounded-xl px-4 py-3 hover:border-sky-400 hover:bg-sky-50/40 transition-colors"
+                        className="flex items-center gap-3 text-left border border-slate-200 rounded-xl px-4 py-3 hover:border-[#6E9FCC] hover:bg-[#EEF3FA]/40 transition-colors"
                       >
-                        {Icon ? <Icon className="w-4 h-4 text-sky-600 shrink-0" /> : null}
+                        {Icon ? <Icon className="w-4 h-4 text-[#2B579A] shrink-0" /> : null}
                         <span className="text-sm font-bold text-slate-900">{w.label}</span>
                       </button>
                     );

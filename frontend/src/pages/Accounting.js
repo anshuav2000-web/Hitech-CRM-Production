@@ -108,14 +108,14 @@ export default function Accounting() {
         <div>
           <div className="label-eyebrow mb-2">Finance & Billing</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <FileText className="w-8 h-8 text-sky-600" /> Accounting & Invoices
+            <FileText className="w-8 h-8 text-[#2B579A]" /> Accounting & Invoices
           </h1>
           <p className="text-sm text-slate-600 mt-1">{items.length} accounting records in your financial ledger</p>
         </div>
         <button
           onClick={() => { setEditingId(null); setForm({ doc_no: "", type: "invoice", party: "", amount: "", status: "draft", date: "" }); setShowForm(true); }}
           data-testid="accounting-add-btn"
-          className="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create Document
         </button>
@@ -147,7 +147,7 @@ export default function Accounting() {
           </div>
           <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
             <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
-            <button type="submit" data-testid="af-submit" className="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-sky-500">
+            <button type="submit" data-testid="af-submit" className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-[#2B579A]">
               {editingId ? "Update Document" : "Save Record"}
             </button>
           </div>
@@ -175,7 +175,7 @@ export default function Accounting() {
               {items.map((a) => (
                 <tr key={a.id} className="hover:bg-slate-50 transition-colors group">
                   <td className="px-6 py-4 font-bold text-slate-900 font-mono">{a.doc_no}</td>
-                  <td className="px-6 py-4 uppercase text-xs font-bold text-sky-700">{a.type}</td>
+                  <td className="px-6 py-4 uppercase text-xs font-bold text-[#234A7E]">{a.type}</td>
                   <td className="px-6 py-4 text-slate-800 font-bold">{a.party || "—"}</td>
                   <td className="px-6 py-4 text-right font-display font-extrabold text-slate-900">
                     {a.amount ? `₹${Number(a.amount).toLocaleString("en-IN")}` : "—"}
@@ -192,15 +192,15 @@ export default function Accounting() {
                           pdfEndpoint: `/accounting/${a.id}/pdf`,
                           webhookEndpoint: `/accounting/${a.id}/send-webhook`
                         })}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E4074] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                         title="Preview PDF Document"
                       >
-                        <Eye className="w-3.5 h-3.5 text-sky-600" /> Preview
+                        <Eye className="w-3.5 h-3.5 text-[#2B579A]" /> Preview
                       </button>
 
                       <button
                         onClick={() => downloadInvoicePdf(a.id, a.doc_no)}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-sky-600 hover:bg-sky-500 px-2.5 py-1 rounded-lg transition-all shadow-2xs cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] px-2.5 py-1 rounded-lg transition-all shadow-2xs cursor-pointer"
                         title="Download Executive PDF Invoice"
                       >
                         <Download className="w-3.5 h-3.5" /> PDF
@@ -259,7 +259,7 @@ export default function Accounting() {
 function StatusBadge({ status }) {
   const map = {
     draft: "bg-slate-100 text-slate-700 border-slate-200",
-    sent: "bg-sky-50 text-sky-700 border-sky-200",
+    sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
     paid: "bg-emerald-50 text-emerald-700 border-emerald-200",
     overdue: "bg-rose-50 text-rose-700 border-rose-200",
     cancelled: "bg-slate-200 text-slate-600 border-slate-300",
@@ -275,7 +275,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
     </div>
   );
 }
@@ -285,7 +285,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

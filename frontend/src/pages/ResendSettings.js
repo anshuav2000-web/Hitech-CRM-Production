@@ -123,7 +123,7 @@ export default function ResendSettings() {
       <header className="border-b border-slate-200 pb-6">
         <div className="label-eyebrow mb-2">System Email & Zoho SMTP Engine</div>
         <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-          <Mail className="w-8 h-8 text-sky-600" /> Zoho SMTP & Email Integration
+          <Mail className="w-8 h-8 text-[#2B579A]" /> Zoho SMTP & Email Integration
         </h1>
         <p className="text-sm text-slate-600 mt-1 max-w-2xl">
           Configure your official Zoho Mail SMTP server (`smtppro.zoho.in` / `smtp.zoho.in`) to send onboarding emails, commercial quotes, and invoices directly to clients.
@@ -136,11 +136,11 @@ export default function ResendSettings() {
           <form onSubmit={save} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5 shadow-xs">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
-                <Server className="w-5 h-5 text-sky-600" />
+                <Server className="w-5 h-5 text-[#2B579A]" />
                 <h2 className="font-display text-xl font-bold text-slate-900">Zoho Mail SMTP Credentials</h2>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200 flex items-center gap-1">
-                <Zap className="w-3 h-3 text-sky-600" /> Zoho Preset Ready
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#D9E4F2] text-[#1E4074] border border-[#C9D8EC] flex items-center gap-1">
+                <Zap className="w-3 h-3 text-[#2B579A]" /> Zoho Preset Ready
               </span>
             </div>
 
@@ -153,7 +153,7 @@ export default function ResendSettings() {
                     key={i}
                     type="button"
                     onClick={() => applyPreset(p)}
-                    className="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-sky-400 hover:bg-sky-50 text-slate-800 transition-all cursor-pointer shadow-2xs"
+                    className="px-3 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 hover:border-[#6E9FCC] hover:bg-[#EEF3FA] text-slate-800 transition-all cursor-pointer shadow-2xs"
                   >
                     {p.label}
                   </button>
@@ -172,7 +172,7 @@ export default function ResendSettings() {
                     value={settings?.smtp_host || ""}
                     onChange={(e) => setSettings({ ...settings, smtp_host: e.target.value })}
                     placeholder="smtppro.zoho.in"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]"
                   />
                 </div>
                 <div>
@@ -183,7 +183,7 @@ export default function ResendSettings() {
                     value={settings?.smtp_port || 587}
                     onChange={(e) => setSettings({ ...settings, smtp_port: e.target.value })}
                     placeholder="587"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-[#2B579A]"
                   />
                 </div>
               </div>
@@ -197,7 +197,7 @@ export default function ResendSettings() {
                     value={settings?.smtp_user || ""}
                     onChange={(e) => setSettings({ ...settings, smtp_user: e.target.value })}
                     placeholder="info@hitechavl.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
                   />
                 </div>
                 <div>
@@ -211,7 +211,7 @@ export default function ResendSettings() {
                     onChange={(e) => setSmtpPassword(e.target.value)}
                     placeholder={settings?.smtp_password_set ? "Saved — type to replace" : "Enter the Zoho app password"}
                     autoComplete="new-password"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
                   />
                   {settings?.smtp_password_set && !smtpPassword && (
                     <p className="mt-1 text-[10px] text-slate-500">
@@ -231,7 +231,7 @@ export default function ResendSettings() {
                   value={settings?.sender_email || ""}
                   onChange={(e) => setSettings({ ...settings, sender_email: e.target.value })}
                   placeholder="info@hitechavl.com"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
                 />
               </div>
               <div>
@@ -242,7 +242,7 @@ export default function ResendSettings() {
                   value={settings?.sender_name || ""}
                   onChange={(e) => setSettings({ ...settings, sender_name: e.target.value })}
                   placeholder="Hi-Tech Audio & Image LLP"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
                 />
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function ResendSettings() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-sky-600 text-white text-xs font-bold rounded-xl hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2B579A] text-white text-xs font-bold rounded-xl hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                 {saving ? "Saving Zoho SMTP..." : "Save Zoho SMTP Settings"}
@@ -269,10 +269,10 @@ export default function ResendSettings() {
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-sky-600" />
+                <RefreshCw className="w-4 h-4 text-[#2B579A]" />
                 <h3 className="font-display text-lg font-bold text-slate-900">System Outbox Logs ({logs.length})</h3>
               </div>
-              <button onClick={loadLogs} className="text-xs text-sky-700 font-bold hover:underline">
+              <button onClick={loadLogs} className="text-xs text-[#234A7E] font-bold hover:underline">
                 Refresh
               </button>
             </div>
@@ -294,7 +294,7 @@ export default function ResendSettings() {
                       {log.html && (
                         <button
                           onClick={() => setSelectedMail(log)}
-                          className="text-sky-700 hover:text-sky-800 font-bold flex items-center gap-1"
+                          className="text-[#234A7E] hover:text-[#1E4074] font-bold flex items-center gap-1"
                         >
                           <Eye className="w-3 h-3" /> Preview
                         </button>
@@ -314,7 +314,7 @@ export default function ResendSettings() {
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl p-6 space-y-4 shadow-2xl animate-scale-in max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-sky-700">Outbox Email Preview</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#234A7E]">Outbox Email Preview</span>
                 <h3 className="font-display text-lg font-bold text-slate-900">{selectedMail.subject}</h3>
                 <p className="text-xs text-slate-500">To: {selectedMail.to_email} | Sent: {new Date(selectedMail.created_at).toLocaleString()}</p>
               </div>

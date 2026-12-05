@@ -91,13 +91,13 @@ export default function DesignTeam() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-sky-700 font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise Design & Projects</span>
             <span>/</span>
             <span className="text-slate-900">CAD Team Coordinator</span>
           </div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Layers className="w-8 h-8 text-sky-600" />
+            <Layers className="w-8 h-8 text-[#2B579A]" />
             Design CAD & Acoustic Layout Coordinator
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -107,7 +107,7 @@ export default function DesignTeam() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Create Design CAD Task
           </button>
@@ -125,7 +125,7 @@ export default function DesignTeam() {
 
           {designTasks.length === 0 ? (
             <div className="p-16 text-center space-y-3">
-              <Layers className="w-10 h-10 text-sky-600 mx-auto opacity-70 animate-pulse" />
+              <Layers className="w-10 h-10 text-[#2B579A] mx-auto opacity-70 animate-pulse" />
               <h3 className="font-display text-lg font-bold text-slate-900">No active CAD drawings</h3>
               <p className="text-sm text-slate-500 max-w-sm mx-auto">Create a drawing task for floor plans, custom sound layouts, or venue elevations.</p>
             </div>
@@ -136,7 +136,7 @@ export default function DesignTeam() {
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">
                       {getStatusBadge(task.status)}
-                      <span className="text-xs font-bold text-sky-600 uppercase bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-100 capitalize">{task.drawing_type?.replace("_", " ")}</span>
+                      <span className="text-xs font-bold text-[#2B579A] uppercase bg-[#EEF3FA] px-2.5 py-0.5 rounded-md border border-[#C9D8EC] capitalize">{task.drawing_type?.replace("_", " ")}</span>
                       <span className="text-xs font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-md">Revision v{task.revision}</span>
                       <span className="text-xs text-slate-500 font-mono font-semibold">Due: {task.due_date}</span>
                     </div>
@@ -159,7 +159,7 @@ export default function DesignTeam() {
                         </button>
                         <button
                           onClick={() => handleUpdateStatus(task.id, "review")}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-[#234A7E] bg-[#EEF3FA] hover:bg-[#D9E4F2] border border-[#C9D8EC] cursor-pointer"
                         >
                           Submit for Approval
                         </button>
@@ -185,7 +185,7 @@ export default function DesignTeam() {
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl animate-scale-in text-slate-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-sky-600" /> Assign CAD Drawing Task
+                <Sparkles className="w-5 h-5 text-[#2B579A]" /> Assign CAD Drawing Task
               </h3>
               <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-800"><X className="w-5 h-5" /></button>
             </div>
@@ -196,7 +196,7 @@ export default function DesignTeam() {
                 <select
                   value={form.lead_id}
                   onChange={(e) => setForm({ ...form, lead_id: e.target.value })}
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                 >
                   {leads.map((l) => (
                     <option key={l.id} value={l.id}>{l.name} • {l.company || "Direct"}</option>
@@ -212,7 +212,7 @@ export default function DesignTeam() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g., Main Hall Line Array Layout"
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                 />
               </div>
 
@@ -224,7 +224,7 @@ export default function DesignTeam() {
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Include angle coordinates, acoustic delays or layout specifications..."
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                 />
               </div>
 
@@ -234,7 +234,7 @@ export default function DesignTeam() {
                   <select
                     value={form.drawing_type}
                     onChange={(e) => setForm({ ...form, drawing_type: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                   >
                     <option value="floor_plan">Acoustic Floor Plan</option>
                     <option value="elevation">Speaker Elevation</option>
@@ -249,7 +249,7 @@ export default function DesignTeam() {
                     required
                     value={form.due_date}
                     onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-mono font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-medium"
                   />
                 </div>
               </div>
@@ -265,7 +265,7 @@ export default function DesignTeam() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] cursor-pointer disabled:opacity-50"
                 >
                   Assign & Start Track
                 </button>

@@ -20,7 +20,7 @@ export default function DashboardGrid({ layout, hidden, saving, error, stats, su
             type="button"
             onClick={() => setPickerOpen(true)}
             data-testid="add-widget"
-            className="inline-flex items-center gap-2 text-white px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all"
+            className="inline-flex items-center gap-2 text-white px-4 py-2 rounded-xl text-xs font-bold bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all"
           >
             <Plus className="w-3.5 h-3.5" /> Add Widget
           </button>

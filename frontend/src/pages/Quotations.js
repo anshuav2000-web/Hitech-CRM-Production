@@ -10,7 +10,7 @@ const STATUS = ["draft", "under_review", "sent", "viewed", "accepted", "rejected
 const statusStyle = {
   draft: "bg-slate-100 text-slate-700 border-slate-200",
   under_review: "bg-amber-50 text-amber-700 border-amber-200",
-  sent: "bg-sky-50 text-sky-700 border-sky-200",
+  sent: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
   viewed: "bg-indigo-50 text-indigo-700 border-indigo-200",
   accepted: "bg-emerald-50 text-emerald-700 border-emerald-200",
   rejected: "bg-rose-50 text-rose-700 border-rose-200",
@@ -112,7 +112,7 @@ export default function Quotations() {
         <div>
           <div className="label-eyebrow mb-2">Commercial Proposals</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Receipt className="w-8 h-8 text-sky-600" /> Commercial Quotations
+            <Receipt className="w-8 h-8 text-[#2B579A]" /> Commercial Quotations
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             {quotes.length} active quotes · Total Value: <span className="text-slate-900 font-extrabold font-display">₹{totalVal.toLocaleString("en-IN", { maximumFractionDigits: 0 })}</span>
@@ -122,7 +122,7 @@ export default function Quotations() {
         <Link
           to="/quotations/new"
           data-testid="quotations-new-btn"
-          className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-xs font-bold bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Build Quotation
         </Link>
@@ -161,11 +161,11 @@ export default function Quotations() {
                 <tr key={q.id} className="hover:bg-slate-50 transition-colors group" data-testid={`quote-row-${q.id}`}>
                   <td className="px-6 py-4 font-bold text-slate-900 font-mono">{q.quote_no}</td>
                   <td className="px-6 py-4">
-                    <Link to={`/leads/${q.lead_id}`} className="text-slate-900 hover:text-sky-600 font-bold transition-colors">
+                    <Link to={`/leads/${q.lead_id}`} className="text-slate-900 hover:text-[#2B579A] font-bold transition-colors">
                       {leadName(q.lead_id)}
                     </Link>
                   </td>
-                  <td className="px-6 py-4 text-xs font-bold text-sky-700">
+                  <td className="px-6 py-4 text-xs font-bold text-[#234A7E]">
                     {q.template_type || "Corporate"}
                   </td>
                   <td className="px-6 py-4 text-xs text-slate-600 font-mono">
@@ -195,16 +195,16 @@ export default function Quotations() {
                           pdfEndpoint: `/quotations/${q.id}/pdf`,
                           webhookEndpoint: `/quotations/${q.id}/send-webhook`
                         })}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 px-2.5 py-1 rounded-lg transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1E4074] bg-[#EEF3FA] border border-[#C9D8EC] hover:bg-[#D9E4F2] px-2.5 py-1 rounded-lg transition-all cursor-pointer"
                         title="Preview PDF Document"
                       >
-                        <Eye className="w-3.5 h-3.5 text-sky-600" /> Preview
+                        <Eye className="w-3.5 h-3.5 text-[#2B579A]" /> Preview
                       </button>
 
                       <button
                         onClick={() => downloadPdf(q.id, q.quote_no)}
                         data-testid={`quote-pdf-${q.id}`}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-white px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-white px-2.5 py-1 rounded-lg bg-[#2B579A] hover:bg-[#2B579A] transition-all cursor-pointer"
                         title="Download Executive PDF Proposal"
                       >
                         <Download className="w-3 h-3" /> PDF

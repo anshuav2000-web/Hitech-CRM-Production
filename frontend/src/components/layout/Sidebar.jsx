@@ -248,7 +248,7 @@ export default function AppSidebar({ onMobileClose }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search menu..."
-                className="w-full bg-slate-100 border border-slate-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-sky-500 focus:bg-white transition-all font-medium"
+                className="w-full bg-slate-100 border border-slate-200 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-[#2B579A] focus:bg-white transition-all font-medium"
                 aria-label="Search navigation"
               />
               {search && (
@@ -361,7 +361,7 @@ export default function AppSidebar({ onMobileClose }) {
           {isFull && (
             <div className="flex-1 min-w-0">
               <div className="text-xs font-bold text-slate-900 truncate">{user?.name}</div>
-              <div className="text-[10px] uppercase font-semibold tracking-wider text-sky-600">{user?.role}</div>
+              <div className="text-[10px] uppercase font-semibold tracking-wider text-[#2B579A]">{user?.role}</div>
             </div>
           )}
           {isFull && (
@@ -420,7 +420,7 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
         aria-expanded={isExpanded}
         aria-controls={`${section.id}-content`}
       >
-        <span className="shrink-0 text-sky-600 group-hover:text-sky-700 transition-colors">
+        <span className="shrink-0 text-[#2B579A] group-hover:text-[#234A7E] transition-colors">
           <LucideIcon name={section.icon} className="w-4 h-4" />
         </span>
         {isFull && (
@@ -435,7 +435,7 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
           </>
         )}
         {isMini && activeChildCount > 0 && (
-          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-sky-600" aria-label={`${activeChildCount} active items`} />
+          <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-[#2B579A]" aria-label={`${activeChildCount} active items`} />
         )}
       </button>
 
@@ -448,7 +448,7 @@ function Section({ section, visibleChildren: prefiltered, isExpanded, onToggle, 
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden pl-3 pr-1 py-1 space-y-0.5 bg-slate-50/80 rounded-xl my-1 border-l-2 border-sky-400/40"
+            className="overflow-hidden pl-3 pr-1 py-1 space-y-0.5 bg-slate-50/80 rounded-xl my-1 border-l-2 border-[#2B579A]/40"
             role="region"
             aria-label={`${section.label} items`}
           >
@@ -487,7 +487,7 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
             return [
               "flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 relative",
               active
-                ? "bg-sky-50 text-sky-700 border-l-[3px] border-sky-600 shadow-xs font-bold"
+                ? "bg-[#EEF3FA] text-[#234A7E] border-l-[3px] border-[#2B579A] shadow-xs font-bold"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-100",
               isMini ? "justify-center" : "",
             ].join(" ");
@@ -500,9 +500,9 @@ function LeafItem({ item, isMini, isActive, onClick, isFavorite, onToggleFavorit
             return (
               <>
                 <span className="shrink-0 relative">
-                  <Icon className={`w-4 h-4 ${active ? "text-sky-600" : "text-slate-400 group-hover/item:text-slate-700"}`} />
+                  <Icon className={`w-4 h-4 ${active ? "text-[#2B579A]" : "text-slate-400 group-hover/item:text-slate-700"}`} />
                   {item.badge && !isMini && (
-                    <span className="absolute -top-1 -right-1 px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-sky-600 text-white">
+                    <span className="absolute -top-1 -right-1 px-1 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-[#2B579A] text-white">
                       {item.badge}
                     </span>
                   )}

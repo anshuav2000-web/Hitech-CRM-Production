@@ -54,14 +54,14 @@ export default function Leads() {
         <div>
           <div className="label-eyebrow mb-2">Lead Acquisition & Sales Pipeline</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Users className="w-8 h-8 text-sky-600" /> All Client Leads
+            <Users className="w-8 h-8 text-[#2B579A]" /> All Client Leads
           </h1>
           <p className="text-sm text-slate-600 mt-1">{leads.length} active leads in your sales workspace</p>
         </div>
         <Link
           to="/leads/new"
           data-testid="leads-add-btn"
-          className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 text-white px-5 py-2.5 rounded-xl text-xs font-bold bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create New Lead
         </Link>
@@ -86,7 +86,7 @@ export default function Leads() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search lead by client name, email, company, phone…"
-            className="w-full bg-white pl-9 pr-3 py-2 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+            className="w-full bg-white pl-9 pr-3 py-2 border border-slate-200 rounded-xl text-xs font-medium text-slate-900 focus:outline-none focus:border-[#2B579A]"
           />
         </div>
         <select value={stage} onChange={(e) => setStage(e.target.value)} className="border border-slate-200 rounded-xl text-xs font-bold px-3 py-2 bg-white text-slate-900 capitalize" data-testid="filter-stage">
@@ -120,7 +120,7 @@ export default function Leads() {
               {leads.map((l) => (
                 <tr key={l.id} className="hover:bg-slate-50 transition-colors group" data-testid={`lead-row-${l.id}`}>
                   <td className="px-6 py-4 font-bold text-slate-900">
-                    <Link to={`/leads/${l.id}`} className="hover:text-sky-600 transition-colors" data-testid={`lead-link-${l.id}`}>
+                    <Link to={`/leads/${l.id}`} className="hover:text-[#2B579A] transition-colors" data-testid={`lead-link-${l.id}`}>
                       {l.name}
                     </Link>
                   </td>

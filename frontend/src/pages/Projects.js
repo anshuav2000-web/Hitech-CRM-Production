@@ -80,14 +80,14 @@ export default function Projects() {
         <div>
           <div className="label-eyebrow mb-2">Stage Production Operations</div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <FolderKanban className="w-8 h-8 text-sky-600" /> Production Projects
+            <FolderKanban className="w-8 h-8 text-[#2B579A]" /> Production Projects
           </h1>
           <p className="text-sm text-slate-600 mt-1">{items.length} active projects in your workspace</p>
         </div>
         <button
           onClick={() => { setEditingId(null); setForm({ name: "", client: "", status: "active", start_date: "", end_date: "", budget: "" }); setShowForm(true); }}
           data-testid="projects-add-btn"
-          className="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Create Project
         </button>
@@ -119,7 +119,7 @@ export default function Projects() {
           </div>
           <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
             <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 text-xs font-bold text-slate-600 hover:text-slate-900">Cancel</button>
-            <button type="submit" data-testid="pf-submit" className="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-sky-500">
+            <button type="submit" data-testid="pf-submit" className="inline-flex items-center gap-2 bg-[#2B579A] text-white px-5 py-2 rounded-xl text-xs font-bold hover:bg-[#2B579A]">
               {editingId ? "Update Project" : "Save Project"}
             </button>
           </div>
@@ -188,7 +188,7 @@ export default function Projects() {
 function StatusBadge({ status }) {
   const map = {
     active: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    completed: "bg-sky-50 text-sky-700 border-sky-200",
+    completed: "bg-[#EEF3FA] text-[#234A7E] border-[#C9D8EC]",
     on_hold: "bg-amber-50 text-amber-700 border-amber-200",
   };
   return (
@@ -202,7 +202,7 @@ function Field({ label, value, onChange, type = "text", testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium" />
+      <input data-testid={testid} type={type} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium" />
     </div>
   );
 }
@@ -212,7 +212,7 @@ function Select({ label, value, onChange, options, testid }) {
   return (
     <div>
       <label className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">{label}</label>
-      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium capitalize">
+      <select data-testid={testid} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium capitalize">
         {opts.map((o) => (
           <option key={o.value} value={o.value} className="capitalize">{o.label}</option>
         ))}

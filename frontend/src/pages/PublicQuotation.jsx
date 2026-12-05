@@ -56,7 +56,7 @@ export default function PublicQuotation() {
           </div>
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-600 text-white hover:bg-sky-500"
+            className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-[#2B579A] text-white hover:bg-[#2B579A]"
             data-testid="public-quote-print"
           >
             <Printer className="w-3.5 h-3.5" /> Print / Save PDF

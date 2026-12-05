@@ -24,7 +24,7 @@ function formatINR(value) {
 
 function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" }) {
   const colorMap = {
-    sky: { bg: "bg-sky-50 border-sky-100", iconBg: "bg-sky-100", iconColor: "text-sky-600", text: "text-sky-700", trend: "text-emerald-600", border: "border" },
+    sky: { bg: "bg-[#EEF3FA] border-[#C9D8EC]", iconBg: "bg-[#D9E4F2]", iconColor: "text-[#2B579A]", text: "text-[#234A7E]", trend: "text-emerald-600", border: "border" },
     indigo: { bg: "bg-indigo-50 border-indigo-100", iconBg: "bg-indigo-100", iconColor: "text-indigo-600", text: "text-indigo-700", trend: "text-emerald-600", border: "border" },
     emerald: { bg: "bg-emerald-50 border-emerald-100", iconBg: "bg-emerald-100", iconColor: "text-emerald-600", text: "text-emerald-700", trend: "text-emerald-600", border: "border" },
     amber: { bg: "bg-amber-50 border-amber-100", iconBg: "bg-amber-100", iconColor: "text-amber-600", text: "text-amber-700", trend: "text-rose-600", border: "border" },
@@ -33,7 +33,7 @@ function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" })
   const c = colorMap[color] || colorMap.sky;
 
   return (
-    <div className={`${c.bg} ${c.border} ${c.border} rounded-xl p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-sky-300/60 glass-card`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className={`${c.bg} ${c.border} ${c.border} rounded-xl p-5 shadow-sm transition-all duration-300 hover:shadow-md hover:border-[#9FB4D8]/60 glass-card`} data-testid={`kpi-${label.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">{label}</p>
@@ -57,7 +57,7 @@ function KPICard({ label, value, icon: Icon, trend, trendLabel, color = "sky" })
 
 function QuickActionButton({ label, icon: Icon, onClick, color = "sky", testid }) {
   const colorMap = {
-    sky: "bg-sky-600 hover:bg-sky-500 text-white",
+    sky: "bg-[#2B579A] hover:bg-[#2B579A] text-white",
     slate: "bg-white border border-slate-200 hover:bg-slate-50 text-slate-900",
     indigo: "bg-indigo-600 hover:bg-indigo-500 text-white",
     emerald: "bg-emerald-600 hover:bg-emerald-500 text-white",
@@ -99,7 +99,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 text-white px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500"
+            className="inline-flex items-center gap-2 text-white px-4 py-2 rounded-xl text-xs font-bold bg-[#2B579A] hover:bg-[#2B579A]"
           >
             Retry
           </button>
@@ -108,7 +108,7 @@ export default function Dashboard() {
     }
     return (
       <div className="p-12 text-slate-500 dark:text-slate-400 text-sm flex items-center justify-center gap-3" data-testid="dashboard-loading">
-        <div className="w-5 h-5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-5 h-5 border-2 border-[#2B579A] border-t-transparent rounded-full animate-spin" />
         <span>Loading Console Workspace…</span>
       </div>
     );
@@ -136,9 +136,9 @@ export default function Dashboard() {
       {/* Header Section */}
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[hsl(var(--border))] pb-6 bg-[hsl(var(--card))] shadow-sm sticky top-16 z-10 rounded-xl border">
         <div>
-          <div className="flex items-center gap-3 text-xs text-sky-700 dark:text-sky-400 font-bold uppercase tracking-widest mb-2">
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-sky-600 animate-ping" />
+          <div className="flex items-center gap-3 text-xs text-[#234A7E] dark:text-[#6E9FCC] font-bold uppercase tracking-widest mb-2">
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF3FA] dark:bg-[#2B579A]/20 border border-[#C9D8EC] dark:border-[#1E4074]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2B579A] animate-ping" />
               Live System Workspace
             </span>
             <span>·</span>

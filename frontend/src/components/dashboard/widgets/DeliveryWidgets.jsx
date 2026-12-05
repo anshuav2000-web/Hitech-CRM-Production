@@ -25,7 +25,7 @@ export function ProjectsWidget({ data }) {
     <div className={card} data-testid="widget-projects">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+          <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A]">
             <FolderKanban className="w-4 h-4" />
           </div>
           <div>
@@ -100,7 +100,7 @@ export function PurchaseOrdersWidget({ data }) {
         </div>
         <div className="border border-slate-200 rounded-xl p-3 bg-slate-50">
           <div className="label-eyebrow">Customer</div>
-          <div className="font-display text-xl font-black text-sky-700 mt-1">₹{Number(data.customer_value || 0).toLocaleString("en-IN")}</div>
+          <div className="font-display text-xl font-black text-[#234A7E] mt-1">₹{Number(data.customer_value || 0).toLocaleString("en-IN")}</div>
         </div>
       </div>
       {data.recent.length === 0 ? (
@@ -159,7 +159,7 @@ export function SalesSummaryWidget({ stats }) {
   return (
     <div className={card} data-testid="widget-sales-summary">
       <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+        <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A]">
           <FileText className="w-4 h-4" />
         </div>
         <div>
@@ -169,7 +169,7 @@ export function SalesSummaryWidget({ stats }) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Tile label="Quotations" value={q.count ?? 0} />
-        <Tile label="Pipeline Value" value={`₹${Number(q.pipeline_value || 0).toLocaleString("en-IN")}`} accent="text-sky-700" />
+        <Tile label="Pipeline Value" value={`₹${Number(q.pipeline_value || 0).toLocaleString("en-IN")}`} accent="text-[#234A7E]" />
         <Tile label="Accepted" value={`₹${Number(q.accepted_value || 0).toLocaleString("en-IN")}`} accent="text-emerald-700" />
         <Tile label="Total Quoted" value={`₹${Number(q.total_value || 0).toLocaleString("en-IN")}`} />
       </div>

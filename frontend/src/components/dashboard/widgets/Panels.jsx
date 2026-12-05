@@ -41,7 +41,7 @@ export function TopRepsWidget({ stats }) {
                 <div className="text-xs text-slate-500 font-medium">{r.won} won · {r.open} open</div>
               </div>
               <div className="text-right">
-                <div className="text-sm font-display font-bold text-sky-700">{fmtINRShort(r.won_value)}</div>
+                <div className="text-sm font-display font-bold text-[#234A7E]">{fmtINRShort(r.won_value)}</div>
                 <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Won</div>
               </div>
             </div>
@@ -58,7 +58,7 @@ export function BrandInterestWidget({ stats }) {
   return (
     <div data-testid="brand-interest">
       <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+        <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A]">
           <Tag className="w-4 h-4" />
         </div>
         <div>
@@ -79,7 +79,7 @@ export function BrandInterestWidget({ stats }) {
                 </span>
               </div>
               <div className="h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
-                <div className="h-full rounded-full bg-sky-500" style={{ width: `${(b.count / max) * 100}%` }} />
+                <div className="h-full rounded-full bg-[#EEF3FA]0" style={{ width: `${(b.count / max) * 100}%` }} />
               </div>
             </div>
           ))}
@@ -94,7 +94,7 @@ export function FollowUpsWidget({ stats }) {
   return (
     <div data-testid="upcoming-follow-ups">
       <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+        <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A]">
           <Calendar className="w-4 h-4" />
         </div>
         <div>
@@ -112,7 +112,7 @@ export function FollowUpsWidget({ stats }) {
               to={`/leads/${a.lead_id}`}
               className="block hover:bg-slate-50 p-2.5 rounded-xl border border-slate-100 transition-colors"
             >
-              <div className="text-[10px] uppercase font-bold text-sky-600">
+              <div className="text-[10px] uppercase font-bold text-[#2B579A]">
                 {new Date(a.follow_up_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}{" "}
                 · {a.type?.replace("_", " ")}
               </div>
@@ -134,7 +134,7 @@ export function OperationsWidget({ stats }) {
       <div data-testid="ops-shipments">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 font-bold">
+            <div className="w-8 h-8 rounded-lg bg-[#EEF3FA] border border-[#C9D8EC] flex items-center justify-center text-[#2B579A] font-bold">
               <Ship className="w-4 h-4" />
             </div>
             <div>
@@ -159,7 +159,7 @@ export function OperationsWidget({ stats }) {
                   <div className="font-bold text-slate-900">{s.po_no} · {s.oem}</div>
                   <div className="text-slate-500 capitalize">{s.status.replace("_", " ")}</div>
                 </div>
-                <div className="text-xs font-bold text-sky-600">{s.eta || "—"}</div>
+                <div className="text-xs font-bold text-[#2B579A]">{s.eta || "—"}</div>
               </div>
             ))}
           </div>
@@ -192,7 +192,7 @@ export function OperationsWidget({ stats }) {
           </div>
           <div className="border border-slate-200 rounded-xl p-3 bg-slate-50">
             <div className="label-eyebrow">In Transit</div>
-            <div className="font-display text-3xl font-black text-sky-600 mt-1">{ops.stock_in_transit_units}</div>
+            <div className="font-display text-3xl font-black text-[#2B579A] mt-1">{ops.stock_in_transit_units}</div>
             <div className="text-[10px] uppercase text-slate-500 font-bold mt-1">units en route</div>
           </div>
         </div>
@@ -246,7 +246,7 @@ export function RecentLeadsWidget({ stats }) {
         </div>
         <Link
           to="/leads"
-          className="text-xs text-sky-600 hover:text-sky-700 font-bold flex items-center gap-1 transition-colors"
+          className="text-xs text-[#2B579A] hover:text-[#234A7E] font-bold flex items-center gap-1 transition-colors"
           data-testid="link-all-leads"
         >
           View All Leads <ArrowUpRight className="w-3.5 h-3.5" />
@@ -277,7 +277,7 @@ export function RecentLeadsWidget({ stats }) {
                 <td className="px-6 py-4 font-bold text-slate-900">
                   <Link
                     to={`/leads/${l.id}`}
-                    className="hover:text-sky-600 transition-colors"
+                    className="hover:text-[#2B579A] transition-colors"
                     data-testid={`recent-lead-${l.id}`}
                   >
                     {l.name}

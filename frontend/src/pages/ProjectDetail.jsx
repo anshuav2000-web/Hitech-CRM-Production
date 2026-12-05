@@ -22,7 +22,7 @@ const TABS = [
 ];
 
 const card = "bg-white rounded-xl border border-slate-200 p-4";
-const input = "w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none";
+const input = "w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#2B579A]/20 focus:border-[#2B579A] outline-none";
 
 function Empty({ children }) {
   return <p className="text-sm text-slate-400 py-6 text-center">{children}</p>;
@@ -86,7 +86,7 @@ const { config } = useConfig();
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50" data-testid="project-loading">
-        <Loader2 className="w-6 h-6 animate-spin text-sky-600" />
+        <Loader2 className="w-6 h-6 animate-spin text-[#2B579A]" />
       </div>
     );
   }
@@ -96,7 +96,7 @@ const { config } = useConfig();
         <div className="text-center">
           <AlertCircle className="w-10 h-10 mx-auto text-rose-400 mb-3" />
           <p className="text-slate-600">{error}</p>
-          <Link to="/projects" className="inline-block mt-4 text-sm font-bold text-sky-600">Back to projects</Link>
+          <Link to="/projects" className="inline-block mt-4 text-sm font-bold text-[#2B579A]">Back to projects</Link>
         </div>
       </div>
     );
@@ -108,7 +108,7 @@ const { config } = useConfig();
     <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen"
       data-testid="project-detail">
 
-      <Link to="/projects" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-sky-600">
+      <Link to="/projects" className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#2B579A]">
         <ArrowLeft className="w-3.5 h-3.5" /> All projects
       </Link>
 
@@ -144,7 +144,7 @@ const { config } = useConfig();
             aria-selected={tab === tid}
             onClick={() => setTab(tid)}
             className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 border-b-2 -mb-px transition-colors ${
-              tab === tid ? "border-sky-600 text-sky-700" : "border-transparent text-slate-500 hover:text-slate-800"
+              tab === tid ? "border-[#2B579A] text-[#234A7E]" : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
             data-testid={`project-tab-${tid}`}
           >
@@ -187,7 +187,7 @@ function Overview({ project, related }) {
         {history.length === 0 ? <Empty>No stage changes yet.</Empty> : (
           <ol className="space-y-2">
             {history.map((h, i) => (
-              <li key={i} className="text-sm border-l-2 border-sky-200 pl-3">
+              <li key={i} className="text-sm border-l-2 border-[#C9D8EC] pl-3">
                 <div className="font-semibold text-slate-800">{h.from_stage || "new"} &rarr; {h.to_stage}</div>
                 <div className="text-xs text-slate-500">
                   {h.changed_by_name || h.changed_by} &middot;{" "}
@@ -202,7 +202,7 @@ function Overview({ project, related }) {
       <div className={card}>
         <h2 className="text-sm font-bold text-slate-700 mb-2">Client</h2>
         {related?.lead ? (
-          <Link to={`/leads/${related.lead.id}`} className="text-sm font-semibold text-sky-700 hover:underline">
+          <Link to={`/leads/${related.lead.id}`} className="text-sm font-semibold text-[#234A7E] hover:underline">
             {related.lead.name} {related.lead.company ? `(${related.lead.company})` : ""}
           </Link>
         ) : <Empty>No linked lead.</Empty>}
@@ -225,7 +225,7 @@ function Tasks({ projectId, tasks, onChange }) {
       <form onSubmit={add} className="flex gap-2">
         <input className={input} value={title} onChange={(e) => setTitle(e.target.value)}
           placeholder="Add a task" data-testid="project-task-input" />
-        <button className="inline-flex items-center gap-1 rounded-lg bg-sky-600 px-3 py-2 text-sm font-bold text-white hover:bg-sky-500"
+        <button className="inline-flex items-center gap-1 rounded-lg bg-[#2B579A] px-3 py-2 text-sm font-bold text-white hover:bg-[#2B579A]"
           data-testid="project-task-add">
           <Plus className="w-4 h-4" /> Add
         </button>
@@ -310,7 +310,7 @@ function Contacts({ projectId, rows, onChange }) {
           onChange={(e) => setForm({ ...form, contact_type: e.target.value })} />
         <input className={input} placeholder="Phone" value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-        <button className="inline-flex items-center justify-center gap-1 rounded-lg bg-sky-600 px-3 py-2 text-sm font-bold text-white hover:bg-sky-500 sm:col-span-3"
+        <button className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#2B579A] px-3 py-2 text-sm font-bold text-white hover:bg-[#2B579A] sm:col-span-3"
           data-testid="project-contact-add">
           <Users className="w-4 h-4" /> Add contact
         </button>
@@ -353,7 +353,7 @@ function Documents({ projectId, rows, onChange }) {
           onChange={(e) => setForm({ ...form, name: e.target.value })} data-testid="project-doc-name" />
         <input className={input} placeholder="URL" value={form.url}
           onChange={(e) => setForm({ ...form, url: e.target.value })} data-testid="project-doc-url" />
-        <button className="inline-flex items-center justify-center gap-1 rounded-lg bg-sky-600 px-3 py-2 text-sm font-bold text-white hover:bg-sky-500"
+        <button className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#2B579A] px-3 py-2 text-sm font-bold text-white hover:bg-[#2B579A]"
           data-testid="project-doc-add">
           <Plus className="w-4 h-4" /> Add
         </button>
@@ -363,7 +363,7 @@ function Documents({ projectId, rows, onChange }) {
           {rows.map((d) => (
             <li key={d.id} className={`${card} flex items-center justify-between py-3`}>
               <a href={d.url} target="_blank" rel="noreferrer"
-                className="text-sm font-semibold text-sky-700 hover:underline">{d.name}</a>
+                className="text-sm font-semibold text-[#234A7E] hover:underline">{d.name}</a>
             </li>
           ))}
         </ul>

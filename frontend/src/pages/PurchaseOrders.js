@@ -131,13 +131,13 @@ export default function PurchaseOrders() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-sky-700 font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Enterprise Procurement</span>
             <span>/</span>
             <span className="text-slate-900">Supply Chain</span>
           </div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Wallet className="w-8 h-8 text-sky-600" />
+            <Wallet className="w-8 h-8 text-[#2B579A]" />
             Supplier Purchase Orders (PO)
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -155,7 +155,7 @@ export default function PurchaseOrders() {
           <div className="lg:col-span-2 space-y-6">
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
               <h3 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2 border-b border-slate-200 pb-3">
-                <Sparkles className="w-5 h-5 text-sky-600" /> Issue Supplier PO
+                <Sparkles className="w-5 h-5 text-[#2B579A]" /> Issue Supplier PO
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -166,7 +166,7 @@ export default function PurchaseOrders() {
                     required
                     value={poNo}
                     onChange={(e) => setPoNo(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-mono font-bold"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                   />
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export default function PurchaseOrders() {
                   <select
                     value={selectedSupplierId}
                     onChange={(e) => setSelectedSupplierId(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-semibold"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-semibold"
                   >
                     {suppliers.map((s) => (
                       <option key={s.id} value={s.id}>{s.company || s.name} • {s.city}</option>
@@ -190,7 +190,7 @@ export default function PurchaseOrders() {
                   <button
                     type="button"
                     onClick={handleAddItem}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#234A7E] bg-[#EEF3FA] hover:bg-[#D9E4F2] border border-[#C9D8EC] cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Row
                   </button>
@@ -213,7 +213,7 @@ export default function PurchaseOrders() {
                           <select
                             value={item.product_name}
                             onChange={(e) => handleProductSelect(idx, e.target.value)}
-                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                           >
                             <option value="">-- Choose from Catalog --</option>
                             {products.map((p) => (
@@ -230,7 +230,7 @@ export default function PurchaseOrders() {
                               min="1"
                               value={item.qty}
                               onChange={(e) => handleItemChange(idx, "qty", parseInt(e.target.value) || 1)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-mono font-bold"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                             />
                           </div>
                           <div className="col-span-2">
@@ -241,7 +241,7 @@ export default function PurchaseOrders() {
                               min="0"
                               value={item.unit_price}
                               onChange={(e) => handleItemChange(idx, "unit_price", parseFloat(e.target.value) || 0)}
-                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-mono font-bold"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-mono font-bold"
                             />
                           </div>
                         </div>
@@ -258,7 +258,7 @@ export default function PurchaseOrders() {
                     type="text"
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                   />
                 </div>
                 <div>
@@ -268,7 +268,7 @@ export default function PurchaseOrders() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g., Shipping logistics instructions..."
-                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#2B579A] font-medium"
                   />
                 </div>
               </div>
@@ -277,7 +277,7 @@ export default function PurchaseOrders() {
                 <button
                   onClick={handleSavePO}
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md shadow-sky-600/20 transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-md shadow-[#2B579A]/20 transition-all cursor-pointer disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-4 h-4" /> {submitting ? "Submitting..." : "Approve & Dispatch PO"}
                 </button>
@@ -288,7 +288,7 @@ export default function PurchaseOrders() {
           {/* Right Column: Values & History */}
           <div className="space-y-6">
             <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-6 shadow-xl border border-slate-800">
-              <h3 className="font-display text-sm font-bold text-sky-400 uppercase tracking-wider">Purchase Order Totals</h3>
+              <h3 className="font-display text-sm font-bold text-[#6E9FCC] uppercase tracking-wider">Purchase Order Totals</h3>
               
               <div className="space-y-4">
                 <div className="flex justify-between items-center text-sm font-medium text-slate-400">
@@ -299,9 +299,9 @@ export default function PurchaseOrders() {
                   <span>Customs / Standard GST (18%):</span>
                   <span className="font-mono text-white text-base">₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
-                <div className="border-t border-slate-800 pt-4 flex justify-between items-center text-base font-extrabold text-sky-400">
+                <div className="border-t border-slate-800 pt-4 flex justify-between items-center text-base font-extrabold text-[#6E9FCC]">
                   <span>PO Total:</span>
-                  <span className="font-mono text-xl text-sky-400">₹{total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                  <span className="font-mono text-xl text-[#6E9FCC]">₹{total.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
               </div>
             </div>
@@ -309,7 +309,7 @@ export default function PurchaseOrders() {
             {/* Issued History */}
             <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
               <h3 className="font-display text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <FileText className="w-4 h-4 text-sky-600" /> Issued Purchase Orders (POs)
+                <FileText className="w-4 h-4 text-[#2B579A]" /> Issued Purchase Orders (POs)
               </h3>
               <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
                 {purchaseOrders.map((po) => (

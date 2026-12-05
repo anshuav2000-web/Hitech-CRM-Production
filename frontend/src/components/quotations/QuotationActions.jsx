@@ -3,7 +3,7 @@ import { Copy, Share2, CheckCircle2, XCircle, Send, Printer, Link2, MessageCircl
 import { api } from "@/lib/api";
 
 const btn = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg transition-all";
-const primary = `${btn} text-white bg-sky-600 hover:bg-sky-500 shadow-sm`;
+const primary = `${btn} text-white bg-[#2B579A] hover:bg-[#2B579A] shadow-sm`;
 const ghost = `${btn} text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200`;
 const danger = `${btn} text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100`;
 
@@ -182,7 +182,7 @@ export default function QuotationActions({ quote, onDone, canEdit = true }) {
           {shareResult?.public_url ? (
             <div className="flex items-center gap-2 text-[11px] text-slate-600" data-testid="share-result">
               <span className="truncate font-mono">{shareResult.public_url}</span>
-              <button type="button" className="text-sky-600 font-bold shrink-0" onClick={copyLink}>
+              <button type="button" className="text-[#2B579A] font-bold shrink-0" onClick={copyLink}>
                 copy
               </button>
             </div>

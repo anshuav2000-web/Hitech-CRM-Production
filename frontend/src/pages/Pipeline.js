@@ -76,13 +76,13 @@ export default function Pipeline() {
     >
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs text-sky-700 font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs text-[#234A7E] font-bold uppercase tracking-wider mb-2">
             <span>Sales Workspace</span>
             <span>/</span>
             <span className="text-slate-900">Lead Progression</span>
           </div>
           <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <KanbanSquare className="w-8 h-8 text-sky-600" />
+            <KanbanSquare className="w-8 h-8 text-[#2B579A]" />
             Enterprise Pipeline Board
           </h1>
           <p className="text-sm text-slate-600 mt-1 max-w-2xl">
@@ -100,7 +100,7 @@ export default function Pipeline() {
             data-testid={`pipeline-group-${g.replace(/\s+/g, "-").toLowerCase()}`}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
               activeGroup === g
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
+                ? "bg-[#2B579A] text-white shadow-md shadow-[#2B579A]/20"
                 : "bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100"
             }`}
           >
@@ -137,7 +137,7 @@ export default function Pipeline() {
                     draggable
                     onDragStart={() => setDraggingId(l.id)}
                     data-testid={`kanban-card-${l.id}`}
-                    className="bg-white border border-slate-200 rounded-xl p-4 hover:border-sky-500 hover:shadow-md cursor-grab active:cursor-grabbing transition-all space-y-2.5"
+                    className="bg-white border border-slate-200 rounded-xl p-4 hover:border-[#2B579A] hover:shadow-md cursor-grab active:cursor-grabbing transition-all space-y-2.5"
                   >
                     <Link to={`/leads/${l.id}`} className="block" data-testid={`kanban-link-${l.id}`}>
                       <div>
@@ -160,7 +160,7 @@ export default function Pipeline() {
                           type="button"
                           onClick={() => moveWithKeyboard(l, -1)}
                           aria-label={`Move ${l.name} to previous stage`}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-sky-400 hover:text-sky-700"
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-[#6E9FCC] hover:text-[#234A7E]"
                         >
                           ◀
                         </button>
@@ -168,7 +168,7 @@ export default function Pipeline() {
                           type="button"
                           onClick={() => moveWithKeyboard(l, 1)}
                           aria-label={`Move ${l.name} to next stage`}
-                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-sky-400 hover:text-sky-700"
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border border-slate-200 text-slate-500 hover:border-[#6E9FCC] hover:text-[#234A7E]"
                         >
                           ▶
                         </button>
@@ -177,7 +177,7 @@ export default function Pipeline() {
                         type="button"
                         onClick={() => setTimelineFor(l)}
                         aria-label={`Show stage history for ${l.name}`}
-                        className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-sky-600"
+                        className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 hover:text-[#2B579A]"
                       >
                         <History className="w-3 h-3" /> History
                       </button>
