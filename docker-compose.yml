@@ -66,15 +66,11 @@ services:
       META_APP_SECRET: ${META_APP_SECRET:-}
       META_PAGE_ID: ${META_PAGE_ID:-}
 
-    depends_on:
-      backend:
-        condition: service_healthy
-
     expose:
       - "8000"
 
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 10s
       timeout: 5s
       start_period: 30s

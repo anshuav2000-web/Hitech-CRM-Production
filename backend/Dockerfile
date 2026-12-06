@@ -6,16 +6,16 @@
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1
+  PYTHONDONTWRITEBYTECODE=1 \
+  PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
 
 # Build tools are needed for any wheel without a prebuilt manylinux build, then
 # removed in the same layer so they never reach the runtime image.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential curl \
- && rm -rf /var/lib/apt/lists/*
+  && apt-get install -y --no-install-recommends build-essential curl \
+  && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
@@ -24,7 +24,7 @@ COPY . .
 
 # Run as an unprivileged user.
 RUN useradd --create-home --shell /bin/bash crm \
-    && chown -R crm:crm /app
+  && chown -R crm:crm /app
 
 # Create entrypoint script while still root, then switch to crm.
 RUN printf '%s\n' \
@@ -40,18 +40,7 @@ USER crm
 EXPOSE 8000
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=5 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')" || exit 1
-
-# First boot: create the schema and import the backup before the API accepts traffic.
-# Re-running is safe (CREATE TABLE IF NOT EXISTS, and rows are skipped by _id), so a
-# redeploy refreshes nothing but tops up anything missing.
-RUN printf '%s\n' \
-  '#!/bin/sh' \
-  'set -e' \
-  'echo "Preparing the PostgreSQL schema..."' \
-  'python pgbootstrap.py || echo "WARNING: schema bootstrap failed; the API will report the error"' \
-  'exec "$@"' \
-  > /entrypoint.sh && chmod +x /entrypoint.sh
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
 
 ENTRYPOINT ["/entrypoint.sh"]
 

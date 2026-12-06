@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { Copy, Check, ExternalLink, Code2, Globe2, Send } from "lucide-react";
 
-const PUBLIC_URL = `${process.env.REACT_APP_BACKEND_URL}/capture`;
-const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api/public/leads`;
+const ORIGIN = (
+  process.env.REACT_APP_BACKEND_URL ||
+  (typeof window !== "undefined" ? window.location.origin : "")
+).replace(/\/+$/, "");
+const PUBLIC_URL = `${ORIGIN}/capture`;
+const API_URL = `${ORIGIN}/api/public/leads`;
 const SITE = "www.hitechavl.com";
 
 const iframeSnippet = `<!-- Hitech CRM lead form embed -->

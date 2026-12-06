@@ -3,7 +3,7 @@ import axios from "axios";
 import { CheckCircle2 } from "lucide-react";
 import { HitechLogo } from "@/components/Brand";
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { API } from "@/lib/api";
 
 export default function PublicLeadForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", interested_in: "", notes: "" });

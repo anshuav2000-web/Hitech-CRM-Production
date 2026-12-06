@@ -14,12 +14,20 @@
 #
 # Usage:
 #   export DATABASE_URL="postgresql://..."
-#   chmod +x seed_setup.sh
-#   ./seed_setup.sh
+#   chmod +x coolify/seed_setup.sh
+#   ./coolify/seed_setup.sh
 #
 set -euo pipefail
 
-cd "$(dirname "$0")"   # → backend/
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$SCRIPT_DIR/pgbootstrap.py" ]; then
+  cd "$SCRIPT_DIR"
+elif [ -f "$SCRIPT_DIR/../backend/pgbootstrap.py" ]; then
+  cd "$SCRIPT_DIR/../backend"
+else
+  echo "ERROR: Cannot locate backend/pgbootstrap.py from $SCRIPT_DIR" >&2
+  exit 1
+fi
 
 : "${DATABASE_URL:?DATABASE_URL is not set. Export it with the Supabase Direct (session) connection string before running this script.}"
 
@@ -50,7 +58,7 @@ done
 # 3) Verify row counts.
 echo ""
 echo "=== Step 3: verifying ==="
-python -m pgbootstrap --verify
+python pgbootstrap.py --verify
 
 echo ""
 echo "Seeding complete."
