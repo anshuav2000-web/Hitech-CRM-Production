@@ -7471,7 +7471,54 @@ async def portal_me_create(payload: dict, user: dict = Depends(get_current_user)
         "created_at": datetime.utcnow().isoformat(),
     }
     await db.portal_access.insert_one(record)
+    record.pop("_id", None)
     return record
+
+
+# ---------- Generic ERP Modules & Global Activities Feed ----------
+GENERIC_MODULE_KEYS = frozenset({
+    "companies",
+    "opportunities",
+    "expenses",
+    "tax-reports",
+    "timesheets",
+    "contracts",
+    "milestones",
+    "gantt",
+    "vendor-performance",
+    "stocktakes",
+    "seo",
+    "manufacturing",
+})
+
+
+@api.get("/activities")
+async def list_all_activities(limit: int = 200, _: dict = Depends(get_current_user)):
+    rows = await db.activities.find({}, {"_id": 0}).sort("created_at", -1).to_list(min(limit, 500))
+    return rows
+
+
+@api.post("/activities", status_code=201)
+async def create_global_activity(payload: dict, user: dict = Depends(get_current_user)):
+    title = (payload.get("title") or payload.get("content") or "").strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Title or content is required")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "title": title,
+        "content": payload.get("description") or title,
+        "description": payload.get("description") or "",
+        "type": payload.get("type") or "note",
+        "status": payload.get("status") or "active",
+        "priority": payload.get("priority") or "medium",
+        "lead_id": payload.get("lead_id"),
+        "user_id": user.get("id"),
+        "date": datetime.now(timezone.utc).date().isoformat(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.activities.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
 
 
 # ---------- HiTech AVL Process Flow: New Endpoints ----------
@@ -8826,6 +8873,52 @@ async def on_start():
 async def on_stop():
     if _pool is not None:
         await _pool.close()
+
+@api.get("/{module_key}")
+async def list_generic_module(module_key: str, _: dict = Depends(get_current_user)):
+    if module_key not in GENERIC_MODULE_KEYS:
+        raise HTTPException(status_code=404, detail="Not found")
+    return await db.module_records.find(
+        {"module": module_key}, {"_id": 0}
+    ).sort("created_at", -1).to_list(500)
+
+
+@api.post("/{module_key}", status_code=201)
+async def create_generic_module(module_key: str, payload: dict, user: dict = Depends(get_current_user)):
+    if module_key not in GENERIC_MODULE_KEYS:
+        raise HTTPException(status_code=404, detail="Not found")
+    title = (payload.get("title") or payload.get("name") or "").strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Title is required")
+    now = datetime.now(timezone.utc).isoformat()
+    doc = {
+        "id": str(uuid.uuid4()),
+        "module": module_key,
+        "title": title,
+        "name": title,
+        "description": payload.get("description") or "",
+        "status": payload.get("status") or "active",
+        "priority": payload.get("priority") or "medium",
+        "value": payload.get("value"),
+        "date": payload.get("date") or datetime.now(timezone.utc).date().isoformat(),
+        "created_by": user.get("id"),
+        "created_at": now,
+        "updated_at": now,
+    }
+    await db.module_records.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.delete("/{module_key}/{record_id}")
+async def delete_generic_module(module_key: str, record_id: str, _: dict = Depends(get_current_user)):
+    if module_key not in GENERIC_MODULE_KEYS:
+        raise HTTPException(status_code=404, detail="Not found")
+    res = await db.module_records.delete_one({"module": module_key, "id": record_id})
+    if not res.deleted_count:
+        raise HTTPException(status_code=404, detail="Record not found")
+    return {"ok": True}
+
 
 app.include_router(api)
 

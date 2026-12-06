@@ -12,6 +12,7 @@ export default function GenericModulePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState({ title: "", description: "", status: "active", priority: "medium" });
 
@@ -41,7 +42,7 @@ export default function GenericModulePage() {
         }
       });
     return () => { cancelled = true; };
-  }, [moduleKey, moduleName]);
+  }, [moduleKey, moduleName, reloadTick]);
 
   const handleCreate = async (e) => {
     e.preventDefault();
@@ -50,7 +51,10 @@ export default function GenericModulePage() {
       return;
     }
     try {
-      const r = await api.post(`/${moduleKey}`, form);
+      const payload = moduleKey === "categories"
+        ? { name: form.title, description: form.description }
+        : form;
+      const r = await api.post(`/${moduleKey}`, payload);
       setItems((prev) => [r.data, ...prev]);
       setShowModal(false);
       setForm({ title: "", description: "", status: "active", priority: "medium" });
@@ -194,7 +198,7 @@ export default function GenericModulePage() {
             <h3 className="font-display text-lg font-bold text-foreground">Unable to load records</h3>
             <p className="text-sm text-muted-foreground max-w-sm mx-auto">{error}</p>
             <button
-              onClick={() => { setError(null); setLoading(true); }}
+              onClick={() => setReloadTick((t) => t + 1)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#2B579A] hover:bg-[#234A7E]"
             >
               Refresh
@@ -241,7 +245,7 @@ export default function GenericModulePage() {
                       {item.date || new Date().toISOString().split("T")[0]}
                     </td>
                     <td className="px-6 py-4 text-right font-bold text-foreground">
-                      {item.value || "₹1,50,000"}
+                      {item.value || "—"}
                     </td>
                   </tr>
                 ))}

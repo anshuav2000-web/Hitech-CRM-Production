@@ -279,6 +279,18 @@ CREATE INDEX IF NOT EXISTS ix_c_notifications_body ON c_notifications USING gin 
 CREATE INDEX IF NOT EXISTS ix_c_notifications_updated_at ON c_notifications (updated_at);
 
 
+-- tasks
+CREATE TABLE IF NOT EXISTS c_tasks (
+    doc_id     text PRIMARY KEY,
+    body       jsonb NOT NULL,
+    pub_id     text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ix_c_tasks_pub_id ON c_tasks (pub_id);
+CREATE INDEX IF NOT EXISTS ix_c_tasks_body ON c_tasks USING gin (body jsonb_path_ops);
+CREATE INDEX IF NOT EXISTS ix_c_tasks_updated_at ON c_tasks (updated_at);
+
+
 -- customers
 CREATE TABLE IF NOT EXISTS c_customers (
     doc_id     text PRIMARY KEY,
@@ -541,6 +553,30 @@ CREATE TABLE IF NOT EXISTS c_reports (
 CREATE INDEX IF NOT EXISTS ix_c_reports_pub_id ON c_reports (pub_id);
 CREATE INDEX IF NOT EXISTS ix_c_reports_body ON c_reports USING gin (body jsonb_path_ops);
 CREATE INDEX IF NOT EXISTS ix_c_reports_updated_at ON c_reports (updated_at);
+
+
+-- module_records
+CREATE TABLE IF NOT EXISTS c_module_records (
+    doc_id     text PRIMARY KEY,
+    body       jsonb NOT NULL,
+    pub_id     text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ix_c_module_records_pub_id ON c_module_records (pub_id);
+CREATE INDEX IF NOT EXISTS ix_c_module_records_body ON c_module_records USING gin (body jsonb_path_ops);
+CREATE INDEX IF NOT EXISTS ix_c_module_records_updated_at ON c_module_records (updated_at);
+
+
+-- portal_access
+CREATE TABLE IF NOT EXISTS c_portal_access (
+    doc_id     text PRIMARY KEY,
+    body       jsonb NOT NULL,
+    pub_id     text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ix_c_portal_access_pub_id ON c_portal_access (pub_id);
+CREATE INDEX IF NOT EXISTS ix_c_portal_access_body ON c_portal_access USING gin (body jsonb_path_ops);
+CREATE INDEX IF NOT EXISTS ix_c_portal_access_updated_at ON c_portal_access (updated_at);
 
 
 -- suppliers
@@ -1083,6 +1119,26 @@ EXCEPTION WHEN others THEN
 END
 $crm$;
 
+-- c_module_records.id
+DO $crm$
+BEGIN
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_module_records_id ON c_module_records ((body #>> '{id}'))
+    WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_module_records_id not created: %', SQLERRM;
+END
+$crm$;
+
+-- c_portal_access.id
+DO $crm$
+BEGIN
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_portal_access_id ON c_portal_access ((body #>> '{id}'))
+    WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_portal_access_id not created: %', SQLERRM;
+END
+$crm$;
+
 -- c_users.email
 DO $crm$
 BEGIN
@@ -1287,6 +1343,12 @@ CREATE INDEX IF NOT EXISTS ix_c_reports_generated_by ON c_reports ((body #>> '{g
 
 -- c_reports.generated_at
 CREATE INDEX IF NOT EXISTS ix_c_reports_generated_at ON c_reports ((body #>> '{generated_at}'));
+
+-- c_module_records.module
+CREATE INDEX IF NOT EXISTS ix_c_module_records_module ON c_module_records ((body #>> '{module}'));
+
+-- c_portal_access.user_id
+CREATE INDEX IF NOT EXISTS ix_c_portal_access_user_id ON c_portal_access ((body #>> '{user_id}'));
 
 -- c_customers.name
 CREATE INDEX IF NOT EXISTS ix_c_customers_name ON c_customers ((body #>> '{name}'));
@@ -1657,7 +1719,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE ALL ON SEQUENCES FROM anon, aut
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 
--- Collected for reference: 864 tables in schema public matching c_*.
+-- Collected for reference: 908 tables in schema public matching c_*.
 
 -- ===========================================================================
 -- Done. Verify with:

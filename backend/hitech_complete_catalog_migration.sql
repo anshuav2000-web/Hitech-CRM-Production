@@ -3857,12 +3857,47 @@ ON CONFLICT (doc_id) DO UPDATE SET
   pub_id = EXCLUDED.pub_id,
   updated_at = now();
 
--- Ensure pgschema.py catalog indexes exist
-CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_id ON c_brands ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_name ON c_brands ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_id ON c_product_categories ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_name ON c_product_categories ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
-CREATE UNIQUE INDEX IF NOT EXISTS ux_c_products_id ON c_products ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+-- Ensure pgschema.py catalog indexes exist (use constraints for ON CONFLICT compatibility)
+DO $crm$
+BEGIN
+    ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_id UNIQUE ((body #>> '{id}'));
+EXCEPTION WHEN duplicate_object THEN
+    NULL;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_name UNIQUE ((body #>> '{name}'));
+EXCEPTION WHEN duplicate_object THEN
+    NULL;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_id UNIQUE ((body #>> '{id}'));
+EXCEPTION WHEN duplicate_object THEN
+    NULL;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_name UNIQUE ((body #>> '{name}'));
+EXCEPTION WHEN duplicate_object THEN
+    NULL;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    ALTER TABLE c_products ADD CONSTRAINT ux_c_products_id UNIQUE ((body #>> '{id}'));
+EXCEPTION WHEN duplicate_object THEN
+    NULL;
+END
+$crm$;
+
 CREATE INDEX IF NOT EXISTS ix_c_products_brand_id ON c_products ((body #>> '{brand_id}'));
 CREATE INDEX IF NOT EXISTS ix_c_products_category_id ON c_products ((body #>> '{category_id}'));
 CREATE INDEX IF NOT EXISTS ix_c_products_status ON c_products ((body #>> '{status}'));

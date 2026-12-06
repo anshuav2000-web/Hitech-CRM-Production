@@ -121,6 +121,9 @@ COLLECTIONS: List[str] = [
     "projects",
     "project_documents",
     "reports",
+    # -- Generic ERP modules & customer portal ----------------------------
+    "module_records",
+    "portal_access",
     # -- Suppliers --------------------------------------------------------
     "suppliers",
     "brand_requests",
@@ -182,6 +185,8 @@ UNIQUE_PUB_ID: List[str] = [
     "inventory",
     "reports",
     "sales_targets",
+    "module_records",
+    "portal_access",
 ]
 
 # Collections that hold no rows of their own and are excluded from the
@@ -292,6 +297,8 @@ def _indexes() -> List[Index]:
         Index("sales_targets", ["user_id"]),
         Index("reports", ["generated_by"]),
         Index("reports", ["generated_at"]),
+        Index("module_records", ["module"]),
+        Index("portal_access", ["user_id"]),
         # -- customers ----------------------------------------------------
         Index("customers", ["name"]),
         Index("customers", ["email"]),

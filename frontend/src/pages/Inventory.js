@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { api, formatApiError } from "@/lib/api";
 import { Package, Search } from "lucide-react";
 
 const STATUS_COLORS = { in_stock: "#16A34A", in_transit: "#2563EB", reserved: "#D97706", sold: "#64748B" };
@@ -9,13 +9,19 @@ export default function Inventory() {
   const [units, setUnits] = useState([]);
   const [activeProduct, setActiveProduct] = useState(null);
   const [search, setSearch] = useState("");
+  const [error, setError] = useState("");
 
-  const load = () => api.get("/inventory/summary").then((r) => setSummary(r.data));
+  const load = () =>
+    api.get("/inventory/summary")
+      .then((r) => { setSummary(r.data || []); setError(""); })
+      .catch((e) => setError(formatApiError(e)));
   useEffect(() => { load(); }, []);
 
   useEffect(() => {
     if (activeProduct) {
-      api.get("/inventory", { params: { product_id: activeProduct.id } }).then((r) => setUnits(r.data));
+      api.get("/inventory", { params: { product_id: activeProduct.id } })
+        .then((r) => setUnits(r.data || []))
+        .catch((e) => setError(formatApiError(e)));
     }
   }, [activeProduct]);
 
@@ -39,6 +45,12 @@ export default function Inventory() {
         <h1 className="font-display text-4xl font-bold tracking-tighter text-foreground">Inventory</h1>
         <p className="text-sm text-muted-foreground mt-1">Live stock by product + serial number drilldown.</p>
       </header>
+
+      {error && (
+        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
         <Card label="In Stock" value={totals.in_stock} color="#16A34A" testid="inv-instock" />
