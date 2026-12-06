@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api } from "@/lib/api";
+import { api, formatApiError } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Plus, Copy, Download, FileCode, ShoppingBag, FolderKanban, Receipt, CheckCircle2, Send, Eye, Pencil, Trash2 } from "lucide-react";
 import PdfPreviewModal from "@/components/PdfPreviewModal";
@@ -24,15 +24,16 @@ export default function Quotations() {
   const [quotes, setQuotes] = useState([]);
   const [leads, setLeads] = useState([]);
   const [msg, setMsg] = useState("");
+  const [err, setErr] = useState("");
   const [previewTarget, setPreviewTarget] = useState(null);
 
   const load = () => Promise.all([
-    api.get("/quotations"),
-    api.get("/leads")
+    api.get("/quotations").catch(() => ({ data: [] })),
+    api.get("/leads").catch(() => ({ data: [] }))
   ]).then(([q, l]) => {
     setQuotes(q.data || []);
     setLeads(l.data || []);
-  });
+  }).catch(() => setErr("Failed to load quotations"));
 
   useEffect(() => { load(); }, []);
 
@@ -44,8 +45,13 @@ export default function Quotations() {
   const totalVal = quotes.reduce((s, q) => s + Number(q.total || 0), 0);
 
   const changeStatus = async (id, status) => {
-    await api.patch(`/quotations/${id}`, { status });
-    load();
+    try {
+      await api.patch(`/quotations/${id}`, { status });
+      setMsg(`Quotation status updated to ${status}.`);
+      load();
+    } catch (e) {
+      setErr(formatApiError(e));
+    }
   };
 
   const deleteQuote = async (id, quoteNo) => {

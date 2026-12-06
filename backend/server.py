@@ -7458,6 +7458,22 @@ async def portal_me(user: dict = Depends(get_current_user)):
     }
 
 
+@api.post("/portal/me", status_code=201)
+async def portal_me_create(payload: dict, user: dict = Depends(get_current_user)):
+    record = {
+        "id": str(uuid.uuid4()),
+        "user_id": user.get("id"),
+        "email": user.get("email"),
+        "customer_name": payload.get("customer_name", ""),
+        "last_login": payload.get("last_login", ""),
+        "invoices_count": int(payload.get("invoices_count") or 0),
+        "tickets_count": int(payload.get("tickets_count") or 0),
+        "created_at": datetime.utcnow().isoformat(),
+    }
+    await db.portal_access.insert_one(record)
+    return record
+
+
 # ---------- HiTech AVL Process Flow: New Endpoints ----------
 
 # ---------- Lead Qualification (BANT) ----------
