@@ -23,11 +23,18 @@ cd "$(dirname "$0")"   # → backend/
 
 : "${DATABASE_URL:?DATABASE_URL is not set. Export it with the Supabase Direct (session) connection string before running this script.}"
 
+# Extract PGPASSWORD from DATABASE_URL if not already set
+if [ -z "${PGPASSWORD:-}" ]; then
+  PGPASSWORD="${DATABASE_URL##*:}"
+  PGPASSWORD="${PGPASSWORD%%@*}"
+  export PGPASSWORD
+fi
+
 echo "DATABASE_URL: ${DATABASE_URL:0:8}****@${DATABASE_URL##*@}"
 
 # 1) Apply the schema (idempotent, additive, never drops data).
 echo "=== Step 1: applying Supabase schema ==="
-python -m pgbootstrap --schema
+python pgbootstrap.py --schema
 
 # 2) Load all demo/brand data seeds.
 echo ""
@@ -36,7 +43,7 @@ for seed in seed_demo seed_lacoustics seed_digico seed_digico_packages \
             seed_full_demo seed_lacoustics_packages seed_ops; do
   if [ -f "$seed.py" ]; then
     echo "--- $seed.py ---"
-    python -m "$seed"
+    python "$seed.py"
   fi
 done
 

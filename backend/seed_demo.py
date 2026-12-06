@@ -11,7 +11,6 @@ import bcrypt
 from datetime import datetime, timezone, timedelta
 from dotenv import load_dotenv
 
-load_dotenv("/app/backend/.env")
 load_dotenv()
 
 random.seed(7)
@@ -283,4 +282,5 @@ async def main():
     await pool.close()
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
