@@ -31,13 +31,16 @@ RUN printf '%s\n' \
   '#!/bin/sh' \
   'set -e' \
   'echo "Preparing the PostgreSQL schema..."' \
-  'python -m pgbootstrap || echo "WARNING: schema bootstrap failed; the API will report the error"' \
+  'python pgbootstrap.py || echo "WARNING: schema bootstrap failed; the API will report the error"' \
   'exec "$@"' \
   > /entrypoint.sh && chmod +x /entrypoint.sh && chown crm:crm /entrypoint.sh
 
 USER crm
 
 EXPOSE 8000
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=5 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/')" || exit 1
 
 # First boot: create the schema and import the backup before the API accepts traffic.
 # Re-running is safe (CREATE TABLE IF NOT EXISTS, and rows are skipped by _id), so a
@@ -46,7 +49,7 @@ RUN printf '%s\n' \
   '#!/bin/sh' \
   'set -e' \
   'echo "Preparing the PostgreSQL schema..."' \
-  'python -m pgbootstrap || echo "WARNING: schema bootstrap failed; the API will report the error"' \
+  'python pgbootstrap.py || echo "WARNING: schema bootstrap failed; the API will report the error"' \
   'exec "$@"' \
   > /entrypoint.sh && chmod +x /entrypoint.sh
 
