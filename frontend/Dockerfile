@@ -11,7 +11,7 @@ WORKDIR /app
 # Baked into the bundle at build time, so it must be a public URL, never a secret.
 ARG REACT_APP_BACKEND_URL
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
-ENV GENERCI_SKIP_AUTOINSTALL=true
+ENV GENERATE_SOURCEMAP=false
 
 COPY package.json package-lock.json* ./
 # `--legacy-peer-deps` is required, not a shortcut: the committed lockfile pins
