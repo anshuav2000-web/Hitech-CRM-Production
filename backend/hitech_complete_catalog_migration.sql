@@ -3857,44 +3857,44 @@ ON CONFLICT (doc_id) DO UPDATE SET
   pub_id = EXCLUDED.pub_id,
   updated_at = now();
 
--- Ensure pgschema.py catalog indexes exist (use constraints for ON CONFLICT compatibility)
+-- Ensure pgschema.py catalog indexes exist (use unique indexes for ON CONFLICT compatibility)
 DO $crm$
 BEGIN
-    ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_id UNIQUE ((body #>> '{id}'));
-EXCEPTION WHEN duplicate_object THEN
-    NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_id ON c_brands ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_brands_id not created: %', SQLERRM;
 END
 $crm$;
 
 DO $crm$
 BEGIN
-    ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_name UNIQUE ((body #>> '{name}'));
-EXCEPTION WHEN duplicate_object THEN
-    NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_name ON c_brands ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_brands_name not created: %', SQLERRM;
 END
 $crm$;
 
 DO $crm$
 BEGIN
-    ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_id UNIQUE ((body #>> '{id}'));
-EXCEPTION WHEN duplicate_object THEN
-    NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_id ON c_product_categories ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_product_categories_id not created: %', SQLERRM;
 END
 $crm$;
 
 DO $crm$
 BEGIN
-    ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_name UNIQUE ((body #>> '{name}'));
-EXCEPTION WHEN duplicate_object THEN
-    NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_name ON c_product_categories ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_product_categories_name not created: %', SQLERRM;
 END
 $crm$;
 
 DO $crm$
 BEGIN
-    ALTER TABLE c_products ADD CONSTRAINT ux_c_products_id UNIQUE ((body #>> '{id}'));
-EXCEPTION WHEN duplicate_object THEN
-    NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_products_id ON c_products ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_products_id not created: %', SQLERRM;
 END
 $crm$;
 
