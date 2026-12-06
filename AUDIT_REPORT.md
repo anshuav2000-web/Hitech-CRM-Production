@@ -25,6 +25,8 @@ Working tree: clean (committed at `092aede`)
 | Total bugs identified | 13 |
 | Total bugs fixed | 13 |
 | Total issues remaining | 1 (database connectivity blocked) |
+| Git branch | main (pushed to origin/main) |
+| Deployment | NOT PERFORMED |
 | Total tests executed | 1 (frontend production build) |
 | Total tests passed | 1 |
 | Total tests failed | 0 |
@@ -86,7 +88,7 @@ Working tree: clean (committed at `092aede`)
 | `/leads` | GET | `GET /api/leads` | ✓ | PASS |
 | `/products` | GET | `GET /api/products` | ✓ | PASS |
 | `/calendar` | GET/POST | NO BACKEND ROUTE | ✗ | **FIXED → `/api/events`** |
-| `/customer-portal` | GET/POST | `GET /api/portal/me` only | ✗ | **FIXED → `/api/portal/me`** |
+| `/portal/me` | POST | NO BACKEND ROUTE | ✗ | **FIXED → Added POST /portal/me to backend/server.py** |
 | `/customers` | GET/POST | `GET/POST /api/customers` | ✓ | PASS |
 | `/contacts` | GET/POST | `GET/POST /api/contacts` | ✓ | PASS |
 | `/projects` | GET/POST | `GET/POST /api/projects` | ✓ | PASS |
