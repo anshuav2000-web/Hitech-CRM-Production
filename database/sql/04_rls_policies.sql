@@ -1,0 +1,31 @@
+-- ===========================================================================
+-- 04_rls_policies.sql -- Row Level Security Policies
+-- Source: backend/pgschema.py
+-- ===========================================================================
+
+-- RLS is intentionally DISABLED for all CRM tables.
+-- The backend authenticates every request via JWT (get_current_user in server.py)
+-- and connects to PostgreSQL as the 'postgres' superuser role, which bypasses RLS.
+-- Enabling RLS would add no protection while making every query appear filtered
+-- when it is not. Authorization is enforced in the FastAPI layer via the
+-- permission system (backend/permissions.py).
+
+-- If RLS were to be enabled in the future, policies would follow this pattern:
+--
+-- ALTER TABLE c_leads ENABLE ROW LEVEL SECURITY;
+--
+-- CREATE POLICY leads_select_policy ON c_leads
+--     FOR SELECT USING (
+--         -- Users can see leads they own or are assigned to
+--         (body->>'assigned_to')::text = current_setting('app.current_user_id', true)
+--         OR current_setting('app.current_user_role', true) IN ('admin', 'superadmin', 'management')
+--     );
+--
+-- CREATE POLICY leads_insert_policy ON c_leads
+--     FOR INSERT WITH CHECK (true);  -- Any authenticated user can create
+--
+-- CREATE POLICY leads_update_policy ON c_leads
+--     FOR UPDATE USING (
+--         (body->>'assigned_to')::text = current_setting('app.current_user_id', true)
+--         OR current_setting('app.current_user_role', true) IN ('admin', 'superadmin', 'management')
+--     );

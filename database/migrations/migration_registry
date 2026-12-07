@@ -1,0 +1,30 @@
+# Migration Registry
+
+This file tracks applied migrations. Do not edit manually - it is updated by the migration runner.
+
+Format: one migration ID per line, in order of application.
+
+# Applied migrations:
+m001
+m002
+m003
+m004
+m005
+m006
+m007
+m008
+m009
+m010
+m011
+m012
+m013
+m014
+m015
+m016
+m017
+m018
+m019
+m020
+m021
+m022
+m023

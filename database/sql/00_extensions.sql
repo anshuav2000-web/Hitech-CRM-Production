@@ -1,0 +1,24 @@
+-- ===========================================================================
+-- Hitech AVL CRM -- Supabase PostgreSQL schema
+--
+-- GENERATED FILE -- do not edit by hand.
+-- Source of truth: backend/pgschema.py
+-- Regenerate with:  python backend/pgschema.py > backend/supabase_schema.sql
+--
+-- Apply with any of:
+--   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f backend/supabase_schema.sql
+--   Supabase dashboard -> SQL Editor -> paste this file -> Run
+--   python -m backend.pgbootstrap --schema
+--
+-- One table per application collection. The document is stored verbatim in
+-- `body` (jsonb) because the FastAPI backend is written against the Motor API
+-- and adds fields from Python migrations, not from DDL. `pub_id` mirrors the
+-- document's public `id` so the hottest query in the API -- fetch by id -- is an
+-- indexed equality instead of a JSONB walk.
+--
+-- This script is idempotent and additive. It never drops or renames anything, and
+-- a unique index that legacy duplicate data would reject is reported as a WARNING
+-- rather than aborting the run.
+-- ===========================================================================
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";

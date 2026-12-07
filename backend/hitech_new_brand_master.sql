@@ -16,53 +16,45 @@ BEGIN;
 SET LOCAL lock_timeout = '15s';
 
 -- ---------------------------------------------------------------------------
--- Ensure unique constraints on name expressions exist (for ON CONFLICT)
--- Using ALTER TABLE ... ADD CONSTRAINT which creates unique index implicitly
+-- Ensure unique indexes on name expressions exist (for ON CONFLICT)
+-- Using CREATE UNIQUE INDEX ... WHERE which is valid in PostgreSQL 16
 -- ---------------------------------------------------------------------------
 
--- c_brands: unique constraint on (body #>> '{name}')
-DO $$
+-- c_brands: unique index on (body #>> '{name}')
+DO $brands_name$
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conname = 'ux_c_brands_name' AND conrelid = 'c_brands'::regclass
-    ) THEN
-        ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_name UNIQUE ((body #>> '{name}'));
-    END IF;
-END $$;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_name ON c_brands ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_brands_name not created: %', SQLERRM;
+END
+$brands_name$;
 
--- c_brands: unique constraint on (body #>> '{id}')
-DO $$
+-- c_brands: unique index on (body #>> '{id}')
+DO $brands_id$
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conname = 'ux_c_brands_id' AND conrelid = 'c_brands'::regclass
-    ) THEN
-        ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_id UNIQUE ((body #>> '{id}'));
-    END IF;
-END $$;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_id ON c_brands ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_brands_id not created: %', SQLERRM;
+END
+$brands_id$;
 
--- c_product_categories: unique constraint on (body #>> '{name}')
-DO $$
+-- c_product_categories: unique index on (body #>> '{name}')
+DO $pcats_name$
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conname = 'ux_c_product_categories_name' AND conrelid = 'c_product_categories'::regclass
-    ) THEN
-        ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_name UNIQUE ((body #>> '{name}'));
-    END IF;
-END $$;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_name ON c_product_categories ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_product_categories_name not created: %', SQLERRM;
+END
+$pcats_name$;
 
--- c_product_categories: unique constraint on (body #>> '{id}')
-DO $$
+-- c_product_categories: unique index on (body #>> '{id}')
+DO $pcats_id$
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conname = 'ux_c_product_categories_id' AND conrelid = 'c_product_categories'::regclass
-    ) THEN
-        ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_id UNIQUE ((body #>> '{id}'));
-    END IF;
-END $$;
+    CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_id ON c_product_categories ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'index ux_c_product_categories_id not created: %', SQLERRM;
+END
+$pcats_id$;
 
 -- ---------------------------------------------------------------------------
 -- Insert 15 Excel-sourced brands into c_brands (upsert on unique name)

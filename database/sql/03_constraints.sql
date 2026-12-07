@@ -1,0 +1,37 @@
+-- ===========================================================================
+-- 03_constraints.sql -- Unique Constraints and Check Constraints
+-- Source: backend/pgschema.py (unique indexes expressed as partial unique indexes)
+-- Note: This CRM uses a document store model (JSONB). Traditional FK constraints
+-- are not used; referential integrity is maintained at the application level.
+-- Unique constraints on JSONB expressions are created as partial unique indexes
+-- in 02_indexes.sql
+-- ===========================================================================
+
+-- Unique constraints on JSONB expressions are implemented as partial unique indexes
+-- See 02_indexes.sql for: ux_c_brands_name, ux_c_products_sku, ux_c_product_categories_name,
+-- ux_c_product_attributes_name, ux_c_quotations_share_token, ux_c_purchase_orders_po_no,
+-- ux_c_invoices_invoice_no, ux_c_projects_project_no
+
+-- Example of how unique constraints are created (already in 02_indexes.sql):
+-- DO $crm$
+-- BEGIN
+--     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_name ON c_brands ((body #>> '{name}'))
+--     WHERE ((body #>> '{name}') IS NOT NULL);
+-- EXCEPTION WHEN others THEN
+--     RAISE WARNING 'index ux_c_brands_name not created: %', SQLERRM;
+-- END
+-- $crm$;
+
+-- Check constraints for enum-like fields (optional, enforced in application)
+-- These can be added if stricter database-level validation is needed:
+--
+-- ALTER TABLE c_leads ADD CONSTRAINT chk_leads_priority
+--     CHECK (body->>'priority' IN ('low', 'medium', 'high', 'urgent'));
+--
+-- ALTER TABLE c_leads ADD CONSTRAINT chk_leads_stage
+--     CHECK (body->>'stage' IN ('new', 'assigned', 'contact_attempted', 'contacted',
+--         'not_contacted', 'call_back_later', 'detailed_requirement_discussion',
+--         'interested', 'qualified', 'need_analysis', 'forward_to_design', 'drawing',
+--         'boq_creation', 'send_boq_design', 'boq_finalized', 'convert_to_quotation',
+--         'send_quotation', 'quotation_negotiation', 'quotation_rejected',
+--         'quotation_confirmed', 'po_received', 'invoice_raised', 'completed', 'lost_lead'));
