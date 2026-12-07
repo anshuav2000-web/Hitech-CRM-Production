@@ -3,7 +3,8 @@ import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { api, formatApiError } from "@/lib/api";
 import { useBrands } from "@/context/BrandContext";
 import {
-  ArrowLeft, Plus, Trash2, Search, Save, FileEdit, Sparkles, CheckCircle2
+  ArrowLeft, Plus, Trash2, Search, Save, FileEdit, Sparkles, CheckCircle2,
+  AlertCircle, Loader2
 } from "lucide-react";
 
 const TEMPLATES = [
@@ -52,8 +53,12 @@ export default function QuotationBuilder() {
   const [aiRecommendations, setAiRecommendations] = useState([]);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
+    setLoading(true);
+    setLoadError("");
     Promise.all([
       api.get("/leads"),
       api.get("/products"),
@@ -62,6 +67,10 @@ export default function QuotationBuilder() {
       setLeads(l.data || []);
       setProducts(p.data || []);
       setPackages(pk.data || []);
+    }).catch((e) => {
+      setLoadError(formatApiError(e));
+    }).finally(() => {
+      setLoading(false);
     });
   }, []);
 
@@ -72,6 +81,45 @@ export default function QuotationBuilder() {
       setActiveBrand((firstUnlocked || brands[0]).name);
     }
   }, [brands, activeBrand]);
+
+  // Show loading state while initial data loads
+  if (loading) {
+    return (
+      <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="quote-builder-page">
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="flex flex-col items-center gap-4 text-slate-600">
+            <Loader2 className="w-10 h-10 text-sky-600 animate-spin" />
+            <p className="text-lg font-medium">Loading Quotation Engine...</p>
+            <p className="text-sm">Fetching leads, products, and packages</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state if data loading failed
+  if (loadError) {
+    return (
+      <div className="p-6 lg:p-10 max-w-[1600px] mx-auto space-y-6 bg-white text-slate-900 min-h-screen" data-testid="quote-builder-page">
+        <div className="p-6 bg-rose-50 border border-rose-200 rounded-xl text-rose-700">
+          <div className="flex items-center gap-3 mb-4">
+            <AlertCircle className="w-6 h-6 text-rose-600 flex-shrink-0" />
+            <h3 className="text-lg font-bold">Failed to Load Quotation Engine</h3>
+          </div>
+          <p className="text-sm mb-4">{loadError}</p>
+          <div className="text-xs text-rose-600 mb-4">
+            Common causes: Database not seeded, network error, or authentication expired.
+          </div>
+          <button
+            onClick={() => window.location.reload()}
+            className="px-4 py-2 bg-rose-600 text-white rounded-lg text-sm font-bold hover:bg-rose-500 transition-all"
+          >
+            Retry Loading
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // Preload from existing quotation
   useEffect(() => {
@@ -361,6 +409,16 @@ export default function QuotationBuilder() {
                     ))}
                   </div>
                 )}
+                {showLeadList && filteredLeads.length === 0 && leads.length > 0 && (
+                  <div className="absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-60 overflow-y-auto p-4 text-center text-sm text-slate-500">
+                    No leads match your search
+                  </div>
+                )}
+                {showLeadList && leads.length === 0 && (
+                  <div className="absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl max-h-60 overflow-y-auto p-4 text-center text-sm text-slate-500">
+                    No leads in database. Create leads in the Leads module.
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -385,20 +443,27 @@ export default function QuotationBuilder() {
 
             {/* Brand Filter Ribbons */}
             <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-              {brands.map((b) => (
-                <button
-                  key={b.id || b.name}
-                  onClick={() => !b.locked && setActiveBrand(b.name)}
-                  disabled={b.locked}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
-                    activeBrand === b.name
-                      ? "bg-slate-900 text-white border-slate-900 shadow-xs"
-                      : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
-                  }`}
-                >
-                  {b.name}
-                </button>
-              ))}
+              {brands.length === 0 ? (
+                <div className="flex items-center gap-2 px-3.5 py-2 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>No brands loaded. Check database seeding.</span>
+                </div>
+              ) : (
+                brands.map((b) => (
+                  <button
+                    key={b.id || b.name}
+                    onClick={() => !b.locked && setActiveBrand(b.name)}
+                    disabled={b.locked}
+                    className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
+                      activeBrand === b.name
+                        ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                        : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
+                    }`}
+                  >
+                    {b.name}
+                  </button>
+                ))
+              )}
             </div>
 
             {/* Product / Package Mode Switcher & Search */}
@@ -433,55 +498,75 @@ export default function QuotationBuilder() {
             {/* Catalog List View */}
             <div className="max-h-[450px] overflow-y-auto no-scrollbar space-y-3 pt-2">
               {browseMode === "products" ? (
-                Object.entries(groupedProducts).map(([cat, prods]) => (
-                  <div key={cat} className="space-y-2">
-                    <div className="text-[10px] font-extrabold uppercase tracking-widest text-sky-700 border-b border-slate-100 pb-1">{cat}</div>
-                    <div className="grid grid-cols-1 gap-2">
-                      {prods.map((p) => (
-                        <div
-                          key={p.id}
-                          onClick={() => addProduct(p)}
-                          className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-all cursor-pointer group"
-                        >
-                          <div className="space-y-0.5">
-                            <div className="text-xs font-bold text-slate-900 group-hover:text-sky-700 transition-colors">{p.name}</div>
-                            <div className="text-[10px] text-slate-500 font-mono">Model: {p.model || "N/A"} · Stock: {p.stock_quantity || 10} units</div>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <div className="text-right">
-                              <span className="text-[9px] uppercase text-slate-400 block font-bold">{pricingTier}</span>
-                              <span className="font-display text-xs font-extrabold text-slate-900">₹{Number(getPriceForTier(p, pricingTier)).toLocaleString("en-IN")}</span>
-                            </div>
-                            <div className="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition-all">
-                              <Plus className="w-4 h-4" />
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                visibleProducts.length === 0 ? (
+                  <div className="text-center py-10 text-slate-500 text-xs border border-dashed border-slate-200 rounded-xl p-6 font-medium">
+                    {products.length === 0
+                      ? "No products in database. Run seed scripts to populate catalogue."
+                      : activeBrand
+                        ? `No products found for ${activeBrand}. Select a different brand or check data seeding.`
+                        : "Select a brand to view products."}
                   </div>
-                ))
-              ) : (
-                <div className="grid grid-cols-1 gap-2">
-                  {visiblePackages.map((pkg) => (
-                    <div
-                      key={pkg.id}
-                      onClick={() => addPackage(pkg)}
-                      className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-all cursor-pointer group"
-                    >
-                      <div className="space-y-0.5">
-                        <div className="text-xs font-bold text-slate-900 group-hover:text-sky-700">{pkg.name}</div>
-                        <div className="text-[10px] text-slate-500">Bundle SKU: {pkg.sku || "N/A"}</div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-display text-xs font-extrabold text-slate-900">₹{Number(pkg.fixed_price_inr || pkg.estimated_total || 0).toLocaleString("en-IN")}</span>
-                        <div className="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center">
-                          <Plus className="w-4 h-4" />
-                        </div>
+                ) : (
+                  Object.entries(groupedProducts).map(([cat, prods]) => (
+                    <div key={cat} className="space-y-2">
+                      <div className="text-[10px] font-extrabold uppercase tracking-widest text-sky-700 border-b border-slate-100 pb-1">{cat}</div>
+                      <div className="grid grid-cols-1 gap-2">
+                        {prods.map((p) => (
+                          <div
+                            key={p.id}
+                            onClick={() => addProduct(p)}
+                            className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-all cursor-pointer group"
+                          >
+                            <div className="space-y-0.5">
+                              <div className="text-xs font-bold text-slate-900 group-hover:text-sky-700 transition-colors">{p.name}</div>
+                              <div className="text-[10px] text-slate-500 font-mono">Model: {p.model || "N/A"} · Stock: {p.stock_quantity || 10} units</div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <div className="text-right">
+                                <span className="text-[9px] uppercase text-slate-400 block font-bold">{pricingTier}</span>
+                                <span className="font-display text-xs font-extrabold text-slate-900">₹{Number(getPriceForTier(p, pricingTier)).toLocaleString("en-IN")}</span>
+                              </div>
+                              <div className="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center transition-all">
+                                <Plus className="w-4 h-4" />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  ))}
-                </div>
+                  ))
+                )
+              ) : (
+                visiblePackages.length === 0 ? (
+                  <div className="text-center py-10 text-slate-500 text-xs border border-dashed border-slate-200 rounded-xl p-6 font-medium">
+                    {packages.length === 0
+                      ? "No packages in database. Create packages in the Packages module."
+                      : activeBrand
+                        ? `No packages found for ${activeBrand}.`
+                        : "Select a brand to view packages."}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-2">
+                    {visiblePackages.map((pkg) => (
+                      <div
+                        key={pkg.id}
+                        onClick={() => addPackage(pkg)}
+                        className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition-all cursor-pointer group"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="text-xs font-bold text-slate-900 group-hover:text-sky-700">{pkg.name}</div>
+                          <div className="text-[10px] text-slate-500">Bundle SKU: {pkg.sku || "N/A"}</div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-display text-xs font-extrabold text-slate-900">₹{Number(pkg.fixed_price_inr || pkg.estimated_total || 0).toLocaleString("en-IN")}</span>
+                          <div className="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center">
+                            <Plus className="w-4 h-4" />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )
               )}
             </div>
           </div>
