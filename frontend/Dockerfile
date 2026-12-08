@@ -12,6 +12,10 @@ WORKDIR /app
 ARG REACT_APP_BACKEND_URL
 ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 ENV GENERATE_SOURCEMAP=false
+# Increase Node.js heap memory for the CRA/webpack production build.
+# Alpine containers default to a low heap limit; the webpack build for this
+# CRM (40+ pages, heavy component tree) exceeds it without this override.
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 COPY package.json package-lock.json* ./
 # `--legacy-peer-deps` is required, not a shortcut: the committed lockfile pins
