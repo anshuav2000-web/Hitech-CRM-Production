@@ -99,6 +99,8 @@ COLLECTIONS: List[str] = [
     "customers",
     "contacts",
     "project_contacts",
+    # -- Departments & Team -----------------------------------------------
+    "departments",
     # -- Catalogue --------------------------------------------------------
     "products",
     "brands",
@@ -160,6 +162,7 @@ UNIQUE_PUB_ID: List[str] = [
     "leads",
     "customers",
     "contacts",
+    "departments",
     "products",
     "brands",
     "product_categories",
@@ -241,6 +244,8 @@ def _indexes() -> List[Index]:
         Index("users", ["email"], unique=True, where=_U("email")),
         Index("users", ["role"]),
         Index("users", ["name"]),
+        Index("users", ["department"]),
+        Index("users", ["reporting_manager"]),
         Index("roles", ["name"], unique=True, where=_U("name")),
         Index("settings", ["key"], unique=True, where=_U("key")),
         Index("crm_config_sets", ["key"], unique=True, where=_U("key")),
@@ -324,6 +329,8 @@ def _indexes() -> List[Index]:
         Index("amcs", ["status"]),
         Index("amcs", ["end_date"]),
         Index("amcs", ["customer_id"]),
+        # -- departments --------------------------------------------------
+        Index("departments", ["name"], unique=True, where=_U("name")),
         # -- quotations / orders / delivery ------------------------------
         Index("quotations", ["lead_id"]),
         Index("quotations", ["created_by"]),

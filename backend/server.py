@@ -6,6 +6,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 import os
 import re
+import io
 import uuid
 import logging
 import unicodedata
@@ -370,6 +371,9 @@ class UserCreate(BaseModel):
     phone: Optional[str] = None
     extension: Optional[str] = None
     allowed_brands: Optional[List[str]] = None
+    employee_id: Optional[str] = None
+    reporting_manager: Optional[str] = None
+    is_active: Optional[bool] = True
 
 class UserUpdate(BaseModel):
     name: Optional[str] = None
@@ -381,6 +385,14 @@ class UserUpdate(BaseModel):
     extension: Optional[str] = None
     allowed_brands: Optional[List[str]] = None
     password: Optional[str] = None
+    employee_id: Optional[str] = None
+    reporting_manager: Optional[str] = None
+    is_active: Optional[bool] = None
+
+
+class DepartmentCreate(BaseModel):
+    name: str
+    description: Optional[str] = None
     # Deactivating is the reversible counterpart to deleting: the account stops
     # authenticating but keeps every record it created.
     is_active: Optional[bool] = None
@@ -480,12 +492,15 @@ class QuotationLine(BaseModel):
     accessories: List[str] = []
 
 class QuotationCreate(BaseModel):
-    lead_id: str
+    lead_id: Optional[str] = None
+    customer_id: Optional[str] = None
+    project_id: Optional[str] = None
     items: List[QuotationLine]
     template_type: Optional[str] = "Corporate"  # Corporate / Government / Rental / Hospitality / System Integration
     shipping_charges: float = 0.0
     installation_charges: float = 0.0
     amc_charges: float = 0.0
+    gst_pct: float = 18.0
     valid_until: Optional[datetime] = None
     terms: Optional[str] = None
     executive_summary: Optional[str] = None
@@ -1472,9 +1487,38 @@ async def users_roster(_: dict = Depends(get_current_user)):
     return docs
 
 @api.get("/users")
-async def list_users(_: dict = Depends(require_admin)):
-    docs = await db.users.find({}, {"_id": 0, "password_hash": 0}).to_list(500)
-    return docs
+async def list_users(
+    user: dict = Depends(require_admin),
+    limit: int = 50,
+    offset: int = 0,
+    search: Optional[str] = None,
+    department: Optional[str] = None,
+    role: Optional[str] = None,
+    is_active: Optional[bool] = None
+):
+    """List users with pagination, search, and filters."""
+    q: dict = {}
+    if search:
+        term = re.escape(str(search)[:80])
+        q["$or"] = [
+            {"name": {"$regex": term, "$options": "i"}},
+            {"email": {"$regex": term, "$options": "i"}},
+            {"extension": {"$regex": term, "$options": "i"}},
+            {"phone": {"$regex": term, "$options": "i"}},
+            {"department": {"$regex": term, "$options": "i"}},
+            {"designation": {"$regex": term, "$options": "i"}},
+            {"employee_id": {"$regex": term, "$options": "i"}},
+        ]
+    if department:
+        q["department"] = department
+    if role:
+        q["role"] = role
+    if is_active is not None:
+        q["is_active"] = is_active
+
+    total = await db.users.count_documents(q)
+    docs = await db.users.find(q, {"_id": 0, "password_hash": 0}).skip(offset).limit(limit).to_list(limit)
+    return {"users": docs, "total": total, "limit": limit, "offset": offset}
 
 @api.post("/users", status_code=201)
 async def create_user(payload: UserCreate, user: dict = Depends(require_user_manager)):
@@ -1483,6 +1527,16 @@ async def create_user(payload: UserCreate, user: dict = Depends(require_user_man
         raise HTTPException(status_code=400, detail="Email already exists")
     if payload.role not in await _known_role_names():
         raise HTTPException(status_code=400, detail=f"Unknown role '{payload.role}'")
+    # Validate reporting_manager if provided
+    if payload.reporting_manager:
+        mgr = await db.users.find_one({"id": payload.reporting_manager}, {"_id": 0, "id": 1})
+        if not mgr:
+            raise HTTPException(status_code=400, detail="Reporting manager not found")
+    # Validate employee_id uniqueness if provided
+    if payload.employee_id:
+        existing = await db.users.find_one({"employee_id": payload.employee_id}, {"_id": 0, "id": 1})
+        if existing:
+            raise HTTPException(status_code=400, detail=f"Employee ID '{payload.employee_id}' already exists")
     new = {
         "id": str(uuid.uuid4()),
         "name": payload.name,
@@ -1494,11 +1548,10 @@ async def create_user(payload: UserCreate, user: dict = Depends(require_user_man
         "designation": payload.designation or "Staff",
         "phone": payload.phone or "",
         "extension": payload.extension or "",
-        # An empty allow-list means unrestricted (see _allowed_brands), so a user
-        # created without picking brands is not silently locked out of the
-        # catalogue. Restriction requires an explicit non-empty list.
+        "employee_id": payload.employee_id or "",
+        "reporting_manager": payload.reporting_manager or "",
         "allowed_brands": list(payload.allowed_brands or []),
-        "is_active": True,
+        "is_active": bool(payload.is_active) if payload.is_active is not None else True,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
@@ -1543,6 +1596,8 @@ async def update_user(user_id: str, payload: UserUpdate,
     if payload.designation is not None: updates["designation"] = payload.designation
     if payload.phone is not None: updates["phone"] = payload.phone
     if payload.extension is not None: updates["extension"] = payload.extension
+    if payload.employee_id is not None: updates["employee_id"] = payload.employee_id
+    if payload.reporting_manager is not None: updates["reporting_manager"] = payload.reporting_manager
     if payload.allowed_brands is not None: updates["allowed_brands"] = list(payload.allowed_brands)
 
     if payload.role is not None and payload.role != target.get("role"):
@@ -1749,6 +1804,87 @@ async def delete_user(user_id: str, user: dict = Depends(require_user_manager)):
         summary=f"Deleted user {target.get('email')}",
     )
     return {"ok": True, "deleted": True, "deactivated": False}
+
+
+# ---------- Departments ----------
+@api.get("/departments")
+async def list_departments(user: dict = Depends(get_current_user)):
+    """List all active departments."""
+    docs = await db.departments.find(
+        {"$or": [{"is_active": {"$ne": False}}, {"is_active": {"$exists": False}}]},
+        {"_id": 0}
+    ).sort("name", 1).to_list(200)
+    return docs
+
+
+@api.post("/departments", status_code=201)
+async def create_department(payload: DepartmentCreate, user: dict = Depends(require_superadmin)):
+    """Create a new department."""
+    existing = await db.departments.find_one({"name": payload.name}, {"_id": 0, "id": 1})
+    if existing:
+        raise HTTPException(status_code=400, detail=f"Department '{payload.name}' already exists")
+    dept = {
+        "id": str(uuid.uuid4()),
+        "name": payload.name,
+        "description": payload.description or "",
+        "is_active": True,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "updated_at": datetime.now(timezone.utc).isoformat()
+    }
+    await db.departments.insert_one(dept)
+    dept.pop("_id", None)
+    await audit.record(
+        db, actor=user, action=audit.CREATE, module=audit.USERS, record_type="department",
+        record_id=dept["id"], record_label=dept["name"],
+        summary=f"Created department {dept['name']}",
+    )
+    return dept
+
+
+# ---------- User Profile ----------
+@api.get("/users/{user_id}/profile")
+async def get_user_profile(user_id: str, user: dict = Depends(require_admin)):
+    """Get detailed employee profile with role and manager enrichment."""
+    target = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+    if not target:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    # Enrich with role details
+    role = await db.roles.find_one({"name": target.get("role")}, {"_id": 0})
+    if role:
+        target["role_details"] = role
+
+    # Enrich with manager info
+    if target.get("reporting_manager"):
+        manager = await db.users.find_one(
+            {"id": target["reporting_manager"]},
+            {"_id": 0, "id": 1, "name": 1, "email": 1, "department": 1}
+        )
+        if manager:
+            target["reporting_manager_details"] = manager
+
+    # Count direct reports
+    direct_reports = await db.users.count_documents({"reporting_manager": user_id})
+    target["direct_reports_count"] = direct_reports
+
+    return target
+
+
+# ---------- Role Users ----------
+@api.get("/roles/{role_id}/users")
+async def get_role_users(role_id: str, user: dict = Depends(get_current_user)):
+    """List all employees assigned to a specific role."""
+    role = await db.roles.find_one({"id": role_id}, {"_id": 0})
+    if not role:
+        raise HTTPException(status_code=404, detail="Role not found")
+
+    role_name = role.get("name")
+    users = await db.users.find(
+        {"role": role_name},
+        {"_id": 0, "password_hash": 0}
+    ).sort("name", 1).to_list(500)
+    return {"role": role, "users": users, "count": len(users)}
+
 
 # ---------- Roles & Permissions ----------
 @api.get("/roles")
@@ -2188,7 +2324,7 @@ async def add_activity(lead_id: str, payload: ActivityCreate, user: dict = Depen
     return act
 
 # ---------- Quotations & Advanced Pricing Engine ----------
-def _compute_totals(items: List[QuotationLine], shipping: float = 0.0, installation: float = 0.0, amc: float = 0.0):
+def _compute_totals(items: List[QuotationLine], shipping: float = 0.0, installation: float = 0.0, amc: float = 0.0, gst_pct: float = 18.0):
     """The single pricing engine.
 
     Accepts either ``QuotationLine`` models (straight off a create payload) or the
@@ -2210,7 +2346,7 @@ def _compute_totals(items: List[QuotationLine], shipping: float = 0.0, installat
         disc_amount = (base * (f(i, "discount_pct") / 100.0)) + f(i, "fixed_discount")
         line_total = max(0.0, base - disc_amount)
         subtotal += line_total
-        tax += line_total * (f(i, "tax_pct") / 100.0)
+        tax += line_total * (f(i, "tax_pct", gst_pct) / 100.0)
     grand_total = subtotal + tax + shipping + installation + amc
     return round(subtotal, 2), round(tax, 2), round(grand_total, 2)
 
@@ -2370,30 +2506,55 @@ async def _advance_lead_to_quotation_stage(lead_id: str, user: dict) -> None:
 
 @api.post("/quotations", status_code=201)
 async def create_quotation(payload: QuotationCreate, user: dict = Depends(get_current_user)):
-    lead = await db.leads.find_one({"id": payload.lead_id})
-    if not lead:
-        raise HTTPException(status_code=404, detail="Lead not found")
-    if not is_admin_role(user) and lead.get("assigned_to") != user["id"]:
-        raise HTTPException(status_code=403, detail="Not assigned to you")
-    
+    # Validate at least one of lead_id or customer_id is provided
+    if not payload.lead_id and not payload.customer_id:
+        raise HTTPException(status_code=422, detail="lead_id or customer_id is required")
+
+    lead = None
+    customer = None
+    if payload.lead_id:
+        lead = await db.leads.find_one({"id": payload.lead_id})
+        if not lead:
+            raise HTTPException(status_code=404, detail="Lead not found")
+        if not is_admin_role(user) and lead.get("assigned_to") != user["id"]:
+            raise HTTPException(status_code=403, detail="Not assigned to you")
+
+    if payload.customer_id:
+        customer = await db.customers.find_one({"id": payload.customer_id})
+        if not customer:
+            raise HTTPException(status_code=404, detail="Customer not found")
+
+    # Compute totals with GST from payload
     subtotal, tax, total = _compute_totals(
-        payload.items, payload.shipping_charges, payload.installation_charges, payload.amc_charges
+        payload.items, payload.shipping_charges, payload.installation_charges, payload.amc_charges,
+        payload.gst_pct
     )
     quote_no = await _next_quote_no()
+
+    # Snapshot the addressee
+    client_name = payload.client_name if hasattr(payload, 'client_name') else None
+    company_name = payload.company_name if hasattr(payload, 'company_name') else None
+    if not client_name and lead:
+        client_name = lead.get("name")
+        company_name = lead.get("company")
+    elif not client_name and customer:
+        client_name = customer.get("name")
+        company_name = customer.get("company")
+
     q = {
         "id": str(uuid.uuid4()),
         "quote_no": quote_no,
         "lead_id": payload.lead_id,
-        # Snapshot the addressee. A quotation is a contractual document: it must keep
-        # naming the correct party even if the lead is later renamed or deleted, and
-        # the share link needs a name to render without exposing lead contact fields.
-        "client_name": lead.get("name"),
-        "company_name": lead.get("company"),
+        "customer_id": payload.customer_id,
+        "project_id": payload.project_id,
+        "client_name": client_name,
+        "company_name": company_name,
         "template_type": payload.template_type or "Corporate",
         "items": [i.model_dump() for i in payload.items],
         "shipping_charges": payload.shipping_charges,
         "installation_charges": payload.installation_charges,
         "amc_charges": payload.amc_charges,
+        "gst_pct": payload.gst_pct,
         "subtotal": subtotal,
         "tax": tax,
         "total": total,
@@ -2408,19 +2569,264 @@ async def create_quotation(payload: QuotationCreate, user: dict = Depends(get_cu
     await db.activities.insert_one({
         "id": str(uuid.uuid4()),
         "lead_id": payload.lead_id,
+        "customer_id": payload.customer_id,
         "user_id": user["id"],
         "type": "note",
         "content": f"Quotation {quote_no} [{payload.template_type}] created • Total: ₹{total:,.0f}",
         "created_at": datetime.now(timezone.utc).isoformat(),
     })
     await _fire_webhook("quotation_created", q, user)
-    await _fire_resend("quotation_created", lead, {"quotation": q})
-    # Advancing the lead used to hard-code stage="quoted", which is not one of the 24
-    # pipeline stages -- so quoting a lead silently moved it off the board entirely.
-    # The real stage is convert_to_quotation, and a closed lead is never resurrected.
-    await _advance_lead_to_quotation_stage(payload.lead_id, user)
+    if lead:
+        await _fire_resend("quotation_created", lead, {"quotation": q})
+    if payload.lead_id:
+        await _advance_lead_to_quotation_stage(payload.lead_id, user)
     q.pop("_id", None)
     return q
+
+
+# ---------- Quotation List / Detail / Update / Delete / PDF ----------
+
+class QuotationUpdate(BaseModel):
+    template_type: Optional[str] = None
+    items: Optional[List[QuotationLine]] = None
+    shipping_charges: Optional[float] = None
+    installation_charges: Optional[float] = None
+    amc_charges: Optional[float] = None
+    gst_pct: Optional[float] = None
+    valid_until: Optional[datetime] = None
+    terms: Optional[str] = None
+    executive_summary: Optional[str] = None
+    status: Optional[str] = None
+
+
+@api.get("/quotations")
+async def list_quotations(
+    user: dict = Depends(get_current_user),
+    status: Optional[str] = None,
+    lead_id: Optional[str] = None,
+    customer_id: Optional[str] = None,
+    project_id: Optional[str] = None,
+    search: Optional[str] = None,
+    limit: int = 50,
+    offset: int = 0
+):
+    """List quotations with optional filtering."""
+    q: dict = {}
+    if status:
+        q["status"] = status
+    if lead_id:
+        q["lead_id"] = lead_id
+    if customer_id:
+        q["customer_id"] = customer_id
+    if project_id:
+        q["project_id"] = project_id
+    if search:
+        term = re.escape(str(search)[:80])
+        q["$or"] = [
+            {"quote_no": {"$regex": term, "$options": "i"}},
+            {"client_name": {"$regex": term, "$options": "i"}},
+            {"company_name": {"$regex": term, "$options": "i"}},
+        ]
+
+    # Permission filtering: sales users see only their assigned leads' quotations
+    if not is_admin_role(user):
+        lead_ids = await db.leads.find({"assigned_to": user["id"]}, {"_id": 0, "id": 1}).to_list(1000)
+        lead_id_set = {l["id"] for l in lead_ids}
+        if payload_lead_ids := lead_id_set:
+            q["lead_id"] = {"$in": list(payload_lead_ids)}
+        else:
+            return []
+
+    rows = await db.quotations.find(q, {"_id": 0}).sort("created_at", -1).skip(offset).limit(limit).to_list(limit)
+
+    # Enrich with lead/customer/project names
+    enriched = []
+    for qrow in rows:
+        lead = await db.leads.find_one({"id": qrow.get("lead_id")}, {"_id": 0, "id": 1, "name": 1, "company": 1})
+        if lead:
+            qrow["lead_name"] = lead.get("name")
+            qrow["lead_company"] = lead.get("company")
+        customer = await db.customers.find_one({"id": qrow.get("customer_id")}, {"_id": 0, "id": 1, "name": 1, "company": 1})
+        if customer:
+            qrow["customer_name"] = customer.get("name")
+            qrow["customer_company"] = customer.get("company")
+        enriched.append(qrow)
+
+    return enriched
+
+
+@api.get("/quotations/{quote_id}")
+async def get_quotation(quote_id: str, user: dict = Depends(get_current_user)):
+    """Get a single quotation with enriched lead/customer/project details."""
+    q = await db.quotations.find_one({"id": quote_id}, {"_id": 0})
+    if not q:
+        raise HTTPException(status_code=404, detail="Quotation not found")
+
+    lead = await db.leads.find_one({"id": q.get("lead_id")}, {"_id": 0, "assigned_to": 1})
+    if not is_admin_role(user) and lead and lead.get("assigned_to") != user["id"]:
+        raise HTTPException(status_code=403, detail="Not assigned to you")
+
+    if q.get("lead_id"):
+        q["lead"] = await db.leads.find_one({"id": q["lead_id"]}, {"_id": 0})
+    if q.get("customer_id"):
+        q["customer"] = await db.customers.find_one({"id": q["customer_id"]}, {"_id": 0})
+    if q.get("project_id"):
+        q["project"] = await db.projects.find_one({"id": q["project_id"]}, {"_id": 0})
+
+    return q
+
+
+@api.patch("/quotations/{quote_id}")
+async def update_quotation(quote_id: str, payload: QuotationUpdate, user: dict = Depends(get_current_user)):
+    """Update a quotation (only when in draft or under_review status)."""
+    q = await db.quotations.find_one({"id": quote_id}, {"_id": 0})
+    if not q:
+        raise HTTPException(status_code=404, detail="Quotation not found")
+
+    lead = await db.leads.find_one({"id": q.get("lead_id")}, {"_id": 0, "assigned_to": 1})
+    if not is_admin_role(user) and lead and lead.get("assigned_to") != user["id"]:
+        raise HTTPException(status_code=403, detail="Not assigned to you")
+
+    if q.get("status") not in ("draft", "under_review"):
+        raise HTTPException(status_code=409, detail="Cannot modify quotation in current status")
+
+    update_data = payload.model_dump(exclude_unset=True)
+
+    # Recompute totals if items or commercial charges changed
+    if "items" in update_data or any(k in update_data for k in ("shipping_charges", "installation_charges", "amc_charges", "gst_pct")):
+        items = [QuotationLine(**i) for i in update_data.get("items", q.get("items", []))]
+        subtotal, tax, total = _compute_totals(
+            items,
+            update_data.get("shipping_charges", q.get("shipping_charges", 0.0)),
+            update_data.get("installation_charges", q.get("installation_charges", 0.0)),
+            update_data.get("amc_charges", q.get("amc_charges", 0.0)),
+            update_data.get("gst_pct", q.get("gst_pct", 18.0))
+        )
+        update_data["subtotal"] = subtotal
+        update_data["tax"] = tax
+        update_data["total"] = total
+
+    update_data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    await db.quotations.update_one({"id": quote_id}, {"$set": update_data})
+
+    updated = await db.quotations.find_one({"id": quote_id}, {"_id": 0})
+    return updated
+
+
+@api.delete("/quotations/{quote_id}")
+async def delete_quotation(quote_id: str, user: dict = Depends(get_current_user)):
+    """Delete a quotation (only when in draft status)."""
+    q = await db.quotations.find_one({"id": quote_id}, {"_id": 0})
+    if not q:
+        raise HTTPException(status_code=404, detail="Quotation not found")
+
+    lead = await db.leads.find_one({"id": q.get("lead_id")}, {"_id": 0, "assigned_to": 1})
+    if not is_admin_role(user) and lead and lead.get("assigned_to") != user["id"]:
+        raise HTTPException(status_code=403, detail="Not assigned to you")
+
+    if q.get("status") not in ("draft",):
+        raise HTTPException(status_code=409, detail="Cannot delete quotation in current status")
+
+    await db.quotations.delete_one({"id": quote_id})
+    await db.activities.insert_one({
+        "id": str(uuid.uuid4()),
+        "lead_id": q.get("lead_id"),
+        "user_id": user["id"],
+        "type": "note",
+        "content": f"Quotation {q.get('quote_no')} deleted",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    })
+    return {"ok": True, "deleted": quote_id}
+
+
+@api.get("/quotations/{quote_id}/pdf")
+async def get_quotation_pdf(quote_id: str, user: dict = Depends(get_current_user)):
+    """Generate and return a quotation PDF."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import mm
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.lib import colors
+    import io
+
+    q = await db.quotations.find_one({"id": quote_id}, {"_id": 0})
+    if not q:
+        raise HTTPException(status_code=404, detail="Quotation not found")
+
+    lead = await db.leads.find_one({"id": q.get("lead_id")}, {"_id": 0, "assigned_to": 1})
+    if not is_admin_role(user) and lead and lead.get("assigned_to") != user["id"]:
+        raise HTTPException(status_code=403, detail="Not assigned to you")
+
+    # Build PDF
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4,
+                            leftMargin=15*mm, rightMargin=15*mm,
+                            topMargin=15*mm, bottomMargin=15*mm)
+    styles = getSampleStyleSheet()
+    elements = []
+
+    # Header
+    elements.append(Paragraph("HI-TECH AUDIO & IMAGE LLP", styles["Title"]))
+    elements.append(Paragraph("Work Office: F-12, Okhla Industrial Area, Phase-1, New Delhi - 110020", styles["Normal"]))
+    elements.append(Paragraph("Email: info@hitechavl.com | Website: www.hitechavl.com", styles["Normal"]))
+    elements.append(Spacer(1, 10))
+
+    # Quotation info
+    elements.append(Paragraph(f"Quotation No: {q.get('quote_no')}", styles["Heading2"]))
+    elements.append(Paragraph(f"Date: {q.get('created_at', '')[:10]}", styles["Normal"]))
+    elements.append(Paragraph(f"Status: {q.get('status')}", styles["Normal"]))
+    elements.append(Paragraph(f"Client: {q.get('client_name', '')}", styles["Normal"]))
+    if q.get('company_name'):
+        elements.append(Paragraph(f"Company: {q.get('company_name')}", styles["Normal"]))
+    elements.append(Spacer(1, 10))
+
+    # Items table
+    table_data = [["Item", "Brand", "Qty", "Unit Price", "Discount %", "Total"]]
+    for item in q.get("items", []):
+        table_data.append([
+            item.get("product", ""),
+            item.get("brand", ""),
+            str(item.get("qty", 1)),
+            f"₹{item.get('unit_price', 0):,.0f}",
+            f"{item.get('discount_pct', 0)}%",
+            f"₹{item.get('unit_price', 0) * item.get('qty', 1) * (1 - item.get('discount_pct', 0) / 100):,.0f}",
+        ])
+
+    table = Table(table_data, colWidths=[60*mm, 30*mm, 15*mm, 25*mm, 20*mm, 25*mm])
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.skyblue),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTSIZE", (0, 0), (-1, -1), 8),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]))
+    elements.append(table)
+    elements.append(Spacer(1, 10))
+
+    # Totals
+    elements.append(Paragraph(f"Subtotal: ₹{q.get('subtotal', 0):,.2f}", styles["Normal"]))
+    elements.append(Paragraph(f"GST ({q.get('gst_pct', 18)}%): ₹{q.get('tax', 0):,.2f}", styles["Normal"]))
+    elements.append(Paragraph(f"Shipping: ₹{q.get('shipping_charges', 0):,.2f}", styles["Normal"]))
+    elements.append(Paragraph(f"Installation: ₹{q.get('installation_charges', 0):,.2f}", styles["Normal"]))
+    elements.append(Paragraph(f"AMC: ₹{q.get('amc_charges', 0):,.2f}", styles["Normal"]))
+    elements.append(Paragraph(f"<b>Grand Total: ₹{q.get('total', 0):,.2f}</b>", styles["Heading2"]))
+
+    if q.get("terms"):
+        elements.append(Spacer(1, 10))
+        elements.append(Paragraph("Terms & Conditions:", styles["Heading3"]))
+        elements.append(Paragraph(q.get("terms"), styles["Normal"]))
+
+    doc.build(elements)
+    pdf_bytes = buffer.getvalue()
+    buffer.close()
+
+    return StreamingResponse(
+        io.BytesIO(pdf_bytes),
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{q.get("quote_no", "quotation")}.pdf"'}
+    )
+
 
 # ---------- Phase 5: duplicate, share, approval ----------
 
@@ -2876,6 +3282,92 @@ async def approve_purchase_order(po_id: str, payload: PurchaseOrderApproval, use
             "created_at": now,
         })
     return {**po, **update}
+
+
+@api.get("/purchase-orders")
+async def list_purchase_orders(
+    user: dict = Depends(get_current_user),
+    limit: int = 50,
+    offset: int = 0,
+    status: Optional[str] = None,
+    direction: Optional[str] = None,
+    supplier_id: Optional[str] = None,
+    search: Optional[str] = None,
+):
+    """List purchase orders with pagination and filters."""
+    q: dict = {}
+    if status:
+        q["status"] = status
+    if direction:
+        q["direction"] = direction
+    if supplier_id:
+        q["supplier_id"] = supplier_id
+    if search:
+        term = re.escape(str(search)[:80])
+        q["$or"] = [
+            {"po_no": {"$regex": term, "$options": "i"}},
+            {"supplier_name": {"$regex": term, "$options": "i"}},
+        ]
+    total = await db.purchase_orders.count_documents(q)
+    docs = await db.purchase_orders.find(q, {"_id": 0}).sort("created_at", -1).skip(offset).limit(limit).to_list(limit)
+    return {"purchase_orders": docs, "total": total, "limit": limit, "offset": offset}
+
+
+@api.post("/purchase-orders", status_code=201)
+async def create_purchase_order(payload: PurchaseOrderCreate, user: dict = Depends(get_current_user)):
+    """Create a new purchase order."""
+    if await db.purchase_orders.find_one({"po_no": payload.po_no}, {"_id": 0, "id": 1}):
+        raise HTTPException(status_code=400, detail=f"PO number '{payload.po_no}' already exists")
+    now = datetime.now(timezone.utc).isoformat()
+    po = {
+        "id": str(uuid.uuid4()),
+        "po_no": payload.po_no,
+        "supplier_id": payload.supplier_id,
+        "supplier_name": payload.supplier_name,
+        "items": [i.model_dump() for i in payload.items],
+        "subtotal": payload.subtotal,
+        "tax": payload.tax,
+        "total": payload.total,
+        "currency": payload.currency,
+        "delivery_date": payload.delivery_date,
+        "payment_terms": payload.payment_terms,
+        "status": payload.status,
+        "approved_by": payload.approved_by,
+        "approved_at": payload.approved_at,
+        "notes": payload.notes,
+        "attachments": payload.attachments,
+        "direction": "supplier",
+        "created_by": user.get("id"),
+        "created_at": now,
+        "updated_at": now,
+    }
+    await db.purchase_orders.insert_one(po)
+    po.pop("_id", None)
+    return po
+
+
+@api.patch("/purchase-orders/{po_id}")
+async def update_purchase_order(po_id: str, payload: PurchaseOrderUpdate, user: dict = Depends(get_current_user)):
+    """Update a purchase order."""
+    po = await db.purchase_orders.find_one({"id": po_id}, {"_id": 0})
+    if not po:
+        raise HTTPException(status_code=404, detail="Purchase order not found")
+    updates = payload.model_dump(exclude_unset=True)
+    if updates:
+        updates["updated_at"] = datetime.now(timezone.utc).isoformat()
+        await db.purchase_orders.update_one({"id": po_id}, {"$set": updates})
+    updated = await db.purchase_orders.find_one({"id": po_id}, {"_id": 0})
+    return updated
+
+
+@api.delete("/purchase-orders/{po_id}")
+async def delete_purchase_order(po_id: str, user: dict = Depends(get_current_user)):
+    """Delete a purchase order."""
+    po = await db.purchase_orders.find_one({"id": po_id}, {"_id": 0})
+    if not po:
+        raise HTTPException(status_code=404, detail="Purchase order not found")
+    await db.purchase_orders.delete_one({"id": po_id})
+    return {"ok": True, "deleted": po_id}
 
 
 @api.post("/quotations/{quote_id}/convert-to-project")
@@ -5304,6 +5796,47 @@ async def create_package(payload: PackageCreate, _: dict = Depends(require_admin
 async def delete_package(pkg_id: str, _: dict = Depends(require_admin)):
     await db.packages.delete_one({"id": pkg_id})
     return {"ok": True}
+
+
+@api.get("/packages/{pkg_id}")
+async def get_package(pkg_id: str, user: dict = Depends(get_current_user)):
+    """Get a single package with enriched product details."""
+    pkg = await db.packages.find_one({"id": pkg_id}, {"_id": 0})
+    if not pkg:
+        raise HTTPException(status_code=404, detail="Package not found")
+    # Enrich items with product data
+    enriched = []
+    for it in pkg.get("items", []):
+        prod = await db.products.find_one({"id": it["product_id"]}, {"_id": 0})
+        if prod:
+            enriched.append({**it, "product": prod})
+    pkg["items"] = enriched
+    computed = round(sum(float(i["product"]["unit_price"]) * int(i["qty"]) for i in enriched), 2) if enriched else 0.0
+    pkg["estimated_total"] = computed
+    pkg["display_price"] = float(pkg.get("fixed_price_inr")) if pkg.get("fixed_price_inr") else computed
+    return pkg
+
+
+@api.patch("/packages/{pkg_id}")
+async def update_package(pkg_id: str, payload: PackageCreate, _: dict = Depends(require_admin)):
+    """Update package details and items."""
+    pkg = await db.packages.find_one({"id": pkg_id}, {"_id": 0})
+    if not pkg:
+        raise HTTPException(status_code=404, detail="Package not found")
+    updates = {
+        "brand": payload.brand,
+        "name": payload.name,
+        "description": payload.description,
+        "items": [i.model_dump() for i in payload.items],
+        "components": [c.model_dump() for c in payload.components],
+        "fixed_price_inr": payload.fixed_price_inr,
+        "sku": payload.sku,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.packages.update_one({"id": pkg_id}, {"$set": updates})
+    updated = await db.packages.find_one({"id": pkg_id}, {"_id": 0})
+    return updated
+
 
 # ---------- Shipments (PO + import tracking) ----------
 @api.get("/shipments")

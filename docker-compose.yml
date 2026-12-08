@@ -1,19 +1,8 @@
-
 # ---------------------------------------------------------------------------
-# Hitech AVL CRM — production stack for Coolify.
+# Hitech AVL CRM — Production stack with Supabase PostgreSQL
 #
-# Deploy as its own Coolify project (New Resource → Application → Docker
-# Compose).
-#
-# Request flow:
-#   Internet → Coolify (Traefik) → frontend nginx :80
-#                              → /api/* proxied to backend :8000
-#                              → backend → PostgreSQL (Supabase)
-#
-# The browser only ever talks to one origin, so no CORS preflight is involved
-# and the API never needs a public hostname. REACT_APP_BACKEND_URL stays empty.
-#
-# Supabase PostgreSQL is connected through its existing Docker network.
+# Uses external Supabase database (no local postgres container).
+# Connects directly to Supabase via DATABASE_URL.
 # ---------------------------------------------------------------------------
 
 name: hitech-avl-crm
@@ -29,42 +18,46 @@ services:
     restart: unless-stopped
 
     environment:
-      DATABASE_URL: ${DATABASE_URL:?set in Coolify env}
+      # Supabase PostgreSQL connection (set in deployment env)
+      DATABASE_URL: ${DATABASE_URL}
       DB_NAME: ${DB_NAME:-postgres}
       DB_POOL_MAX: ${DB_POOL_MAX:-10}
 
-      JWT_SECRET: ${JWT_SECRET:?set in Coolify env}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:?set in Coolify env}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set in Coolify env}
+      # Auth
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
 
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3080}
+      # CORS
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://crm.hitechavl.com}
 
-      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
-      FRONTEND_URL: ${FRONTEND_URL:-}
+      # Frontend integration
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      FRONTEND_URL: ${FRONTEND_URL}
 
       GENERATED_EMAIL_DOMAIN: ${GENERATED_EMAIL_DOMAIN:-hitechavl.com}
       TZ: ${TZ:-Asia/Kolkata}
 
       # Outbound email (Zoho SMTP)
-      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT:-587}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_SENDER: ${SMTP_SENDER:-}
-      SMTP_SENDER_NAME: ${SMTP_SENDER_NAME:-}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_SENDER: ${SMTP_SENDER}
+      SMTP_SENDER_NAME: ${SMTP_SENDER_NAME}
 
       # Integrations
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      RESEND_API_KEY: ${RESEND_API_KEY:-}
-      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      RESEND_API_KEY: ${RESEND_API_KEY}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL}
 
-      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
-      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
-      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN}
+      TWILIO_WHATSAPP_FROM: ${TWILIO_WHATSAPP_FROM}
 
-      META_APP_ID: ${META_APP_ID:-}
-      META_APP_SECRET: ${META_APP_SECRET:-}
-      META_PAGE_ID: ${META_PAGE_ID:-}
+      META_APP_ID: ${META_APP_ID}
+      META_APP_SECRET: ${META_APP_SECRET}
+      META_PAGE_ID: ${META_PAGE_ID}
 
     expose:
       - "8000"
@@ -75,13 +68,6 @@ services:
       timeout: 5s
       start_period: 30s
       retries: 5
-
-    # Connect backend to both:
-    # 1. CRM's default Docker network
-    # 2. Existing Supabase Docker network
-    networks:
-      - default
-      - supabase-net
 
   # ---------- Frontend ----------
   frontend:
@@ -104,12 +90,6 @@ services:
       backend:
         condition: service_healthy
 
-# ---------- Docker Networks ----------
+# ---------- Networks ----------
 networks:
   default:
-
-  # Existing Supabase network on the VPS.
-  # Do not create a new Supabase network.
-  supabase-net:
-    external: true
-    name: efimnuwmjj04qzcmj7c94y2u

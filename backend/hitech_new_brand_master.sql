@@ -16,18 +16,34 @@ BEGIN;
 SET LOCAL lock_timeout = '15s';
 
 -- ---------------------------------------------------------------------------
--- Ensure unique indexes + constraints on name expressions exist (for ON CONFLICT)
--- PostgreSQL requires: CREATE UNIQUE INDEX, then ALTER TABLE ADD CONSTRAINT ... USING INDEX
+-- Ensure tables exist (idempotent)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS c_brands (
+    doc_id     text PRIMARY KEY,
+    body       jsonb NOT NULL,
+    pub_id     text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS c_product_categories (
+    doc_id     text PRIMARY KEY,
+    body       jsonb NOT NULL,
+    pub_id     text,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------------
+-- Ensure unique indexes + constraints on name/id expressions exist (for ON CONFLICT)
+-- PostgreSQL 14/15 requires: CREATE UNIQUE INDEX, then ALTER TABLE ADD CONSTRAINT ... USING INDEX
+-- ON CONFLICT ON CONSTRAINT needs the constraint, not just the index.
 -- ---------------------------------------------------------------------------
 
--- c_brands: unique index + constraint on (body #>> '{name}')
-DO $brands_name$
+-- c_brands: unique index + constraint on name
+DO $brands_name_idx$
 BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_name ON c_brands ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'index ux_c_brands_name not created: %', SQLERRM;
 END
-$brands_name$;
+$brands_name_idx$;
 
 DO $brands_name_constraint$
 BEGIN
@@ -36,19 +52,15 @@ BEGIN
     ) THEN
         ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_name UNIQUE USING INDEX ux_c_brands_name;
     END IF;
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'constraint ux_c_brands_name not created: %', SQLERRM;
 END
 $brands_name_constraint$;
 
--- c_brands: unique index + constraint on (body #>> '{id}')
-DO $brands_id$
+-- c_brands: unique index + constraint on id
+DO $brands_id_idx$
 BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_id ON c_brands ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'index ux_c_brands_id not created: %', SQLERRM;
 END
-$brands_id$;
+$brands_id_idx$;
 
 DO $brands_id_constraint$
 BEGIN
@@ -57,19 +69,15 @@ BEGIN
     ) THEN
         ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_id UNIQUE USING INDEX ux_c_brands_id;
     END IF;
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'constraint ux_c_brands_id not created: %', SQLERRM;
 END
 $brands_id_constraint$;
 
--- c_product_categories: unique index + constraint on (body #>> '{name}')
-DO $pcats_name$
+-- c_product_categories: unique index + constraint on name
+DO $pcats_name_idx$
 BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_name ON c_product_categories ((body #>> '{name}')) WHERE ((body #>> '{name}') IS NOT NULL);
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'index ux_c_product_categories_name not created: %', SQLERRM;
 END
-$pcats_name$;
+$pcats_name_idx$;
 
 DO $pcats_name_constraint$
 BEGIN
@@ -78,19 +86,15 @@ BEGIN
     ) THEN
         ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_name UNIQUE USING INDEX ux_c_product_categories_name;
     END IF;
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'constraint ux_c_product_categories_name not created: %', SQLERRM;
 END
 $pcats_name_constraint$;
 
--- c_product_categories: unique index + constraint on (body #>> '{id}')
-DO $pcats_id$
+-- c_product_categories: unique index + constraint on id
+DO $pcats_id_idx$
 BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_id ON c_product_categories ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'index ux_c_product_categories_id not created: %', SQLERRM;
 END
-$pcats_id$;
+$pcats_id_idx$;
 
 DO $pcats_id_constraint$
 BEGIN
@@ -99,8 +103,6 @@ BEGIN
     ) THEN
         ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_id UNIQUE USING INDEX ux_c_product_categories_id;
     END IF;
-EXCEPTION WHEN others THEN
-    RAISE WARNING 'constraint ux_c_product_categories_id not created: %', SQLERRM;
 END
 $pcats_id_constraint$;
 
