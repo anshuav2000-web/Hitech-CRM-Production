@@ -1,17 +1,17 @@
-<# 
+<#
 .SYNOPSIS
     Local deployment script for Hi-Tech CRM (Windows PowerShell)
 .DESCRIPTION
-    Starts the complete Hi-Tech CRM stack locally using Docker Compose
-    with a local PostgreSQL database.
+    Starts Hi-Tech CRM using Docker Compose with Supabase PostgreSQL.
+    No local database container - connects directly to Supabase.
 .USAGE
     .\deploy-local.ps1
 #>
 
 param()
 
-Write-Host "Starting Hi-Tech CRM Local Deployment" -ForegroundColor Cyan
-Write-Host "========================================" -ForegroundColor Cyan
+Write-Host "Starting Hi-Tech CRM Local Deployment (Supabase)" -ForegroundColor Cyan
+Write-Host "=====================================================" -ForegroundColor Cyan
 
 # Check if .env exists
 if (-not (Test-Path ".env")) {
@@ -32,43 +32,51 @@ if (Test-Path ".env") {
     }
 }
 
+# Verify DATABASE_URL is set
+if (-not $env:DATABASE_URL) {
+    Write-Host "ERROR: DATABASE_URL not set in .env" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "Using Supabase: $($env:DATABASE_URL -replace '://.*@', '://***@')" -ForegroundColor Cyan
+
 Write-Host "Building and starting containers..." -ForegroundColor Cyan
-docker compose -f docker-compose.yml -f docker-compose.local.yml up --build -d
+docker compose -f docker-compose.yml up --build -d
 
 Write-Host ""
-Write-Host "Waiting for services to be healthy..." -ForegroundColor Yellow
+Write-Host "Waiting for backend to be healthy..." -ForegroundColor Yellow
 Start-Sleep -Seconds 5
 
-# Wait for postgres
-Write-Host "Checking PostgreSQL..." -ForegroundColor Cyan
+# Wait for backend health
 $maxRetries = 30
 $retry = 0
 while ($retry -lt $maxRetries) {
-    $result = docker compose -f docker-compose.yml -f docker-compose.local.yml exec -T postgres pg_isready -U crm_user -d hitech_crm 2>$null
+    $result = docker compose -f docker-compose.yml exec -T backend python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" 2>$null
     if ($LASTEXITCODE -eq 0) {
-        Write-Host "PostgreSQL is ready" -ForegroundColor Green
+        Write-Host "Backend is ready" -ForegroundColor Green
         break
     }
-    Write-Host "   Waiting for PostgreSQL... ($retry/$maxRetries)" -ForegroundColor Yellow
+    Write-Host "   Waiting for backend... ($retry/$maxRetries)" -ForegroundColor Yellow
     Start-Sleep -Seconds 2
     $retry++
 }
 
 if ($retry -ge $maxRetries) {
-    Write-Host "PostgreSQL failed to start in time" -ForegroundColor Red
+    Write-Host "Backend failed to start in time" -ForegroundColor Red
+    docker compose -f docker-compose.yml logs backend
     exit 1
 }
 
-# Run database bootstrap
-Write-Host "Running database schema bootstrap..." -ForegroundColor Cyan
-docker compose -f docker-compose.yml -f docker-compose.local.yml exec -T backend python -m pgbootstrap
+# Run database bootstrap against Supabase
+Write-Host "Running database schema bootstrap against Supabase..." -ForegroundColor Cyan
+docker compose -f docker-compose.yml exec -T backend python -m pgbootstrap
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Bootstrap completed with warnings (this is normal on first run)" -ForegroundColor Yellow
 }
 
 Write-Host ""
 Write-Host "Deployment Complete!" -ForegroundColor Green
-Write-Host "========================================" -ForegroundColor Green
+Write-Host "=====================================================" -ForegroundColor Green
 
 $frontendPort = if ($env:FRONTEND_PORT) { $env:FRONTEND_PORT } else { '3080' }
 $adminEmail = if ($env:ADMIN_EMAIL) { $env:ADMIN_EMAIL } else { 'admin@local.dev' }
@@ -77,14 +85,14 @@ $adminPassword = if ($env:ADMIN_PASSWORD) { $env:ADMIN_PASSWORD } else { 'admin1
 Write-Host "Frontend: http://localhost:$frontendPort" -ForegroundColor Cyan
 Write-Host "Backend API: http://localhost:8000" -ForegroundColor Cyan
 Write-Host "API Health: http://localhost:8000/health" -ForegroundColor Cyan
-Write-Host "PostgreSQL: localhost:5432" -ForegroundColor Cyan
+Write-Host "Database: Supabase (external)" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Default Admin Login:" -ForegroundColor Yellow
 Write-Host "   Email: $adminEmail" -ForegroundColor Cyan
 Write-Host "   Password: $adminPassword" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "Useful Commands:" -ForegroundColor Yellow
-Write-Host "   View logs: docker compose -f docker-compose.yml -f docker-compose.local.yml logs -f" -ForegroundColor Cyan
-Write-Host "   Stop: docker compose -f docker-compose.yml -f docker-compose.local.yml down" -ForegroundColor Cyan
-Write-Host "   Restart: docker compose -f docker-compose.yml -f docker-compose.local.yml restart" -ForegroundColor Cyan
-Write-Host "   Shell into backend: docker compose -f docker-compose.yml -f docker-compose.local.yml exec backend bash" -ForegroundColor Cyan
+Write-Host "   View logs: docker compose -f docker-compose.yml logs -f" -ForegroundColor Cyan
+Write-Host "   Stop: docker compose -f docker-compose.yml down" -ForegroundColor Cyan
+Write-Host "   Restart: docker compose -f docker-compose.yml restart" -ForegroundColor Cyan
+Write-Host "   Shell into backend: docker compose -f docker-compose.yml exec backend bash" -ForegroundColor Cyan
