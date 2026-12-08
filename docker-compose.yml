@@ -93,3 +93,7 @@ services:
 # ---------- Networks ----------
 networks:
   default:
+
+  supabase-net:
+    external: true
+    name: efimnuwmjj04qzcmj7c94y2u
