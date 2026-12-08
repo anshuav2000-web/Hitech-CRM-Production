@@ -31,7 +31,7 @@ RUN printf '%s\n' \
   '#!/bin/sh' \
   'set -e' \
   'echo "Preparing the PostgreSQL schema..."' \
-  'python pgbootstrap.py || echo "WARNING: schema bootstrap failed; the API will report the error"' \
+  'python pgbootstrap.py --schema || echo "WARNING: schema bootstrap failed; the API will report the error"' \
   'exec "$@"' \
   > /entrypoint.sh && chmod +x /entrypoint.sh && chown crm:crm /entrypoint.sh
 
@@ -39,7 +39,7 @@ USER crm
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=10s --timeout=5s --start-period=30s --retries=5 \
+HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=10 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')" || exit 1
 
 ENTRYPOINT ["/entrypoint.sh"]
