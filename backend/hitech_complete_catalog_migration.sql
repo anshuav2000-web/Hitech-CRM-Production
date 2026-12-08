@@ -3857,12 +3857,24 @@ ON CONFLICT (doc_id) DO UPDATE SET
   pub_id = EXCLUDED.pub_id,
   updated_at = now();
 
--- Ensure pgschema.py catalog indexes exist (use unique indexes for ON CONFLICT compatibility)
+-- Ensure pgschema.py catalog indexes + constraints exist (for ON CONFLICT ON CONSTRAINT)
 DO $crm$
 BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_brands_id ON c_brands ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
 EXCEPTION WHEN others THEN
     RAISE WARNING 'index ux_c_brands_id not created: %', SQLERRM;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'ux_c_brands_id' AND conrelid = 'c_brands'::regclass
+    ) THEN
+        ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_id UNIQUE USING INDEX ux_c_brands_id;
+    END IF;
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'constraint ux_c_brands_id not created: %', SQLERRM;
 END
 $crm$;
 
@@ -3876,9 +3888,33 @@ $crm$;
 
 DO $crm$
 BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'ux_c_brands_name' AND conrelid = 'c_brands'::regclass
+    ) THEN
+        ALTER TABLE c_brands ADD CONSTRAINT ux_c_brands_name UNIQUE USING INDEX ux_c_brands_name;
+    END IF;
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'constraint ux_c_brands_name not created: %', SQLERRM;
+END
+$crm$;
+
+DO $crm$
+BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_product_categories_id ON c_product_categories ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
 EXCEPTION WHEN others THEN
     RAISE WARNING 'index ux_c_product_categories_id not created: %', SQLERRM;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'ux_c_product_categories_id' AND conrelid = 'c_product_categories'::regclass
+    ) THEN
+        ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_id UNIQUE USING INDEX ux_c_product_categories_id;
+    END IF;
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'constraint ux_c_product_categories_id not created: %', SQLERRM;
 END
 $crm$;
 
@@ -3892,9 +3928,33 @@ $crm$;
 
 DO $crm$
 BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'ux_c_product_categories_name' AND conrelid = 'c_product_categories'::regclass
+    ) THEN
+        ALTER TABLE c_product_categories ADD CONSTRAINT ux_c_product_categories_name UNIQUE USING INDEX ux_c_product_categories_name;
+    END IF;
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'constraint ux_c_product_categories_name not created: %', SQLERRM;
+END
+$crm$;
+
+DO $crm$
+BEGIN
     CREATE UNIQUE INDEX IF NOT EXISTS ux_c_products_id ON c_products ((body #>> '{id}')) WHERE ((body #>> '{id}') IS NOT NULL);
 EXCEPTION WHEN others THEN
     RAISE WARNING 'index ux_c_products_id not created: %', SQLERRM;
+END
+$crm$;
+
+DO $crm$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'ux_c_products_id' AND conrelid = 'c_products'::regclass
+    ) THEN
+        ALTER TABLE c_products ADD CONSTRAINT ux_c_products_id UNIQUE USING INDEX ux_c_products_id;
+    END IF;
+EXCEPTION WHEN others THEN
+    RAISE WARNING 'constraint ux_c_products_id not created: %', SQLERRM;
 END
 $crm$;
 

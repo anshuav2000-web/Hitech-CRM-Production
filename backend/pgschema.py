@@ -467,11 +467,20 @@ def _create_unique_index_sql(idx: Index) -> str:
     unique = "UNIQUE " if idx.unique else ""
     where = f"\n    WHERE {idx.where}" if idx.where else ""
     return (
-        f"-- {table}.{'+'.join(idx.fields)}"
+        f"-- {table}.{'+'.join(idx.fields)} (unique index + constraint for ON CONFLICT ON CONSTRAINT)"
         f"\nDO $crm$\nBEGIN\n"
         f"    CREATE {unique}INDEX IF NOT EXISTS {name} ON {table} ({cols}){where};\n"
         f"EXCEPTION WHEN others THEN\n"
         f"    RAISE WARNING 'index {name} not created: %', SQLERRM;\n"
+        f"END\n$crm$;\n"
+        f"\nDO $crm$\nBEGIN\n"
+        f"    IF NOT EXISTS (\n"
+        f"        SELECT 1 FROM pg_constraint WHERE conname = '{name}' AND conrelid = '{table}'::regclass\n"
+        f"    ) THEN\n"
+        f"        ALTER TABLE {table} ADD CONSTRAINT {name} UNIQUE USING INDEX {name};\n"
+        f"    END IF;\n"
+        f"EXCEPTION WHEN others THEN\n"
+        f"    RAISE WARNING 'constraint {name} not created: %', SQLERRM;\n"
         f"END\n$crm$;"
     )
 
