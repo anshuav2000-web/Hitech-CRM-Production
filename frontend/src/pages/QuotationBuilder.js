@@ -805,7 +805,7 @@ export default function QuotationBuilder() {
 
         {/* Right Column: Quote Summary & Items */}
         <div className="lg:col-span-5 space-y-5">
-          {currentStep === "catalog" || currentStep === "commercials" ? (
+          {currentStep === "catalog" || currentStep === "commercials" && (
             <>
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
