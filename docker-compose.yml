@@ -1,8 +1,9 @@
+
 # ---------------------------------------------------------------------------
 # Hitech AVL CRM — Production stack with Supabase PostgreSQL
 #
 # Uses external Supabase database (no local postgres container).
-# Connects directly to Supabase via DATABASE_URL.
+# Backend connects to Supabase over the existing Docker network.
 # ---------------------------------------------------------------------------
 
 name: hitech-avl-crm
@@ -17,13 +18,17 @@ services:
 
     restart: unless-stopped
 
+    networks:
+      - default
+      - supabase-net
+
     environment:
-      # Supabase PostgreSQL connection (set in deployment env)
+      # Supabase PostgreSQL connection
       DATABASE_URL: ${DATABASE_URL}
       DB_NAME: ${DB_NAME:-postgres}
       DB_POOL_MAX: ${DB_POOL_MAX:-10}
 
-      # Auth
+      # Authentication
       JWT_SECRET: ${JWT_SECRET}
       ADMIN_EMAIL: ${ADMIN_EMAIL}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
@@ -63,7 +68,11 @@ services:
       - "8000"
 
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
       interval: 10s
       timeout: 5s
       start_period: 60s
@@ -74,7 +83,6 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-
       args:
         REACT_APP_BACKEND_URL: ${REACT_APP_BACKEND_URL:-}
 
