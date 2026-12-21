@@ -89,7 +89,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "${FRONTEND_PORT:-3080}:80"
+      - "${FRONTEND_PORT:-3081}:80"
 
     environment:
       BACKEND_HOST: backend
